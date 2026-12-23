@@ -1,96 +1,154 @@
-/* common.js — Utilitats compartides
- * Carregat amb <script src="common.js"> per totes les pàgines que fan servir
- * escHtml, normalize, slugify, FILTER_GROUPS o el vocabulari de reserva:
- * index, repartiment, banc-cb, eliminar-curs, afegir-material, extreu-json,
- * alimentar-banc i examen-recuperacio. Cap pàgina no en té còpies locals
- * (valida-dades.js ho comprova).
- * Cap dependència externa; no requereix pas de compilació.
+/* common.js — El que comparteixen totes les pàgines: textos, cursos, memòria del
+ * navegador, capçalera i avisos. Cap dependència i cap pas de compilació.
+ *
+ * Es carrega just després de <header id="cap" data-pagina="…"></header>, perquè
+ * la capçalera ja surti pintada. Els colors i les mides són a common.css.
  */
 
-/* ─── ESCAPAMENT HTML ────────────────────────────────────────────── */
+/* ─── TEXT ────────────────────────────────────────────────────────── */
 function escHtml(s) {
   return String(s ?? '').replace(/[&<>"']/g, c => ({
-    '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
+    '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
   }[c]));
 }
-
-/* ─── NORMALITZACIÓ (strip accents, lowercase, trim) ────────────── */
+/* Minúscules, sense accents ni signes: per comparar i per cercar */
 function normalize(s) {
-  if (!s) return '';
-  return String(s)
-    .toLowerCase()
-    .normalize('NFD')
-    .replace(/[\u0300-\u036f]/g, '')
-    .replace(/[^\w\s]/g, ' ')
-    .replace(/\s+/g, ' ')
-    .trim();
+  return String(s ?? '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+    .replace(/[^\w\s]/g, ' ').replace(/\s+/g, ' ').trim();
 }
-
-/* ─── SLUGIFY ────────────────────────────────────────────────────── */
 function slugify(s) {
-  return String(s)
-    .toLowerCase()
-    .normalize('NFD').replace(/[\u0300-\u036f]/g, '')
-    .replace(/[^a-z0-9]+/g, '-')
-    .replace(/^-|-$/g, '')
-    .slice(0, 60);
+  return String(s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+    .replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 60);
+}
+const majuscula = s => String(s).charAt(0).toUpperCase() + String(s).slice(1);
+const quants = (n, un, molts) => `${n} ${n === 1 ? un : molts}`;
+/* ['a','b','c'] → «a, b i c» */
+const enumera = l => l.length < 2 ? (l[0] || '') : l.slice(0, -1).join(', ') + ' i ' + l[l.length - 1];
+
+/* ─── CURSOS ──────────────────────────────────────────────────────── */
+const CURSOS = { '1ESO': '1r', '2ESO': '2n', '3ESO': '3r', '4ESO': '4t' };
+const nomCurs = c => CURSOS[c] + " d'ESO";
+
+/* ─── MEMÒRIA DEL NAVEGADOR ───────────────────────────────────────── */
+/* Claus: m:curs, m:preferits i m:classe. Si el navegador no deixa desar res
+   (mode privat, galetes bloquejades), tot funciona igual fins que tanques. */
+const memoria = {
+  _aqui: {},
+  llegeix(clau) {
+    if (clau in this._aqui) return this._aqui[clau];
+    try { return JSON.parse(localStorage.getItem(clau)); } catch (e) { return null; }
+  },
+  desa(clau, valor) {
+    this._aqui[clau] = valor;
+    try { localStorage.setItem(clau, JSON.stringify(valor)); } catch (e) { /* només en memòria */ }
+  },
+};
+/* El curs dels teus alumnes: es tria un cop i serveix a totes les pàgines.
+   '' vol dir que has triat «Tots». La clau vella és de quan només el recordava
+   la pàgina de Florence. */
+function cursRecordat() {
+  let c = memoria.llegeix('m:curs');
+  if (c === null) c = ((memoria.llegeix('florence-cb.pref') || {}).alumnes || '') + 'ESO';
+  return CURSOS[c] ? c : '';
+}
+const recordaCurs = c => memoria.desa('m:curs', c);
+
+/* «La meva classe»: una llista de materials amb títol */
+const classe = {
+  llegeix() {
+    const c = memoria.llegeix('m:classe');
+    return c && Array.isArray(c.ids) ? c : { titol: '', ids: [] };
+  },
+  desa(c) { memoria.desa('m:classe', c); pintaNumClasse(); },
+  te(id) { return this.llegeix().ids.includes(id); },
+  canvia(id) {
+    const c = this.llegeix(), hiEs = c.ids.includes(id);
+    this.desa({ ...c, ids: hiEs ? c.ids.filter(x => x !== id) : [...c.ids, id] });
+    return !hiEs;
+  },
+};
+
+/* ─── CAPÇALERA ───────────────────────────────────────────────────── */
+const PAGINES = [
+  ['materials', 'index.html', 'Materials'],
+  ['florence', 'florence-cb.html', 'Florence i CB'],
+  ['banc', 'banc-cb.html', 'Banc CB'],
+  ['classe', 'classe.html', 'La meva classe'],
+];
+const EDICIO = [
+  ['afegir-material.html', 'Afegir i catalogar material', "L'editor del catàleg"],
+  ['extreu-json.html', 'Catalogar amb IA', "Proposa la fitxa d'un PDF o d'un Word"],
+  ['eliminar-curs.html', "Eliminar text d'un curs", "Treu «2025-26» d'un PDF"],
+];
+const CARPETA_DRIVE = 'https://drive.google.com/drive/folders/1jTYNRPJrR9ToTuDkYNahEtZaOrUp-wQg?usp=drive_link';
+
+function pintaNumClasse() {
+  const a = document.querySelector('#cap a[data-p="classe"]');
+  if (!a) return;
+  const n = classe.llegeix().ids.length;
+  a.hidden = !n && !a.hasAttribute('aria-current');
+  a.innerHTML = 'La meva classe' + (n ? ` <span class="num">${n}</span>` : '');
 }
 
-/* ─── GRUPS DE FILTRE ────────────────────────────────────────────── */
-/* Camps: key (clau d'estat), label (nom UI), field (camp del fitxer),
- *        multi (boolean), required (camp obligatori, usat per l'editor). */
-const FILTER_GROUPS = [
-  { key: 'course',     label: 'Curs',             field: 'courses',    multi: true,  required: false },
-  { key: 'origin',     label: 'Origen',           field: 'origin',     multi: false, required: false },
-  { key: 'math_sense', label: 'Sentit matemàtic', field: 'math_sense', multi: false, required: false },
-  { key: 'format',     label: 'Format',           field: 'format',     multi: false, required: true  },
-  { key: 'type',       label: 'Tipus',            field: 'type',       multi: false, required: false },
-  { key: 'activity',   label: 'Activitat',        field: 'activities', multi: true,  required: false },
-];
+(function pintaCapcalera() {
+  const cap = document.getElementById('cap');
+  if (!cap) return;
+  const aqui = cap.dataset.pagina, arrel = cap.dataset.arrel || '';
+  cap.className = 'cap';
+  cap.innerHTML = `<a class="marca" href="${arrel}index.html">Biblioteca digital</a>
+    <nav aria-label="Apartats">${PAGINES.map(([p, href, nom]) =>
+      `<a data-p="${p}" href="${arrel}${href}"${p === aqui ? ' aria-current="page"' : ''}>${nom}</a>`).join('')}</nav>
+    <details><summary>Edició</summary><div class="menu">
+      ${EDICIO.map(([href, nom, que]) => `<a href="${arrel}${href}">${nom}<small>${que}</small></a>`).join('')}
+      <a href="${CARPETA_DRIVE}" target="_blank" rel="noopener">Carpeta del Drive<small>S'obre en una pestanya nova</small></a>
+    </div></details>`;
+  pintaNumClasse();
+  const menu = cap.querySelector('details');
+  document.addEventListener('click', e => { if (!menu.contains(e.target)) menu.open = false; });
+  menu.addEventListener('keydown', e => {
+    if (e.key === 'Escape' && menu.open) { menu.open = false; menu.querySelector('summary').focus(); }
+  });
+})();
 
-/* Cursos de cada etapa (usat per index.html per al filtre d'umbrella) */
-const ESO_COURSES  = ['1ESO','2ESO','3ESO','4ESO'];
-const BATX_COURSES = ['1Bat','2Bat'];
-
-/* ─── VOCABULARI DE RESERVA ─────────────────────────────────────── */
-/* Usat per extreu-json.html quan no hi ha manifest carregat. És una còpia del
- * vocabulari de manifest.json: valida-dades.js avisa si es desfasa.
- * Les pàgines que en necessitin una còpia mutable han de fer:
- *   let VOCAB  = Object.assign({}, FALLBACK_VOCAB);
- *   let LABELS = Object.assign({}, FALLBACK_LABELS);
- */
-const FALLBACK_VOCAB = {
-  origin: ["miquel-tarradell","florence","nrich","geogebra","bogdan","fem-matematiques","mmaca","g-morales","ins-gelida","reptes-mates","proves-cb","mariel-mates"],
-  format: ["pdf","doc","web"],
-  course: ["1ESO","2ESO","3ESO","4ESO","1Bat","2Bat","ESO","Bat","primaria","SIEI","aula-acollida"],
-  math_sense: ["algebraic","mesura","espacial","estocastic","numeric","analitic","socio-emocional"],
-  activity: ["nombres-naturals","nombres-enters","divisibilitat","fraccions","nombres-decimals","nombres-racionals","potencies","arrels-radicals","notacio-cientifica","percentatges","proporcionalitat","interes-simple-compost","llenguatge-algebraic","monomis-polinomis","identitats-notables","factoritzacio","equacions","equacions-segon-grau","sistemes-equacions","inequacions","figures-planes","poligons","arees-perimetres","pitagores","tales","semblanca","cossos-geometrics","volums-arees-cossos","moviments-pla","geometria-pla-cartesia","concepte-funcio","funcio-lineal","recta-afi","funcio-quadratica","creixement-decreixement","trigonometria","triangles-rectangles","estadistica-descriptiva","mesures-centralitzacio","mesures-dispersio","taules-grafics-estadistics","probabilitat-basica","combinatoria","nombres-reals","nombres-complexos","logaritmes-exponencials","successions","progressions","identitats-trigonometriques","equacions-trigonometriques","sinus-cosinus","funcions-trigonometriques","vectors-pla","geometria-analitica-pla","rectes-pla","coniques","funcio-exponencial-logaritmica","funcions-racionals","funcio-valor-absolut","funcions-trossos","limits","continuitat","asimptotes","estudi-funcio","derivades","regla-cadena","derivades-successives","aplicacions-derivada","optimitzacio","integrals","metodes-integracio","integral-definida","calcul-arees","matrius","determinants","sistemes-lineals-gauss","rouche-frobenius","vectors-espai","producte-escalar","producte-vectorial-mixt","rectes-plans-espai","distancies-angles","probabilitat-condicionada","teorema-bayes","variables-aleatories","distribucio-binomial","distribucio-normal","inferencia-estadistica","contrast-hipotesis","circumferencia-cercle","angles"],
-  type: ["exercici","exercici-solucions","focus","dossier","examen","examen-recuperacio-trimestral","examen-recuperacio-global","teoria","examen-estructura","examen-correccio","prova-cb","solucions"]
-};
-
-const FALLBACK_LABELS = {
-  "miquel-tarradell":"Miquel Tarradell","florence":"Florence","nrich":"NRICH","geogebra":"Geogebra","bogdan":"Bogdan","fem-matematiques":"Fem Mates","mmaca":"MMACA","g-morales":"G.Morales","ins-gelida":"INS Gelida","reptes-mates":"Reptes wsp","pdf":"PDF","doc":"Google Doc","1ESO":"1r ESO","2ESO":"2n ESO","3ESO":"3r ESO","4ESO":"4t ESO","1Bat":"1r Bat","2Bat":"2n Bat","ESO":"ESO","Bat":"Bat","primaria":"Primària","SIEI":"SIEI","aula-acollida":"Aula d'acollida","algebraic":"Algebraic","mesura":"Mesura","espacial":"Espacial","estocastic":"Estocàstic","numeric":"Numèric","analitic":"Analític","socio-emocional":"Socioemocional","nombres-naturals":"Nombres naturals","nombres-enters":"Nombres enters","divisibilitat":"Divisibilitat","fraccions":"Fraccions","nombres-decimals":"Nombres decimals","nombres-racionals":"Nombres racionals","potencies":"Potències","arrels-radicals":"Arrels i radicals","notacio-cientifica":"Notació científica","percentatges":"Percentatges","proporcionalitat":"Proporcionalitat","interes-simple-compost":"Interès simple i compost","llenguatge-algebraic":"Llenguatge algebraic","monomis-polinomis":"Monomis i polinomis","identitats-notables":"Identitats notables","factoritzacio":"Factorització","equacions":"Equacions","equacions-segon-grau":"Equacions de segon grau","sistemes-equacions":"Sistemes d'equacions","inequacions":"Inequacions","figures-planes":"Figures planes","poligons":"Polígons","arees-perimetres":"Àrees i perímetres","pitagores":"Teorema de Pitàgores","tales":"Teorema de Tales","semblanca":"Semblança","cossos-geometrics":"Cossos geomètrics","volums-arees-cossos":"Volums i àrees de cossos","moviments-pla":"Moviments al pla","geometria-pla-cartesia":"Geometria al pla cartesià","concepte-funcio":"Concepte de funció","funcio-lineal":"Funció lineal","recta-afi":"Recta afí","funcio-quadratica":"Funció quadràtica","creixement-decreixement":"Creixement i decreixement","trigonometria":"Trigonometria","triangles-rectangles":"Resolució de triangles rectangles","estadistica-descriptiva":"Estadística descriptiva","mesures-centralitzacio":"Mesures de centralització","mesures-dispersio":"Mesures de dispersió","taules-grafics-estadistics":"Taules i gràfics estadístics","probabilitat-basica":"Probabilitat bàsica","combinatoria":"Combinatòria","nombres-reals":"Nombres reals","nombres-complexos":"Nombres complexos","logaritmes-exponencials":"Logaritmes i exponencials","successions":"Successions","progressions":"Progressions aritmètiques i geomètriques","identitats-trigonometriques":"Identitats trigonomètriques","equacions-trigonometriques":"Equacions trigonomètriques","sinus-cosinus":"Teorema del sinus i del cosinus","funcions-trigonometriques":"Funcions trigonomètriques","vectors-pla":"Vectors al pla","geometria-analitica-pla":"Geometria analítica al pla","rectes-pla":"Rectes al pla","coniques":"Còniques","funcio-exponencial-logaritmica":"Funció exponencial i logarítmica","funcions-racionals":"Funcions racionals","funcio-valor-absolut":"Funció valor absolut","funcions-trossos":"Funcions a trossos","limits":"Límits de funcions","continuitat":"Continuïtat","asimptotes":"Asímptotes","estudi-funcio":"Estudi de funció","derivades":"Derivades","regla-cadena":"Regla de la cadena","derivades-successives":"Derivades successives","aplicacions-derivada":"Aplicacions de la derivada","optimitzacio":"Optimització","integrals":"Integrals","metodes-integracio":"Mètodes d'integració","integral-definida":"Integral definida","calcul-arees":"Càlcul d'àrees","matrius":"Matrius","determinants":"Determinants","sistemes-lineals-gauss":"Sistemes lineals (Gauss)","rouche-frobenius":"Teorema de Rouché-Frobenius","vectors-espai":"Vectors a l'espai","producte-escalar":"Producte escalar","producte-vectorial-mixt":"Producte vectorial i mixt","rectes-plans-espai":"Rectes i plans a l'espai","distancies-angles":"Distàncies i angles","probabilitat-condicionada":"Probabilitat condicionada","teorema-bayes":"Teorema de Bayes","variables-aleatories":"Variables aleatòries","distribucio-binomial":"Distribució binomial","distribucio-normal":"Distribució normal","inferencia-estadistica":"Inferència estadística","contrast-hipotesis":"Contrast d'hipòtesis","exercici":"Exercici","exercici-solucions":"Exercici amb solucions","dossier":"Dossier","examen":"Examen","examen-recuperacio-trimestral":"Recuperació trimestral","examen-recuperacio-global":"Recuperació global","teoria":"Teoria","examen-estructura":"Estructura d'examen","examen-correccio":"Correcció d'examen","circumferencia-cercle":"Circumferència i/o cercle","web":"Prova competencial","proves-cb":"Proves CB","prova-cb":"Prova CB","mariel-mates":"Mariel Mates","solucions":"Solucions","angles":"Angles","focus":"Activitat focus"
-};
-
-/* ─── ENLLAÇ AL SEGUIMENT (Google Doc) ───────────────────────────────
- * L'adreça es llegeix de "seguiment-link.txt" (un fitxer de text pla
- * amb únicament la URL). Per canviar l'adreça, edita només aquell fitxer;
- * no cal tocar cap línia de codi.
- *
- * S'aplica a tots els elements amb l'atribut data-seguiment-doc
- * (index.html, repartiment.html, etc.).
- */
-document.addEventListener('DOMContentLoaded', () => {
-  fetch('seguiment-link.txt')
-    .then(r => r.ok ? r.text() : Promise.reject(r.status))
-    .then(text => {
-      const url = text.trim();
-      if (!url) return;
-      document.querySelectorAll('[data-seguiment-doc]').forEach(a => {
-        a.href = url;
-        a.target = '_blank';
-        a.rel = 'noopener';
-      });
-    })
-    .catch(err => console.warn('seguiment-link.txt no s\'ha pogut carregar:', err));
-});
+/* ─── AVISOS, FINESTRES I ENLLAÇOS ────────────────────────────────── */
+/* Un avís curt que marxa sol. Dins d'una finestra oberta s'ha de pintar a la
+   finestra, perquè el <dialog> tapa la resta de la pàgina. */
+function missatge(text) {
+  document.querySelectorAll('.missatge').forEach(m => m.remove());
+  const m = document.createElement('div');
+  m.className = 'missatge';
+  m.setAttribute('role', 'status');
+  m.textContent = text;
+  (document.querySelector('dialog[open]') || document.body).append(m);
+  setTimeout(() => m.remove(), 2600);
+}
+async function copiaEnllac(url) {
+  try { await navigator.clipboard.writeText(url); missatge('Enllaç copiat'); }
+  catch (e) { prompt("Copia l'enllaç:", url); }
+}
+/* Crea una finestra <dialog>. Es tanca amb Esc, amb un clic a fora o amb
+   qualsevol botó [data-tanca]. */
+function creaFinestra(classeCss, html) {
+  const d = document.createElement('dialog');
+  d.className = classeCss;
+  d.innerHTML = html;
+  d.addEventListener('click', e => { if (e.target === d || e.target.closest('[data-tanca]')) d.close(); });
+  document.body.append(d);
+  return d;
+}
+/* Carrega una llibreria només quan cal (la del PDF fa 500 KB) */
+const _scripts = {};
+function carregaScript(src) {
+  return _scripts[src] = _scripts[src] || new Promise((be, mal) => {
+    const s = document.createElement('script');
+    s.src = src; s.onload = be;
+    s.onerror = () => { delete _scripts[src]; mal(new Error(`No s'ha pogut carregar ${src}`)); };
+    document.head.append(s);
+  });
+}
+function baixaFitxer(blob, nom) {
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob); a.download = nom;
+  document.body.append(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 5000);
+}

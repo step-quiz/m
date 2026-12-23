@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """
 divideix_focus.py — Divideix el DOCX d'«Activitats focus» de Florence en un
-document per activitat (DOCX i PDF) i proposa les entrades de PAYLOAD.focus.
+document per activitat (DOCX i PDF) i en proposa les entrades per a FOCUS
+(florence-data.js).
 
     python3 divideix_focus.py "I1_Raonament_proporcional._Activitats_focus._Fitxa_docent.docx"
 
@@ -10,7 +11,7 @@ PER QUÈ
     al docent. florence-cb.html en proposa cadascuna des dels continguts que
     toca, així que cal un PDF per activitat, pujat al Drive i enllaçat des del
     catàleg (manifest.json).
-    Vegeu ACTUALITZACIO-ANUAL.md, «Donar d'alta activitats focus».
+    Mira ANNUAL-UPDATE.md, «Focus activities».
 
 COM TALLA
     Cada activitat comença en una pàgina nova i té una línia «Curs: 1r d'ESO»
@@ -20,17 +21,17 @@ COM TALLA
     treuen del fitxer. Els salts de pàgina interns d'una activitat es mantenen.
 
 NUMERACIÓ
-    Els ids continuen la numeració que ja hi ha a PAYLOAD.focus per a cada curs
+    Els ids continuen la numeració que ja hi ha a florence-data.js per a cada curs
     (si hi ha FO_1ESO_01…06, la primera de 1r d'un bloc nou serà FO_1ESO_07).
 
 SORTIDA (a la carpeta focus-nou/, o la que diguis com a 2n argument)
     FO_<curs>ESO_<nn>.docx   — per si es vol editar o pujar al Drive
     FO_<curs>ESO_<nn>.pdf    — el que es puja al Drive (cal LibreOffice)
-    payload-focus.json       — proposta d'entrades per a PAYLOAD.focus: revisa
-                               el «conflicte» (és la primera frase de l'apartat
-                               «Conflicte/Error focalitzat») abans d'enganxar-la.
-                               «cataleg» és l'id que ha de tenir la fitxa nova
-                               del catàleg, amb el drive_id del PDF pujat.
+    focus.txt                — línies per enganxar dins de FOCUS, a
+                               florence-data.js. Revisa el «conflicte» (és la
+                               primera frase de l'apartat «Conflicte/Error
+                               focalitzat»). «cataleg» és l'id que ha de tenir la
+                               fitxa nova del catàleg, amb el drive_id del PDF.
 
 REQUISITS
     Python 3 + python-docx (pip install python-docx).
@@ -39,7 +40,7 @@ REQUISITS
     Color Emoji). Sense LibreOffice, el guió deixa només els DOCX: converteix-los
     a PDF amb el Word o el Google Docs.
 """
-import json, os, re, shutil, subprocess, sys, tempfile, unicodedata
+import os, re, shutil, subprocess, sys, tempfile, unicodedata
 
 try:
     import docx
@@ -112,13 +113,13 @@ def conflicte_de(fills, inici, final):
 
 
 def numeracio_existent():
-    """Número més alt de cada curs a PAYLOAD.focus (florence-cb.html)."""
+    """Número més alt de cada curs a florence-data.js."""
     n = {}
     try:
-        html = open(os.path.join(ARREL, 'florence-cb.html'), encoding='utf8').read()
+        dades = open(os.path.join(ARREL, 'florence-data.js'), encoding='utf8').read()
     except OSError:
         return n
-    for curs, num in re.findall(r'"id": "FO_(\dESO)_(\d+)"', html):
+    for curs, num in re.findall(r"id: 'FO_(\dESO)_(\d+)'", dades):
         n[curs] = max(n.get(curs, 0), int(num))
     return n
 
@@ -170,7 +171,7 @@ def main():
 
     fills = [e for e in docx.Document(src).element.body.iterchildren() if e.tag != qn('w:sectPr')]
     seguent = numeracio_existent()
-    payload, docxs = [], []
+    entrades, docxs = [], []
     for inici, final, ci in troba_activitats(fills):
         ordinal = re.search(r'Curs:\s*(\d\w)', text(fills[ci]))
         curs = ORDINAL_CURS.get(ordinal.group(1) if ordinal else '', '')
@@ -182,19 +183,20 @@ def main():
         cami = os.path.join(sortida, fid + '.docx')
         desa_part(src, inici, final, cami, f'{titol} · Activitat focus' + (f' ({bloc})' if bloc else ''))
         docxs.append(cami)
-        payload.append({'id': fid, 'titol': titol, 'curs': curs, 'bloc': bloc,
-                        'cataleg': f'fl-focus-{curs.lower()}-{seguent[curs]:02d}-{slug(titol)}',
-                        'conflicte': conflicte_de(fills, inici, final)})
+        q = lambda t: "'" + t.replace('\\', '\\\\').replace("'", "\\'") + "'"
+        entrades.append(f"  {{ id: {q(fid)}, curs: {q(curs)}, bloc: {q(bloc)}, titol: {q(titol)},\n"
+                        f"    cataleg: {q(f'fl-focus-{curs.lower()}-{seguent[curs]:02d}-{slug(titol)}')},\n"
+                        f"    conflicte: {q(conflicte_de(fills, inici, final))} }},\n")
         print(f'{fid}  {curs}  {titol}')
 
-    with open(os.path.join(sortida, 'payload-focus.json'), 'w', encoding='utf8') as f:
-        json.dump(payload, f, ensure_ascii=False, indent=1)
+    with open(os.path.join(sortida, 'focus.txt'), 'w', encoding='utf8') as f:
+        f.writelines(entrades)
     if a_pdf(docxs, sortida):
         print(f'\nFets {len(docxs)} DOCX i PDF a {sortida}/. Puja els PDF al Drive i dona\'ls d\'alta al catàleg.')
     else:
         print(f'\nFets {len(docxs)} DOCX a {sortida}/. No hi ha LibreOffice: converteix-los a PDF '
               'amb el Word o el Google Docs i puja\'ls al Drive.')
-    print(f'Proposta per a PAYLOAD.focus: {sortida}/payload-focus.json (revisa els textos del conflicte).')
+    print(f'Entrades per a FOCUS (florence-data.js): {sortida}/focus.txt. Revisa els textos del conflicte.')
 
 
 if __name__ == '__main__':

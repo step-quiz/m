@@ -1,0 +1,350 @@
+{
+  "nota": "Fitxes de Batxillerat retirades del catàleg el 23/12/2026. Cap pàgina no llegeix aquest fitxer; els documents continuen al Drive.",
+  "files": [
+    {
+      "title": "Distància entre 2 rectes que es creuen",
+      "id": "distancia-entre-2-rectes-que-es-creuen",
+      "drive_id": "1lFO8DqN1tzXbOMyEAS5xJWI2jhljqeLJ",
+      "format": "pdf",
+      "origin": "ins-gelida",
+      "courses": [
+        "2Bat"
+      ],
+      "math_sense": "mesura",
+      "activities": [
+        "rectes-plans-espai",
+        "distancies-angles"
+      ],
+      "type": "teoria"
+    },
+    {
+      "title": "Polinomis",
+      "id": "polinomis",
+      "drive_id": "1gvQTBZuP7Z0kDrehdjg2NoJ8EY47fb3S",
+      "format": "pdf",
+      "origin": "bogdan",
+      "courses": [
+        "1Bat"
+      ],
+      "math_sense": "algebraic",
+      "activities": [
+        "monomis-polinomis",
+        "factoritzacio"
+      ],
+      "type": "dossier"
+    },
+    {
+      "title": "Derivades",
+      "id": "derivades",
+      "drive_id": "1QfYuW6MIlisY6uzamACYfpX7ju6e-ZGx",
+      "format": "pdf",
+      "origin": "bogdan",
+      "courses": [
+        "2Bat"
+      ],
+      "math_sense": "algebraic",
+      "activities": [
+        "derivades",
+        "regla-cadena"
+      ],
+      "type": "dossier"
+    },
+    {
+      "title": "Recull de problemes de selectivitat sobre geometria afi i mètrica (BLOC II 2016-2024)",
+      "id": "gelida-geometria-afimetrica-pau",
+      "drive_id": "1pC52f_LMRW4BiTBRV4L4jft_ZpXd6xt4",
+      "format": "pdf",
+      "origin": "ins-gelida",
+      "courses": [
+        "2Bat"
+      ],
+      "math_sense": "espacial",
+      "activities": [
+        "vectors-espai",
+        "producte-escalar",
+        "producte-vectorial-mixt",
+        "rectes-plans-espai",
+        "distancies-angles"
+      ],
+      "type": "exercici-solucions",
+      "notes": "Problemes PAU (BLOC II, 2016-2024) amb solució. Institut Gelida."
+    },
+    {
+      "title": "Recull de problemes de selectivitat sobre integrals (BLOC II 2016-)",
+      "id": "gelida-integrals-pau",
+      "drive_id": "1zOxTZ2Exvl19Kt6SUy85nE0aGIqHRtDN",
+      "format": "pdf",
+      "origin": "ins-gelida",
+      "courses": [
+        "2Bat"
+      ],
+      "math_sense": "analitic",
+      "activities": [
+        "integrals",
+        "metodes-integracio",
+        "integral-definida",
+        "calcul-arees"
+      ],
+      "type": "exercici-solucions",
+      "notes": "Problemes PAU (BLOC II, des de 2016) amb solució. Institut Gelida."
+    },
+    {
+      "title": "Recull de problemes de vectors en els exàmens de selectiu PAU",
+      "id": "gelida-vectors-pau",
+      "drive_id": "18NoZdz2uMuLOjSGrLzBRNh2BYn1umFEC",
+      "format": "pdf",
+      "origin": "ins-gelida",
+      "courses": [
+        "2Bat"
+      ],
+      "math_sense": "espacial",
+      "activities": [
+        "vectors-espai",
+        "producte-escalar",
+        "producte-vectorial-mixt"
+      ],
+      "type": "exercici-solucions",
+      "notes": "Problemes PAU sobre vectors, amb solució. Institut Gelida."
+    },
+    {
+      "title": "Recull de problemes i qüestions de selectivitat sobre derivades (BLOC II 2016-2024)",
+      "id": "gelida-derivades-pau",
+      "drive_id": "1Wj4GpHjU5U6oIMuVxoig_GLmz_UB-te3",
+      "format": "pdf",
+      "origin": "ins-gelida",
+      "courses": [
+        "2Bat"
+      ],
+      "math_sense": "analitic",
+      "activities": [
+        "derivades",
+        "regla-cadena",
+        "aplicacions-derivada",
+        "optimitzacio"
+      ],
+      "type": "exercici-solucions",
+      "notes": "Problemes PAU (BLOC II, 2016-2024) amb solució. Institut Gelida."
+    },
+    {
+      "title": "Recull de problemes i qüestions de selectivitat sobre límits i continuïtat",
+      "id": "gelida-limits-continuitat-pau",
+      "drive_id": "1cY_uevuydDe2pQ1gzv1H38FI5U7GHOYW",
+      "format": "pdf",
+      "origin": "ins-gelida",
+      "courses": [
+        "2Bat"
+      ],
+      "math_sense": "analitic",
+      "activities": [
+        "limits",
+        "continuitat",
+        "asimptotes"
+      ],
+      "type": "exercici-solucions",
+      "notes": "Problemes PAU sobre límits i continuïtat, amb solució. Institut Gelida."
+    },
+    {
+      "title": "Recull de problemes sobre matrius en els exàmens de selectivitat PAU",
+      "id": "gelida-matrius-pau",
+      "drive_id": "1TpRu6XIPoPC2FwL-8oyX4LbmnbH1r7me",
+      "format": "pdf",
+      "origin": "ins-gelida",
+      "courses": [
+        "2Bat"
+      ],
+      "math_sense": "algebraic",
+      "activities": [
+        "matrius",
+        "determinants",
+        "sistemes-lineals-gauss",
+        "rouche-frobenius"
+      ],
+      "type": "exercici-solucions",
+      "notes": "Problemes PAU sobre matrius, amb solució. Institut Gelida."
+    },
+    {
+      "title": "Recull de problemes sobre sistemes d'equacions a les PAU",
+      "id": "gelida-sistemes-equacions-pau",
+      "drive_id": "1SiiSTZCWyxatAnWnBtlafnZGrRxO_A-B",
+      "format": "pdf",
+      "origin": "ins-gelida",
+      "courses": [
+        "2Bat"
+      ],
+      "math_sense": "algebraic",
+      "activities": [
+        "sistemes-equacions",
+        "sistemes-lineals-gauss",
+        "rouche-frobenius"
+      ],
+      "type": "exercici-solucions",
+      "notes": "Problemes PAU sobre sistemes d'equacions, amb solució. Institut Gelida."
+    },
+    {
+      "title": "VECTORES. Geometría del espacio",
+      "id": "mariel-mates-vectores-espacio",
+      "drive_id": "1dQBkCYrv4WVwIyQZoNXKysWv3Aqv416l",
+      "format": "pdf",
+      "origin": "mariel-mates",
+      "courses": [
+        "2Bat"
+      ],
+      "math_sense": "espacial",
+      "activities": [
+        "vectors-espai",
+        "producte-escalar"
+      ],
+      "type": "dossier",
+      "notes": "Resum visual: vectors fixos i lliures, operacions, combinació lineal, bases de R³, producte escalar i projecció. Las mates de Mariel."
+    },
+    {
+      "title": "Geometría en el espacio. Ecuaciones de la recta y el plano",
+      "id": "mariel-mates-ecuaciones-recta-plano",
+      "drive_id": "1ZfX-XN1DLGIhf1LFPVETp_u0v6gw5kd9",
+      "format": "pdf",
+      "origin": "mariel-mates",
+      "courses": [
+        "2Bat"
+      ],
+      "math_sense": "espacial",
+      "activities": [
+        "rectes-plans-espai"
+      ],
+      "type": "dossier",
+      "notes": "Resum visual: equacions vectorial, paramètrica, contínua i implícita de la recta i el pla. Las mates de Mariel."
+    },
+    {
+      "title": "Geometría en el espacio: ejemplo (recta y plano)",
+      "id": "mariel-mates-geometria-espacio-ejemplo",
+      "drive_id": "13vwk_ocVlXvN3Asyw9en5_Yllsh1dsEt",
+      "format": "pdf",
+      "origin": "mariel-mates",
+      "courses": [
+        "2Bat"
+      ],
+      "math_sense": "espacial",
+      "activities": [
+        "rectes-plans-espai"
+      ],
+      "type": "dossier",
+      "notes": "Exemple resolt de les equacions de la recta i el pla amb valors numèrics. Las mates de Mariel."
+    },
+    {
+      "title": "Geometría en el espacio: posiciones relativas y ángulos (1)",
+      "id": "mariel-mates-posiciones-relativas-1",
+      "drive_id": "16owpUSA-NoiZUgAC3pyXHru2C2jJ4Bia",
+      "format": "pdf",
+      "origin": "mariel-mates",
+      "courses": [
+        "2Bat"
+      ],
+      "math_sense": "espacial",
+      "activities": [
+        "rectes-plans-espai",
+        "distancies-angles"
+      ],
+      "type": "dossier",
+      "notes": "Posicions relatives de rectes, plans i tres plans, i angles entre rectes/plans. Las mates de Mariel."
+    },
+    {
+      "title": "Posiciones relativas de dos rectas y planos (2)",
+      "id": "mariel-mates-posiciones-relativas-2",
+      "drive_id": "1bF4iIClw3t6EF_-MVJJLIoMZ6f9ZbSS5",
+      "format": "pdf",
+      "origin": "mariel-mates",
+      "courses": [
+        "2Bat"
+      ],
+      "math_sense": "espacial",
+      "activities": [
+        "rectes-plans-espai"
+      ],
+      "type": "dossier",
+      "notes": "Posicions relatives de dues rectes, de dos plans i de recta-pla amb discussió de sistemes. Las mates de Mariel."
+    },
+    {
+      "title": "PRODUCTO MIXTO",
+      "id": "mariel-mates-producto-mixto",
+      "drive_id": "1jx9qsrj7Wei3n2xBe0cPD-p__mFHpl0e",
+      "format": "pdf",
+      "origin": "mariel-mates",
+      "courses": [
+        "2Bat"
+      ],
+      "math_sense": "espacial",
+      "activities": [
+        "producte-vectorial-mixt"
+      ],
+      "type": "dossier",
+      "notes": "Resum visual: producte mixt, propietats, volum del paral·lelepípede i del tetraedre. Las mates de Mariel."
+    },
+    {
+      "title": "PRODUCTO VECTORIAL",
+      "id": "mariel-mates-producto-vectorial",
+      "drive_id": "1S-lqEWP4a84NQpGsTC_daAj5xNayt2Ay",
+      "format": "pdf",
+      "origin": "mariel-mates",
+      "courses": [
+        "2Bat"
+      ],
+      "math_sense": "espacial",
+      "activities": [
+        "producte-vectorial-mixt"
+      ],
+      "type": "dossier",
+      "notes": "Resum visual: producte vectorial, propietats i àrees de paral·lelogram i triangle. Las mates de Mariel."
+    },
+    {
+      "title": "Probabilidad total y probabilidad condicionada",
+      "id": "mariel-mates-probabilidad-total-y-condicionada",
+      "drive_id": "1G_6gBIoZJML0HJ9jRfqFH6Z4PpuNC3tS",
+      "format": "pdf",
+      "origin": "mariel-mates",
+      "courses": [
+        "Bat"
+      ],
+      "math_sense": "estocastic",
+      "activities": [
+        "probabilitat-condicionada",
+        "teorema-bayes"
+      ],
+      "type": "dossier",
+      "notes": "Teorema de la probabilitat total, arbre de probabilitat condicionada i problema resolt de Venn. Las mates de Mariel."
+    },
+    {
+      "title": "Números complejos",
+      "id": "mariel-mates-numeros-complejos",
+      "drive_id": "1RabX5RxzYJUo6VBxnmEhuzn8Q42o_Znk",
+      "format": "pdf",
+      "origin": "mariel-mates",
+      "courses": [
+        "1Bat"
+      ],
+      "math_sense": "numeric",
+      "activities": [
+        "nombres-complexos"
+      ],
+      "type": "dossier",
+      "notes": "Resum complet: unitat imaginària, formes binòmica, cartesiana, polar i trigonomètrica, operacions, potències i arrels n-èsimes. Las mates de Mariel."
+    },
+    {
+      "title": "Superficies con GeoGebra 3D",
+      "id": "geogebra-superficies-3d",
+      "drive_id": "1UlO_KtF9gtojC72NLaMsQe88YZFEddYi",
+      "format": "pdf",
+      "origin": "geogebra",
+      "courses": [
+        "Bat"
+      ],
+      "math_sense": "espacial",
+      "activities": [
+        "cossos-geometrics",
+        "volums-arees-cossos",
+        "coniques"
+      ],
+      "type": "teoria",
+      "year": 2019,
+      "notes": "Taller JAEM (Ancochea, Arranz, Muñoz). Construcció de superfícies a la vista 3D de GeoGebra: superfícies de revolució, reglades, de Bézier, Spline bicúbiques, implícites/explícites i paramètriques. 27 activitats guiades."
+    }
+  ]
+}

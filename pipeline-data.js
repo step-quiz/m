@@ -1,72 +1,39 @@
-/* pipeline-data.js — Pont «repartiment de continguts» ↔ Florence ↔ CB
- * ════════════════════════════════════════════════════════════════════
- * El fa servir florence-cb.html (mode «El meu repartiment»), que el
- * carrega just després de repartiment-data.js. Cap dependència externa.
+/* pipeline-data.js — Fils didàctics: el pont entre els continguts del curs,
+ * les sessions Florence, les preguntes CB i el catàleg de material.
+ * El carreguen florence-cb.html (què proposar per a cada contingut) i
+ * banc-cb.html (filtre «Tema»).
  *
- * PROBLEMA QUE RESOL
- *   El professorat parteix del repartiment de continguts (què toca avui),
- *   no de la llista de sessions Florence. Aquest fitxer diu, per a cada
- *   contingut del repartiment, quina tasca rica de Florence el treballa i
- *   quines preguntes CB el consoliden.
+ * PIPELINES['<id>'] = {
+ *   label       text visible del fil. Al banc CB és el nom del tema.
+ *   nota        (opcional) per què aquesta tasca serveix per a això.
+ *   florence    [['<sessió>', <encaix 1-3>], …]
+ *   cb          [<id de pregunta>, …], de més a menys propera. Les 218 preguntes
+ *               de cb-items.json són, com a mínim, en un fil.
+ *   focus       (opcional) ['<activitat focus>', …], de florence-data.js.
+ *   activitats  (opcional) ['<tema del catàleg>', …], de vocabulary.activity a
+ *               manifest.json. D'aquí surt el pas «Més material del catàleg».
+ * }
  *
- * DUES TAULES
- *   PIPELINES          — el catàleg de «fils didàctics». Cada fil aplega
- *                        les sessions Florence i les preguntes CB que
- *                        treballen una mateixa idea matemàtica.
- *   CONTINGUT_PIPELINE — quins fils toca cada contingut del repartiment.
+ * CONTINGUT_PIPELINE['<CURS>|<sentit>/<tema.id>'] = { <posició>: ['<fil>', …] }
+ *   La posició és la del contingut dins del tema a repartiment-data.js, començant
+ *   per 1. Si hi insereixes o reordenes continguts, renumera-la també aquí.
+ *   La clau porta el curs perquè el mateix tema existeix a cursos diferents amb
+ *   continguts diferents. Un contingut sense entrada no és un error: vol dir que
+ *   ni Florence ni la prova CB el toquen.
  *
- * L'esquema és de dos nivells a propòsit: 251 continguts comparteixen
- * una quarantena d'idees. Corregir una llista de CB es fa UN cop, al fil,
- * i no contingut a contingut.
- *
- * FORMAT
- *   PIPELINES['<id>'] = {
- *     label:    text visible del fil,
- *     nota:     (opcional) per què aquesta tasca serveix per a això,
- *     florence: [ ['<id de sessió>', <encaix 1-3>], … ],
- *     cb:       [ <id de pregunta CB>, … ],
- *     focus:    (opcional) [ '<id d'activitat focus>', … ]
- *   }
- *
- *   Les activitats focus (FO_<curs>ESO_<nn>) són activitats curtes de
- *   Florence que ataquen un error típic. Viuen a PAYLOAD.focus, a
- *   florence-cb.html, i surten com a pas propi entre la tasca Florence i
- *   les preguntes CB de cada contingut que toqui el fil.
- *
- *   CONTINGUT_PIPELINE['<CURS>|<sentit>/<tema.id>'] = {
- *     <posició del contingut>: ['<id de fil>', …], …
- *   }
- *
- * REGLES
- *   - La clau PORTA EL CURS. El mateix «<sentit>/<tema.id>» existeix a
- *     cursos diferents amb continguts diferents (numeric/fraccions és a
- *     1r i a 2n, algebraic/llenguatge-algebraic als quatre cursos).
- *   - <posició> és el número que es veu al davant del contingut a
- *     repartiment.html, començant per 1. Si reordeneu o inseriu
- *     continguts dins d'un tema, cal renumerar aquí. florence-cb.html
- *     ignora en silenci les posicions que no existeixen.
- *   - Els ids de sessió han de ser al PAYLOAD de florence-cb.html i els
- *     ids CB han de tenir targeta a cb-img/CB<id>.png. Ara mateix això
- *     vol dir els 169 ids que ja referencia alguna sessió Florence.
- *   - Una sessió pot ser d'un curs diferent del contingut: és normal i
- *     desitjat (Pitàgores de 2n es treballa amb «Quadrats inclinats»,
- *     que és del graf de 3r). La interfície ho marca.
- *   - Un contingut sense entrada no és un error: vol dir que ni Florence
- *     ni la prova CB el toquen. La pàgina ho diu i ofereix el catàleg.
- *
- * ESTAT
- *   Esborrany generat el 05/09/2026 a partir dels nuclis de les 22
- *   sessions Florence i de les descripcions dels 166 ítems CB.
- *   L'01/10/2026 s'hi van afegir les dues primeres sessions de 1r i 4t
- *   (bloc I1 de Florence, raonament proporcional): «Sanefes» al fil
- *   'proporcionalitat' i «Qui té la raó?» a 'semblanca' i al fil nou
- *   'trigonometria', que tapa dos forats de 4t. El mateix dia hi van
- *   entrar les 10 activitats focus del bloc I1 (camp 'focus' de cinc fils).
- *   El 02/10/2026, dues activitats focus més de 1r del bloc I1 (El suc de taronja,
- *   La cinta elàstica) als fils 'proporcionalitat' i 'escala-plans'.
- *   ESTÀ PENSAT PER SER REVISAT pel departament: els encaixos (1-3) i la
- *   tria de preguntes són una proposta, no una veritat.
+ * Els encaixos i la tria de preguntes són una proposta del departament: es poden
+ * canviar. Després, node valida-dades.js.
  */
+
+/* Grups del filtre «Tema» del banc CB. La clau és el fil on comença cada grup, en
+   l'ordre de PIPELINES: un fil nou va al grup de la secció on el posis. */
+const GRUPS_FILS = {
+  'lectura-enunciats': 'Llegir i resoldre',
+  'patrons': 'Àlgebra i funcions',
+  'divisibilitat': 'Nombres',
+  'figures-planes': 'Geometria i mesura',
+  'estadistica-taules': 'Estadística i probabilitat',
+};
 
 const PIPELINES = {
 
@@ -74,14 +41,14 @@ const PIPELINES = {
     label: 'Llegir i interpretar un enunciat',
     nota:  'Els enunciats CB són textos densos amb taules i gràfics: val la pena treballar-los com a text abans que com a càlcul.',
     florence: [['F_2ESO_S05', 2], ['F_2ESO_S04', 1]],
-    cb: [109, 96, 190, 99, 195, 199, 210],
+    cb: [109, 96, 190, 99, 195, 199, 210, 106],
   },
 
   'resolucio-problemes': {
     label: 'Resoldre problemes amb estratègia',
     nota:  'Tasques de Thinking Classroom: primer buscar una estratègia, després calcular.',
     florence: [['F_2ESO_S04', 3], ['F_3ESO_S04', 3], ['F_2ESO_S09', 2]],
-    cb: [115, 116, 199, 179, 98, 195, 96],
+    cb: [115, 116, 199, 179, 98, 195, 96, 30, 4],
   },
 
   'recompte': {
@@ -89,6 +56,7 @@ const PIPELINES = {
     nota:  'Enumerar tots els casos de manera ordenada és la base de la combinatòria i de la probabilitat de Laplace.',
     florence: [['F_3ESO_S03', 3], ['F_2ESO_S04', 2], ['F_3ESO_S04', 2]],
     cb: [116, 179, 211, 212, 98],
+    activitats: ['combinatoria'],
   },
 
   'patrons': {
@@ -96,6 +64,7 @@ const PIPELINES = {
     nota:  'Continuar una sèrie i descriure com creix, abans de posar-hi lletres.',
     florence: [['F_2ESO_S07', 3], ['F_3ESO_S03', 3]],
     cb: [201, 202, 203, 70, 71, 72, 101, 51, 52, 168],
+    activitats: ['successions'],
   },
 
   'generalitzacio': {
@@ -103,24 +72,28 @@ const PIPELINES = {
     nota:  'El salt de «la figura 10 en té 21» a «la figura n en té 2n+1». És el nucli del sentit algebraic a l\'ESO.',
     florence: [['F_3ESO_S03', 3], ['F_2ESO_S11', 3], ['F_2ESO_S08', 2], ['F_2ESO_S07', 2]],
     cb: [73, 72, 169, 122, 203, 100, 50, 168, 65],
+    activitats: ['successions', 'llenguatge-algebraic'],
   },
 
   'llenguatge-algebraic': {
     label: 'Traduir un enunciat a llenguatge algebraic',
     florence: [['F_2ESO_S11', 3], ['F_3ESO_S09', 2]],
-    cb: [190, 21, 100, 122, 37, 178],
+    cb: [190, 21, 25, 150, 100, 122, 37, 178],
+    activitats: ['llenguatge-algebraic'],
   },
 
   'equacions': {
     label: 'Plantejar i resoldre equacions',
     florence: [['F_2ESO_S11', 2], ['F_3ESO_S09', 2]],
-    cb: [190, 21, 178, 87, 151, 175],
+    cb: [190, 21, 178, 87, 151, 175, 6, 57],
+    activitats: ['equacions'],
   },
 
   'sistemes': {
     label: 'Sistemes d\'equacions',
     florence: [['F_3ESO_S09', 3]],
     cb: [175, 87, 151, 21],
+    activitats: ['sistemes-equacions'],
   },
 
   'identitats-notables': {
@@ -128,31 +101,36 @@ const PIPELINES = {
     nota:  '(a+b)² vist com l\'àrea d\'un quadrat descompost: la demostració gràfica evita l\'error de repartir el quadrat.',
     florence: [['F_3ESO_S09', 3]],
     cb: [50, 65, 64, 132],
+    activitats: ['identitats-notables'],
   },
 
   'equacio-2n-grau': {
     label: 'Equació de segon grau',
     florence: [['F_3ESO_S09', 2], ['F_3ESO_S10', 2]],
     cb: [50, 75, 74, 65],
+    activitats: ['equacions-segon-grau'],
   },
 
   'funcions': {
     label: 'Funcions: taula, gràfic i fórmula',
     nota:  'Les quatre representacions d\'una funció i el pas d\'una a l\'altra.',
     florence: [['F_3ESO_S10', 3], ['F_2ESO_S11', 3], ['F_3ESO_S01', 2]],
-    cb: [24, 54, 170, 178, 176, 177, 56, 157, 125, 196, 123],
+    cb: [24, 54, 170, 178, 176, 177, 56, 157, 125, 196, 123, 7],
+    activitats: ['concepte-funcio'],
   },
 
   'funcio-afi': {
     label: 'Funció lineal i funció afí',
     florence: [['F_3ESO_S10', 3], ['F_2ESO_S11', 2]],
-    cb: [56, 157, 54, 24, 178, 176, 177, 162, 170, 197],
+    cb: [56, 157, 156, 55, 57, 22, 23, 25, 54, 24, 178, 176, 177, 162, 170, 197, 5],
+    activitats: ['funcio-lineal', 'recta-afi'],
   },
 
   'funcio-quadratica': {
     label: 'Funció quadràtica i paràbola',
     florence: [['F_3ESO_S10', 3], ['F_3ESO_S02', 2]],
     cb: [75, 74, 50, 143],
+    activitats: ['funcio-quadratica'],
   },
 
   'proporcionalitat-inversa': {
@@ -160,12 +138,14 @@ const PIPELINES = {
     nota:  'Rectangles de la mateixa àrea: la mateixa exploració que fa Florence amb perímetre fix, girada.',
     florence: [['F_2ESO_S01', 2], ['F_2ESO_S11', 2]],
     cb: [165, 182, 195],
+    activitats: ['proporcionalitat'],
   },
 
   'lectura-grafics': {
     label: 'Llegir i interpretar gràfics',
     florence: [['F_2ESO_S05', 3], ['F_3ESO_S10', 2], ['F_3ESO_S05', 2]],
-    cb: [58, 59, 155, 163, 123, 147, 93, 15, 110, 196, 1, 2, 197],
+    cb: [58, 59, 60, 155, 163, 123, 147, 148, 149, 93, 34, 36, 66, 15, 110, 196, 1, 2, 197],
+    activitats: ['taules-grafics-estadistics', 'concepte-funcio'],
   },
 
   'geogebra': {
@@ -180,54 +160,62 @@ const PIPELINES = {
     nota:  'A «Fent el préssec» la divisibilitat apareix com a condició del problema, no com a regla.',
     florence: [['F_2ESO_S09', 3]],
     cb: [19, 181, 51, 195],
+    activitats: ['divisibilitat'],
   },
 
   'fraccions': {
     label: 'Fraccions com a part d\'un tot',
     florence: [['F_2ESO_S08', 3], ['F_2ESO_S09', 3]],
-    cb: [198, 111, 112, 32, 185, 208, 94],
+    cb: [198, 111, 112, 32, 185, 208, 94, 83],
+    activitats: ['fraccions'],
   },
 
   'fraccio-quantitat': {
     label: 'Fracció d\'una quantitat',
     florence: [['F_2ESO_S09', 3], ['F_2ESO_S08', 2]],
     cb: [32, 185, 195, 198, 208, 111],
+    activitats: ['fraccions'],
   },
 
   'percentatges': {
     label: 'Percentatges',
     florence: [['F_2ESO_S03', 3], ['F_3ESO_S07', 3]],
-    cb: [108, 110, 193, 207, 95, 85, 39, 40, 16, 171, 146, 117],
+    cb: [108, 110, 140, 193, 207, 95, 139, 85, 39, 40, 16, 171, 146, 117],
     focus: ['FO_1ESO_01', 'FO_1ESO_02', 'FO_1ESO_04'],
+    activitats: ['percentatges'],
   },
 
   'percentatge-variacio': {
     label: 'Augments i disminucions percentuals',
     nota:  '+10 i +10% no són el mateix, i dos descomptes seguits no se sumen. És l\'error clàssic que ataca «Qui en dona més?».',
     florence: [['F_3ESO_S07', 3], ['F_2ESO_S03', 2]],
-    cb: [153, 37, 193, 85, 86, 40, 68, 67],
+    cb: [153, 136, 37, 193, 85, 86, 40, 68, 67],
     focus: ['FO_1ESO_03', 'FO_4ESO_01'],
+    activitats: ['percentatges'],
   },
 
   'proporcionalitat': {
     label: 'Proporcionalitat i comparació de raons',
     nota:  'Una raó compara dues quantitats («per cada hexàgon, 2 trapezis i 3 triangles»): no és una part del tot, com la fracció. «Sanefes» la construeix abans de parlar de proporcions.',
     florence: [['F_1ESO_S01', 3], ['F_3ESO_S07', 2], ['F_2ESO_S03', 2]],
-    cb: [194, 192, 184, 182, 174, 188, 186, 88, 69, 141, 54],
+    cb: [194, 8, 152, 192, 184, 182, 174, 188, 186, 88, 69, 141, 54, 5, 6],
     focus: ['FO_1ESO_04', 'FO_1ESO_05', 'FO_1ESO_06'],
+    activitats: ['proporcionalitat'],
   },
 
   'enters': {
     label: 'Nombres enters',
     florence: [['F_2ESO_S04', 2]],
     cb: [115, 199],
+    activitats: ['nombres-enters'],
   },
 
   'potencies': {
     label: 'Potències',
     nota:  'Plegar el paper n vegades: 2ⁿ apareix com a recompte abans que com a notació.',
     florence: [['F_2ESO_S08', 3]],
-    cb: [74, 143, 127, 65],
+    cb: [74, 143, 82, 127, 65],
+    activitats: ['potencies'],
   },
 
   'arrel': {
@@ -235,24 +223,27 @@ const PIPELINES = {
     nota:  'Al geoplà, l\'àrea d\'un quadrat inclinat és 5 i el costat √5: l\'arrel apareix com una longitud, no com una tecla.',
     florence: [['F_3ESO_S02', 3]],
     cb: [133, 131, 74, 75],
+    activitats: ['arrels-radicals'],
   },
 
   'decimals': {
     label: 'Nombres decimals',
     florence: [['F_2ESO_S03', 1]],
-    cb: [107, 192, 99],
+    cb: [107, 84, 31, 192, 99],
+    activitats: ['nombres-decimals'],
   },
 
   'estimacio': {
     label: 'Estimar i aproximar',
     florence: [['F_2ESO_S05', 2]],
-    cb: [99, 158, 218, 48],
+    cb: [99, 158, 90, 91, 92, 218, 48],
   },
 
   'figures-planes': {
     label: 'Reconèixer i compondre figures planes',
     florence: [['F_2ESO_S06', 3], ['F_2ESO_S01', 1]],
     cb: [200, 105, 204, 167, 131, 96],
+    activitats: ['figures-planes', 'poligons'],
   },
 
   'perimetre': {
@@ -260,12 +251,14 @@ const PIPELINES = {
     nota:  'Florence hi arriba comparant perímetre i àrea: quan un creix, l\'altre no ha de créixer per força.',
     florence: [['F_2ESO_S01', 3], ['F_2ESO_S11', 2]],
     cb: [104, 114, 216, 89, 191, 183],
+    activitats: ['arees-perimetres'],
   },
 
   'area-figures': {
     label: 'Àrea de figures planes i composades',
     florence: [['F_2ESO_S01', 3], ['F_2ESO_S06', 2]],
-    cb: [113, 215, 131, 105, 50, 132],
+    cb: [113, 215, 13, 131, 105, 53, 50, 132],
+    activitats: ['arees-perimetres'],
   },
 
   'area-escala': {
@@ -274,13 +267,15 @@ const PIPELINES = {
     florence: [['F_2ESO_S06', 3], ['F_3ESO_S02', 2]],
     cb: [14, 132, 131, 127, 50, 81, 138],
     focus: ['FO_2ESO_01', 'FO_2ESO_02', 'FO_2ESO_03'],
+    activitats: ['semblanca'],
   },
 
   'pitagores': {
     label: 'Teorema de Pitàgores',
     nota:  '«Quadrats inclinats» construeix a²+b²=c² des de l\'àrea al geoplà: el teorema surt com a patró d\'una taula, no com a fórmula donada.',
     florence: [['F_3ESO_S02', 3]],
-    cb: [133, 164, 131, 132, 74],
+    cb: [133, 164, 11, 47, 131, 132, 74],
+    activitats: ['pitagores'],
   },
 
   'semblanca': {
@@ -288,6 +283,7 @@ const PIPELINES = {
     florence: [['F_3ESO_S05', 3], ['F_4ESO_S01', 3], ['F_2ESO_S06', 2]],
     cb: [28, 9, 14, 81, 88, 132, 127, 138],
     focus: ['FO_3ESO_01', 'FO_3ESO_02'],
+    activitats: ['semblanca', 'tales'],
   },
 
   'trigonometria': {
@@ -295,30 +291,35 @@ const PIPELINES = {
     nota:  'La raó entre dos costats d\'un triangle rectangle només depèn de l\'angle. «Qui té la raó?» la fa descobrir mesurant triangles semblants, abans de posar-hi el nom de sinus, cosinus i tangent.',
     florence: [['F_4ESO_S01', 3]],
     cb: [10, 28, 9, 133, 164],
+    activitats: ['trigonometria', 'triangles-rectangles'],
   },
 
   'circumferencia': {
     label: 'Circumferència i cercle',
     florence: [['F_2ESO_S02', 1]],
-    cb: [166, 137, 138],
+    cb: [27, 166, 137, 138],
+    activitats: ['circumferencia-cercle'],
   },
 
   'angles': {
     label: 'Angles i la seva mesura',
     florence: [['F_3ESO_S08', 1]],
-    cb: [166, 205, 167],
+    cb: [26, 134, 166, 205, 167],
+    activitats: ['angles'],
   },
 
   'simetria': {
     label: 'Simetries i moviments al pla',
     florence: [['F_2ESO_S04', 2], ['F_3ESO_S08', 2]],
-    cb: [204, 205, 167, 105],
+    cb: [12, 204, 205, 167, 134, 49, 105],
+    activitats: ['moviments-pla'],
   },
 
   'coordenades': {
     label: 'Coordenades i moviments en graella',
     florence: [['F_2ESO_S07', 3], ['F_2ESO_S11', 2]],
     cb: [103, 119, 120, 102, 121, 124],
+    activitats: ['geometria-pla-cartesia'],
   },
 
   'escala-plans': {
@@ -326,12 +327,13 @@ const PIPELINES = {
     florence: [['F_2ESO_S07', 2], ['F_3ESO_S02', 1]],
     cb: [102, 81, 14, 96, 165, 183],
     focus: ['FO_1ESO_06'],
+    activitats: ['semblanca'],
   },
 
   'unitats': {
     label: 'Magnituds, unitats i canvis d\'unitat',
     florence: [['F_3ESO_S01', 2]],
-    cb: [165, 183, 99, 218],
+    cb: [165, 97, 213, 214, 154, 3, 183, 99, 218],
   },
 
   'poliedres': {
@@ -339,36 +341,42 @@ const PIPELINES = {
     nota:  'El pas 3D→2D i tornar. Les dues sessions «Podem construir-ho?» de 2n i 3r són la mateixa idea a dos nivells.',
     florence: [['F_2ESO_S02', 3], ['F_3ESO_S08', 3]],
     cb: [126, 80, 61, 62, 63, 42, 191, 144],
+    activitats: ['cossos-geometrics'],
   },
 
   'cos-revolucio': {
     label: 'Cossos de revolució',
     florence: [['F_2ESO_S02', 2]],
-    cb: [42, 137, 48],
+    cb: [42, 46, 47, 137, 48],
+    activitats: ['cossos-geometrics'],
   },
 
   'volum': {
     label: 'Volum de cossos',
     florence: [['F_3ESO_S01', 3]],
     cb: [137, 48, 160, 161, 127, 138, 130],
+    activitats: ['volums-arees-cossos'],
   },
 
   'visualitzacio-3d': {
     label: 'Visualització espacial en 3D',
     florence: [['F_2ESO_S02', 2], ['F_3ESO_S01', 2]],
     cb: [130, 129, 144, 161, 143],
+    activitats: ['cossos-geometrics'],
   },
 
   'estadistica-taules': {
     label: 'Taules i gràfics estadístics',
     florence: [['F_2ESO_S05', 3], ['F_3ESO_S05', 2]],
-    cb: [109, 93, 206, 210, 15, 173, 187, 94, 1, 2],
+    cb: [109, 145, 93, 206, 210, 29, 38, 139, 15, 173, 187, 94, 1, 2],
+    activitats: ['taules-grafics-estadistics', 'estadistica-descriptiva'],
   },
 
   'centralitzacio': {
     label: 'Mitjana, mediana i dispersió',
     florence: [['F_3ESO_S06', 3], ['F_2ESO_S05', 2]],
     cb: [118, 217, 35, 17, 41, 172, 158, 159],
+    activitats: ['mesures-centralitzacio', 'mesures-dispersio'],
   },
 
   'pensament-critic': {
@@ -380,14 +388,16 @@ const PIPELINES = {
 
   'probabilitat': {
     label: 'Probabilitat',
-    florence: [['F_2ESO_S010', 3], ['F_3ESO_S11', 3]],
+    florence: [['F_2ESO_S10', 3], ['F_3ESO_S11', 3]],
     cb: [128, 18, 33, 135, 78, 79, 209, 180, 189, 76, 77, 142, 43, 20, 44, 45],
+    activitats: ['probabilitat-basica'],
   },
 
   'combinatoria': {
     label: 'Combinatòria',
     florence: [['F_3ESO_S03', 2], ['F_3ESO_S11', 2]],
     cb: [179, 116, 211, 180],
+    activitats: ['combinatoria'],
   },
 };
 

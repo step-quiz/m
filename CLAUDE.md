@@ -28,17 +28,22 @@ repositori, si n'hi ha més avall, manen sobre aquestes quan diuen una altra cos
 - **Proves.** Abans de lliurar res, passa les proves del repositori i digues-ne el resultat.
 <!-- regles-comunes:fi -->
 
-## Aquest repositori
+## This repository
 
-**Material de Matemàtiques — INS Miquel Tarradell.** Llegeix primer:
+Mathematics material library of INS Miquel Tarradell, published at <https://m.step-quiz.net/>.
+Read [`README.md`](README.md) first, then [`ARCHITECTURE.md`](ARCHITECTURE.md) before touching code or
+data. [`MAINTENANCE.md`](MAINTENANCE.md) has recipes, including how to deliver a ZIP;
+[`ANNUAL-UPDATE.md`](ANNUAL-UPDATE.md), the yearly import; [`BACKLOG.md`](BACKLOG.md), closed decisions.
 
-- [`README.md`](README.md)
-- [`ARQUITECTURA.md`](ARQUITECTURA.md)
-- [`MANTENIMENT.md`](MANTENIMENT.md)
-- [`ACTUALITZACIO-ANUAL.md`](ACTUALITZACIO-ANUAL.md)
+- Markdown in English, for a cold-start Claude. UI and code comments in Catalan.
+- UI copy: «tu», short sentences. Titles in Catalan («Pitàgores», never «Pitágoras»).
+- Keep it simple, nice, intuitive: when in doubt, fewer buttons.
+- Every ZIP carries `_versio.txt` with the hash of the commit it started from.
 
-Proves (des de l'arrel del repositori):
+Checks, from the repo root:
 
 ```
 node valida-dades.js
 ```
+
+Then test the pages you changed at 1366, 683 and 390 px and with the keyboard only.

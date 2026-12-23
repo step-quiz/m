@@ -3,137 +3,12 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Extreu JSON — Material de matemàtiques (Gemini)</title>
+<title>Catalogar amb IA · Biblioteca digital</title>
+<link rel="stylesheet" href="common.css">
+<link rel="stylesheet" href="eines.css">
 <style>
-  :root {
-    --bg:        #f5f5f7;
-    --surface:   #ffffff;
-    --surface-2: #fafafa;
-    --surface-3: #f0f0f3;
-    --text:      #1d1d1f;
-    --text-2:    #6e6e73;
-    --text-3:    #aeaeb2;
-    --accent:    #0071e3;
-    --accent-soft: rgba(0,113,227,.10);
-    --green:     #34c759;
-    --green-soft: rgba(52,199,89,.12);
-    --amber:     #ff9f0a;
-    --red:       #ff3b30;
-    --divider:   rgba(0,0,0,.08);
-    --divider-2: rgba(0,0,0,.04);
-    --radius:    14px;
-    --radius-sm: 8px;
-    --radius-xs: 5px;
-    --sh:        0 1px 2px rgba(0,0,0,.04), 0 2px 8px rgba(0,0,0,.05);
-    --sh-md:     0 4px 16px rgba(0,0,0,.07), 0 2px 6px rgba(0,0,0,.04);
-    --sh-lg:     0 16px 48px rgba(0,0,0,.15);
-    --ease:      cubic-bezier(.4,0,.2,1);
-    --mono:      ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace;
-  }
-
-  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
-  html, body {
-    min-height: 100%;
-    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
-    background: var(--bg);
-    color: var(--text);
-    -webkit-font-smoothing: antialiased;
-    font-size: 14px;
-    line-height: 1.45;
-  }
-
-  button { font: inherit; color: inherit; background: none; border: none; cursor: pointer; }
-  input, select, textarea { font: inherit; color: inherit; }
-  a { color: var(--accent); }
-
-  /* ── Topbar ─────────────────────────────────────────────────────── */
-  .topbar {
-    position: sticky; top: 0; z-index: 20;
-    display: flex; align-items: center; gap: 14px;
-    padding: 11px 22px;
-    background: rgba(255,255,255,.92);
-    backdrop-filter: saturate(180%) blur(20px);
-    -webkit-backdrop-filter: saturate(180%) blur(20px);
-    border-bottom: 1px solid var(--divider);
-  }
-  .topbar h1 { font-size: 15px; font-weight: 700; letter-spacing: -.01em; }
-  .topbar h1 .h-sub { color: var(--text-2); font-weight: 500; margin-left: 6px; }
-  .topbar .spacer { flex: 1; }
-  .topbar a.back { font-size: 12px; color: var(--text-2); text-decoration: none; }
-  .topbar a.back:hover { color: var(--text); }
-
-  .btn {
-    padding: 7px 14px;
-    border-radius: 980px;
-    font-size: 12px;
-    font-weight: 600;
-    transition: background .12s, color .12s, box-shadow .12s;
-    display: inline-flex; align-items: center; gap: 5px;
-  }
-  .btn svg { width: 12px; height: 12px; }
-  .btn-prim  { background: var(--accent); color: #fff; box-shadow: var(--sh); }
-  .btn-prim:hover { background: #0064cc; }
-  .btn-prim:disabled { background: var(--text-3); cursor: default; box-shadow: none; }
-  .btn-ghost { background: var(--surface-3); color: var(--text-2); }
-  .btn-ghost:hover { background: var(--divider); color: var(--text); }
-
-  /* ── Layout ─────────────────────────────────────────────────────── */
-  .container { max-width: 1100px; margin: 0 auto; padding: 22px 22px 80px; }
-  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; align-items: start; }
-  @media (max-width: 860px) { .grid { grid-template-columns: 1fr; } }
-
-  .panel {
-    background: var(--surface);
-    border-radius: var(--radius);
-    box-shadow: var(--sh);
-    margin-bottom: 16px;
-  }
-  .panel-head {
-    display: flex; align-items: center; gap: 10px;
-    padding: 14px 18px;
-    border-bottom: 1px solid var(--divider-2);
-  }
-  .panel-head h2 { font-size: 14px; font-weight: 700; letter-spacing: -.01em; flex: 1; }
-  .panel-head .panel-hint { font-size: 11px; color: var(--text-3); font-weight: 500; }
-  .panel-body { padding: 16px 18px; }
-
-  /* ── Drop zone ──────────────────────────────────────────────────── */
-  .drop-zone {
-    border: 2px dashed var(--text-3);
-    border-radius: var(--radius);
-    background: var(--surface-2);
-    padding: 40px 24px;
-    text-align: center;
-    transition: border-color .15s, background .15s;
-    cursor: pointer;
-  }
-  .drop-zone.dragover { border-color: var(--accent); background: var(--accent-soft); }
-  .drop-zone .dz-icon { width: 40px; height: 40px; color: var(--text-3); margin: 0 auto 10px; }
-  .drop-zone h3 { font-size: 15px; font-weight: 700; margin-bottom: 4px; }
-  .drop-zone p { color: var(--text-2); font-size: 12px; margin-bottom: 12px; }
-  .drop-zone input[type=file] { display: none; }
-
-  .filechip {
-    display: inline-flex; align-items: center; gap: 8px;
-    margin-top: 12px;
-    padding: 6px 8px 6px 12px;
-    background: var(--surface-3);
-    border-radius: 980px;
-    font-size: 12px; font-weight: 600;
-  }
-  .filechip .fc-pill {
-    padding: 2px 7px; border-radius: 980px; font-size: 10px; font-weight: 700;
-    background: rgba(192,57,43,.10); color: #c0392b;
-  }
-  .filechip .fc-pill.doc { background: rgba(37,99,235,.10); color: #2563eb; }
-  .filechip .fc-x {
-    width: 20px; height: 20px; border-radius: 50%;
-    display: inline-flex; align-items: center; justify-content: center;
-    background: var(--surface); color: var(--text-3);
-  }
-  .filechip .fc-x:hover { background: var(--red); color: #fff; }
-  .filechip .fc-x svg { width: 9px; height: 9px; }
+  .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; align-items: start; }
+  @media (max-width: 860px) { .grid { grid-template-columns: minmax(0, 1fr); } }
 
   /* ── Preview ────────────────────────────────────────────────────── */
   .preview {
@@ -154,70 +29,47 @@
 
   /* ── Settings ───────────────────────────────────────────────────── */
   .setting-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
-  .setting-row label { font-size: 12px; font-weight: 600; color: var(--text-2); }
+  .setting-row label { font-size: 13px; font-weight: 600; color: var(--text-2); }
   .setting-row input[type=password], .setting-row input[type=text] {
     flex: 1; min-width: 220px;
     padding: 7px 10px;
     background: var(--surface-2);
     border: 1px solid var(--divider);
     border-radius: var(--radius-xs);
-    font-family: var(--mono); font-size: 12px;
+    font-family: var(--mono); font-size: 13px;
   }
-  .setting-row input:focus {
-    outline: none; background: var(--surface);
-    border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft);
+  .setting-row input:focus { background: var(--surface);
+    border-color: var(--accent);
   }
-  .note {
-    font-size: 11px; color: var(--text-3); margin-top: 8px; line-height: 1.5;
-  }
-  .note code { font-family: var(--mono); background: var(--surface-3); padding: 1px 5px; border-radius: 4px; color: var(--text-2); }
-
-  /* ── Status / progress ──────────────────────────────────────────── */
-  .status {
-    display: flex; align-items: center; gap: 9px;
-    padding: 12px 14px;
-    border-radius: var(--radius-sm);
-    font-size: 13px; font-weight: 600;
-    background: var(--accent-soft); color: var(--accent);
-    margin-bottom: 14px;
-  }
-  .status.err { background: rgba(255,59,48,.10); color: var(--red); }
-  .status.ok  { background: var(--green-soft); color: #1a8a3a; }
-  .status[hidden] { display: none; }
-  .spinner {
-    width: 15px; height: 15px; border-radius: 50%;
-    border: 2px solid var(--accent-soft); border-top-color: var(--accent);
-    animation: spin .7s linear infinite; flex-shrink: 0;
-  }
-  @keyframes spin { to { transform: rotate(360deg); } }
 
   /* ── Result ─────────────────────────────────────────────────────── */
   .result-empty { text-align: center; padding: 40px 16px; color: var(--text-3); font-size: 13px; }
   .result-empty svg { width: 34px; height: 34px; margin-bottom: 8px; opacity: .6; }
 
   .summary { display: grid; gap: 9px; margin-bottom: 16px; }
-  .summary .srow { display: grid; grid-template-columns: 130px 1fr; gap: 10px; align-items: start; }
+  .summary .srow { display: grid; grid-template-columns: minmax(84px, 130px) minmax(0, 1fr); gap: 10px; align-items: start; }
+  @media (max-width: 700px) { .summary .srow { grid-template-columns: 84px minmax(0, 1fr); } }
   .summary .srow .skey {
-    font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: .06em;
+    font-size: 13px; font-weight: 700;
     color: var(--text-3); padding-top: 4px;
   }
   .summary .schips { display: flex; flex-wrap: wrap; gap: 5px; }
   .summary .schip {
     display: inline-flex; align-items: center; gap: 5px;
     padding: 3px 9px; border-radius: 980px;
-    background: var(--surface-3); font-size: 12px; color: var(--text);
+    background: var(--surface-3); font-size: 13px; color: var(--text);
   }
-  .summary .schip .schip-slug { font-family: var(--mono); font-size: 10px; color: var(--text-3); }
+  .summary .schip .schip-slug { font-family: var(--mono); font-size: 13px; color: var(--text-3); }
   .summary .sval { font-size: 13px; padding-top: 2px; }
   .summary .sval.muted { color: var(--text-3); font-style: italic; }
-  .summary .sval.mono { font-family: var(--mono); font-size: 12px; }
+  .summary .sval.mono { font-family: var(--mono); font-size: 13px; }
 
   .json-box {
     position: relative;
     background: #1d1d1f; color: #f5f5f7;
     border-radius: var(--radius-sm);
     padding: 14px 16px;
-    font-family: var(--mono); font-size: 12px; line-height: 1.55;
+    font-family: var(--mono); font-size: 13px; line-height: 1.55;
     overflow-x: auto;
     white-space: pre;
   }
@@ -231,17 +83,15 @@
     background: var(--surface-2);
     border: 1px solid var(--divider);
     border-radius: var(--radius-xs);
-    font-family: var(--mono); font-size: 12px;
+    font-family: var(--mono); font-size: 13px;
   }
-  .result-drive:focus {
-    outline: none; background: var(--surface);
-    border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft);
+  .result-drive:focus { background: var(--surface);
+    border-color: var(--accent);
   }
-  .json-actions .btn-prim { flex-shrink: 0; }
 
   .warn-inline {
-    font-size: 11px; color: var(--amber); font-weight: 600;
-    background: rgba(255,159,10,.12); padding: 2px 8px; border-radius: 980px;
+    font-size: 13px; color: var(--amber); font-weight: 600;
+    background: var(--amber-bg); padding: 2px 8px; border-radius: 980px;
   }
 
   /* ── Basket ─────────────────────────────────────────────────────── */
@@ -252,12 +102,12 @@
     background: var(--surface-2);
     padding: 12px 14px;
   }
-  .basket-item.no-drive { border-color: rgba(255,159,10,.5); background: rgba(255,159,10,.05); }
+  .basket-item.no-drive { border-color: var(--amber-line); background: var(--amber-bg); }
   .basket-item .bi-top { display: flex; align-items: flex-start; gap: 10px; }
   .basket-item .bi-main { flex: 1; min-width: 0; }
-  .basket-item .bi-title { font-size: 13px; font-weight: 700; letter-spacing: -.01em; }
+  .basket-item .bi-title { font-size: 13px; font-weight: 700; }
   .basket-item .bi-meta { margin-top: 5px; display: flex; flex-wrap: wrap; gap: 4px; }
-  .basket-item .bi-meta .schip { font-size: 11px; padding: 2px 8px; }
+  .basket-item .bi-meta .schip { font-size: 13px; padding: 2px 8px; }
   .basket-item .bi-x {
     width: 22px; height: 22px; border-radius: 50%; flex-shrink: 0;
     display: inline-flex; align-items: center; justify-content: center;
@@ -267,8 +117,7 @@
   .basket-item .bi-x svg { width: 10px; height: 10px; }
   .basket-item .bi-drive { margin-top: 10px; }
   .basket-item .bi-drive label {
-    display: block; font-size: 10px; font-weight: 700; text-transform: uppercase;
-    letter-spacing: .06em; color: var(--text-3); margin-bottom: 4px;
+    display: block; font-size: 13px; font-weight: 700; color: var(--text-3); margin-bottom: 4px;
   }
   .basket-item .bi-drive input {
     width: 100%;
@@ -276,34 +125,22 @@
     background: var(--surface);
     border: 1px solid var(--divider);
     border-radius: var(--radius-xs);
-    font-family: var(--mono); font-size: 11px;
+    font-family: var(--mono); font-size: 13px;
   }
-  .basket-item .bi-drive input:focus {
-    outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft);
+  .basket-item .bi-drive input:focus { border-color: var(--accent);
   }
-  .basket-item .bi-drive .bi-drive-hint { font-size: 10px; color: var(--amber); font-weight: 600; margin-top: 4px; }
+  .basket-item .bi-drive .bi-drive-hint { font-size: 13px; color: var(--amber); font-weight: 600; margin-top: 4px; }
   .basket-actions { display: flex; gap: 8px; margin-top: 14px; flex-wrap: wrap; }
   .basket-actions[hidden] { display: none; }
-
-  /* Toast */
-  .toast {
-    position: fixed; bottom: 22px; left: 50%; transform: translateX(-50%);
-    z-index: 200;
-    padding: 10px 18px;
-    background: var(--text); color: #fff;
-    border-radius: 980px; font-size: 13px; font-weight: 600;
-    box-shadow: var(--sh-lg);
-  }
-  .toast.is-err { background: var(--red); }
-  .toast[hidden] { display: none; }
+  .preview embed, .preview iframe { height: min(420px, 60vh); }
 </style>
 </head>
 <body>
-  <div class="topbar">
-    <h1>Extreu JSON<span class="h-sub">— inspecció visual → entrada de manifest</span></h1>
-    <span class="spacer"></span>
-    <a class="back" href="afegir-material.html">↗ Editor del manifest</a>
-  </div>
+<header id="cap"></header>
+<script src="common.js"></script>
+<div class="eina">
+  <div><h1>Catalogar amb IA</h1><p>Deixa-hi un PDF o un Word i Gemini en proposa la fitxa. Tu la revises abans que entri al catàleg.</p></div>
+</div>
 
   <div class="container">
     <div class="grid">
@@ -316,18 +153,11 @@
             <span class="panel-hint">PDF o DOCX</span>
           </div>
           <div class="panel-body">
-            <div class="drop-zone" id="drop-zone">
-              <svg class="dz-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M14 3v4a1 1 0 0 0 1 1h4"/>
-                <path d="M17 21H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h7l5 5v11a2 2 0 0 1-2 2z"/>
-                <path d="M12 11v6M9.5 13.5 12 11l2.5 2.5"/>
-              </svg>
-              <h3>Arrossega un fitxer aquí</h3>
-              <p>o fes clic per triar-lo · PDF, DOCX</p>
-              <span class="btn btn-ghost">Tria un fitxer</span>
-              <input type="file" id="file-input" accept=".pdf,.docx,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document">
-              <div id="filechip-slot"></div>
-            </div>
+            <label class="zona" id="drop-zone">
+              <b>Deixa aquí un fitxer</b> o fes clic per triar-lo (PDF o Word)
+              <input class="sr" type="file" id="file-input" accept=".pdf,.docx,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document">
+            </label>
+            <div id="filechip-slot"></div>
             <div id="preview-slot"></div>
           </div>
         </div>
@@ -338,24 +168,21 @@
           </div>
           <div class="panel-body">
             <div class="setting-row">
-              <label for="api-key">Clau Gemini</label>
-              <input id="api-key" type="password" placeholder="AIza… (Google AI Studio)" autocomplete="off" spellcheck="false">
-              <button class="btn btn-ghost" id="load-models">Carrega models</button>
+              <label for="api-key">Clau de Gemini</label>
+              <input id="api-key" type="password" placeholder="AIza…" autocomplete="off" spellcheck="false">
+              <button class="btn sm" id="load-models">Carrega models</button>
             </div>
             <div class="setting-row" style="margin-top:10px">
               <label for="model-sel">Model</label>
-              <select id="model-sel" style="flex:1; min-width:220px; padding:7px 10px; background:var(--surface-2); border:1px solid var(--divider); border-radius:var(--radius-xs); font-family:var(--mono); font-size:12px;">
-                <option value="gemini-2.5-flash">gemini-2.5-flash</option>
-                <option value="gemini-2.5-pro">gemini-2.5-pro</option>
-                <option value="gemini-2.0-flash">gemini-2.0-flash</option>
+              <select id="model-sel" class="camp" style="flex:1; min-width:220px; min-height:40px; font-size:14px">
+                <option>gemini-flash-latest</option>
+                <option>gemini-pro-latest</option>
               </select>
             </div>
             <div class="note">
-              La clau de <strong>Google AI Studio</strong> es fa servir només en memòria i s'envia directament a <code>generativelanguage.googleapis.com</code>; mai es desa.
-              Prem <strong>Carrega models</strong> per llistar només els models que la teva clau pot fer servir (així evites l'error de «model no trobat»).
-              <br><strong>Avís:</strong> si publiques aquesta pàgina, qualsevol que la visiti pot veure la clau al codi de xarxa. Fes-la servir només per a ús personal/local i restringeix-la a aquesta API a la consola de Google.
+              La clau és la teva, de <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">Google AI Studio</a>. Es queda en aquesta pestanya, només s'envia a Google i no es desa enlloc.
+              Si algun model no va, prem «Carrega models» per veure els que admet la teva clau.
             </div>
-            <div class="note" id="vocab-note"></div>
           </div>
         </div>
       </div>
@@ -366,7 +193,7 @@
 
         <div class="panel">
           <div class="panel-head">
-            <h2>Entrada de manifest</h2>
+            <h2>Fitxa proposada</h2>
             <span class="panel-hint" id="result-hint"></span>
           </div>
           <div class="panel-body">
@@ -375,7 +202,7 @@
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
                   <path d="M4 7h16M4 12h10M4 17h7"/>
                 </svg>
-                <div>Tria un document per generar la seva entrada JSON.</div>
+                <div>Quan hi deixis un document, la proposta sortirà aquí.</div>
               </div>
             </div>
           </div>
@@ -384,28 +211,28 @@
         <!-- ── Cistella: entrades acumulades ──────────────────────── -->
         <div class="panel">
           <div class="panel-head">
-            <h2>Cistella</h2>
+            <h2>Fitxes a punt</h2>
             <span class="panel-hint" id="basket-count">buida</span>
           </div>
           <div class="panel-body">
             <div class="note" style="margin-top:0;margin-bottom:12px">
-              Cada document analitzat s'acumula aquí. Enganxa l'<strong>enllaç de Drive</strong> de cada fitxer i, quan tinguis tots els que vulguis, porta'ls de cop a l'editor del manifest. <strong>La cistella es perd si tanques la pestanya.</strong>
+              Posa a cada una l'enllaç del Drive i, quan les tinguis totes, porta-les a l'editor del catàleg. Si tanques la pestanya es perden.
             </div>
             <div id="basket-slot">
               <div class="result-empty" id="basket-empty">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
                   <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/>
                 </svg>
-                <div>Encara no hi ha cap entrada. Analitza un document per començar.</div>
+                <div>Encara no n'hi ha cap.</div>
               </div>
             </div>
             <div class="basket-actions" id="basket-actions" hidden>
-              <button class="btn btn-prim" id="send-basket" title="Obre afegir-material.html amb totes les entrades per revisar-les una a una">
+              <button class="btn pri" id="send-basket">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3h7v7"/><path d="M10 14L21 3"/><path d="M21 14v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5"/></svg>
-                Edita-ho tot al manifest →
+                Porta-les a l'editor
               </button>
-              <button class="btn btn-ghost" id="copy-basket" title="Copia totes les entrades com un array JSON">Copia tot (JSON)</button>
-              <button class="btn btn-ghost" id="clear-basket" title="Buida la cistella">Buida</button>
+              <button class="btn" id="copy-basket">Copia el JSON</button>
+              <button class="btn net" id="clear-basket">Buida-ho</button>
             </div>
           </div>
         </div>
@@ -417,23 +244,12 @@
   <div class="toast" id="toast" hidden></div>
 
 <script src="lib/mammoth.browser.min.js"></script>
-<script src="common.js"></script>
 <script>
 "use strict";
 
-/* ─── FALLBACK VOCABULARY ───────────────────────────────────────────────
-   This is NOT the source of truth. The real vocabulary lives in manifest.json.
-   Served over HTTP, this page fetches manifest.json on load and the working
-   copy `vocab` below is overwritten with it (see the sync near the bottom).
-   These baked-in values are only a fallback for when that fetch can't run
-   (e.g. opening the file via file://); don't assume they're up to date.
-   FALLBACK_VOCAB and FALLBACK_LABELS are defined in common.js. */
-// Working copy: starts as the fallback, replaced by manifest.json when synced.
-let vocab = JSON.parse(JSON.stringify(FALLBACK_VOCAB));
-
-/* Fallback labels (same story as FALLBACK_VOCAB above). */
-// Working copy: starts as the fallback, merged with manifest.json when synced.
-let labels = Object.assign({}, FALLBACK_LABELS);
+/* The vocabulary always comes from manifest.json (loaded at the bottom). */
+let vocab = null;
+let labels = {};
 
 /* ─── STATE ─────────────────────────────────────────────────────── */
 const state = {
@@ -510,12 +326,12 @@ function renderFileChip() {
   $('filechip-slot').innerHTML = `
     <div class="filechip">
       <span class="fc-pill ${state.format === 'doc' ? 'doc' : ''}">${state.format === 'doc' ? 'DOCX' : 'PDF'}</span>
-      <span>${escHtml(f.name)}</span>
-      <button class="fc-x" id="fc-x" title="Treu el fitxer">
+      <span class="fc-name">${escHtml(f.name)}</span>
+      <button class="fc-x" id="fc-x" aria-label="Treu el fitxer" title="Treu el fitxer">
         <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 2l8 8M10 2l-8 8"/></svg>
       </button>
     </div>`;
-  $('fc-x').onclick = (e) => { e.stopPropagation(); clearFile(); };
+  $('fc-x').onclick = clearFile;
 }
 
 async function renderPreview() {
@@ -570,13 +386,15 @@ function buildInstruction() {
     "- \"courses\": array de slugs de course als quals va dirigit, deduïts del nivell i contingut.",
     "- \"math_sense\": un sol slug de math_sense, el sentit matemàtic predominant.",
     "- \"activities\": array de slugs d'activity que cobreix el document; tria els més específics.",
+    "- \"lang\": \"es\" si el document és en castellà i \"ca\" si és en català.",
+    "- \"notes\": una frase en català (màxim 25 paraules) que digui què s'hi fa, perquè un professor el pugui triar sense obrir-lo. No repeteixis el títol.",
     "- \"type\": un sol slug de type segons la naturalesa del material (recull d'activitats per a l'alumnat → \"dossier\"; fitxa d'exercicis → \"exercici\"; amb solucions → \"exercici-solucions\"; prova d'avaluació → \"examen\"; apunts → \"teoria\").",
     "",
     "REGLES GENERALS:",
     "- Fes servir NOMÉS slugs presents al vocabulari. No inventis valors.",
     "- Omet els camps opcionals que no puguis determinar amb confiança (excepte title, id, drive_id i format, que sempre hi han de ser).",
     "- Respon NOMÉS amb l'objecte JSON, sense ```json, sense text ni comentaris.",
-    "- Ordre de claus: title, id, drive_id, format, origin, courses, math_sense, activities, type.",
+    "- Ordre de claus: title, id, drive_id, format, origin, courses, math_sense, activities, type, lang, notes.",
   ].join('\n');
 }
 
@@ -631,9 +449,11 @@ function buildResponseSchema() {
       math_sense: { type: 'STRING', enum: vocab.math_sense },
       activities: { type: 'ARRAY', items: { type: 'STRING', enum: vocab.activity } },
       type:       { type: 'STRING', enum: vocab.type },
+      lang:       { type: 'STRING', enum: ['ca', 'es'] },
+      notes:      { type: 'STRING' },
     },
     required: ['title', 'id', 'drive_id', 'format'],
-    propertyOrdering: ['title','id','drive_id','format','origin','courses','math_sense','activities','type'],
+    propertyOrdering: ['title','id','drive_id','format','origin','courses','math_sense','activities','type','lang','notes'],
   };
 }
 
@@ -641,14 +461,13 @@ function buildResponseSchema() {
 async function callModel(parts) {
   const key = $('api-key').value.trim();
   if (!key) throw new Error('Cal una clau de Gemini API. Posa-la a Configuració.');
-  const model = ($('model-sel').value || '').trim() || 'gemini-2.5-flash';
+  const model = ($('model-sel').value || '').trim() || 'gemini-flash-latest';
 
   const body = {
     contents: [{ role: 'user', parts }],
     generationConfig: {
       responseMimeType: 'application/json',
       responseSchema: buildResponseSchema(),
-      temperature: 0,
     },
   };
 
@@ -722,11 +541,17 @@ function normaliseEntry(raw) {
   const type = single(raw.type, vocab.type, 'type');
   if (type) out.type = type;
 
+  if (raw.lang === 'es') out.lang = 'es';   // el català és el normal i no es marca
+  const notes = String(raw.notes || '').trim();
+  if (notes) out.notes = notes;
+
   return { entry: out, warnings };
 }
 
 /* ─── RENDER RESULT ─────────────────────────────────────────────── */
-const FIELD_ORDER = ['title','id','drive_id','format','origin','courses','math_sense','activities','type'];
+const FIELD_ORDER = ['title','id','drive_id','format','origin','courses','math_sense','activities','type','lang','notes'];
+// How each field is called on screen
+const FIELD_NAMES = { title: 'Títol', id: 'ID', drive_id: 'Drive', format: 'Format', origin: 'Origen', courses: 'Cursos', math_sense: 'Sentit', activities: 'Temes', type: 'Tipus', lang: 'Idioma', notes: 'Descripció' };
 const SINGLE_VOCAB = { format: true, origin: true, math_sense: true, type: true };
 const MULTI_VOCAB  = { courses: true, activities: true };
 
@@ -750,7 +575,7 @@ function renderEmptyResult() {
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
         <path d="M4 7h16M4 12h10M4 17h7"/>
       </svg>
-      <div>Tria un document per generar la seva entrada JSON.</div>
+      <div>Quan hi deixis un document, la proposta sortirà aquí.</div>
     </div>`;
 }
 
@@ -769,17 +594,17 @@ function renderResult(entry, warnings) {
       } else if (k === 'format') {
         valHtml = `<div class="schips">${chip(entry[k])}</div>`;
       } else if (k === 'drive_id') {
-        valHtml = `<div class="sval muted">buit — omple'l manualment (no és visible al document)</div>`;
+        valHtml = `<div class="sval muted">enganxa'n l'enllaç aquí sota</div>`;
       } else if (k === 'id') {
         valHtml = `<div class="sval mono">${escHtml(entry[k])}</div>`;
       } else {
-        valHtml = `<div class="sval">${escHtml(entry[k])}</div>`;
+        valHtml = `<div class="sval">${escHtml(k === 'lang' ? 'Castellà' : entry[k])}</div>`;
       }
-      return `<div class="srow"><div class="skey">${escHtml(k)}</div>${valHtml}</div>`;
+      return `<div class="srow"><div class="skey">${FIELD_NAMES[k]}</div>${valHtml}</div>`;
     }).join('');
 
   const warnHtml = warnings.length
-    ? `<div style="margin-bottom:14px"><span class="warn-inline">${warnings.length} avís(os)</span>
+    ? `<div style="margin-bottom:14px"><span class="warn-inline">${warnings.length === 1 ? 'Un avís' : warnings.length + ' avisos'}</span>
         <div class="note">${warnings.map(escHtml).join('<br>')}</div></div>`
     : '';
 
@@ -789,11 +614,11 @@ function renderResult(entry, warnings) {
     <div class="json-box" id="json-box">${highlightJson(entry)}</div>
     <div class="json-actions">
       <input type="text" id="result-drive" class="result-drive"
-             placeholder="Enganxa enllaç Drive"
+             placeholder="Enganxa-hi l'enllaç del Drive" aria-label="Enllaç del Drive"
              autocomplete="off" spellcheck="false">
-      <button class="btn btn-prim" id="add-basket" title="Afegeix aquesta entrada a la cistella (amb l'enllaç de Drive si l'has enganxat)">
+      <button class="btn pri" id="add-basket">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg>
-        Afegeix a la cistella
+        Afegeix-la a la llista
       </button>
     </div>`;
 
@@ -831,7 +656,7 @@ function addToBasket(entry, driveLink) {
   item.drive_id = pasted || item.drive_id || '';
   state.basket.push(item);
   renderBasket();
-  toast('Afegit a la cistella (' + state.basket.length + ')');
+  toast('Fitxa a punt');
   // Clear the single-result slot and the file so the next document starts clean.
   clearFile();
 }
@@ -842,7 +667,7 @@ function removeFromBasket(uid) {
 }
 
 function clearBasket() {
-  if (state.basket.length && !confirm('Buidar la cistella? Es perdran ' + state.basket.length + ' entrada(es).')) return;
+  if (state.basket.length && !confirm('Vols esborrar les fitxes a punt? N\'hi ha ' + state.basket.length + '.')) return;
   state.basket = [];
   renderBasket();
 }
@@ -875,14 +700,14 @@ function renderBasket() {
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
           <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/>
         </svg>
-        <div>Encara no hi ha cap entrada. Analitza un document per començar.</div>
+        <div>Encara no n'hi ha cap.</div>
       </div>`;
     actions.hidden = true;
     count.textContent = 'buida';
     return;
   }
 
-  count.textContent = state.basket.length + (state.basket.length === 1 ? ' entrada' : ' entrades');
+  count.textContent = state.basket.length + (state.basket.length === 1 ? ' fitxa' : ' fitxes');
   slot.innerHTML = '<div class="basket-list">' + state.basket.map(it => {
     const noDrive = !it.drive_id;
     return `
@@ -892,16 +717,16 @@ function renderBasket() {
             <div class="bi-title">${escHtml(it.title || 'Sense títol')}</div>
             <div class="bi-meta">${basketChips(it)}</div>
           </div>
-          <button class="bi-x" data-act="remove" title="Treu de la cistella">
+          <button class="bi-x" data-act="remove" aria-label="Treu-la de la llista" title="Treu-la de la llista">
             <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 2l8 8M10 2l-8 8"/></svg>
           </button>
         </div>
         <div class="bi-drive">
-          <label>Enllaç o ID de Drive</label>
-          <input type="text" data-act="drive" value="${escHtml(it.drive_id)}"
-                 placeholder="enganxa https://drive.google.com/file/d/… o l'ID directament"
+          <label for="drive-${it._uid}">Enllaç del Drive</label>
+          <input type="text" id="drive-${it._uid}" data-act="drive" value="${escHtml(it.drive_id)}"
+                 placeholder="https://drive.google.com/file/d/…"
                  autocomplete="off" spellcheck="false">
-          ${noDrive ? '<div class="bi-drive-hint">⚠ sense enllaç de Drive — caldrà per poder-la afegir al manifest</div>' : ''}
+          ${noDrive ? '<div class="bi-drive-hint">Sense l\'enllaç no es podrà afegir al catàleg</div>' : ''}
         </div>
       </div>`;
   }).join('') + '</div>';
@@ -926,19 +751,19 @@ function basketPayload() {
 }
 
 function sendBasketToEditor() {
-  if (!state.basket.length) { toast('La cistella és buida', true); return; }
+  if (!state.basket.length) { toast('Encara no hi ha cap fitxa', true); return; }
   const payload = encodeURIComponent(JSON.stringify(basketPayload()));
   window.open('afegir-material.html#queue=' + payload, '_blank', 'noopener');
 }
 
 function copyBasket() {
-  if (!state.basket.length) { toast('La cistella és buida', true); return; }
-  copyText(JSON.stringify(basketPayload(), null, 2), 'Cistella copiada (' + state.basket.length + ')');
+  if (!state.basket.length) { toast('Encara no hi ha cap fitxa', true); return; }
+  copyText(JSON.stringify(basketPayload(), null, 2), 'JSON copiat');
 }
 
 /* ─── ORCHESTRATION ─────────────────────────────────────────────── */
 async function run() {
-  if (!state.file || state.busy) return;
+  if (!state.file || state.busy || !vocab) return;
   state.busy = true;
   setStatus('Analitzant el document amb Gemini…', '', true);
   try {
@@ -949,7 +774,7 @@ async function run() {
     catch (e) { throw new Error('La resposta del model no és un JSON vàlid.'); }
     const { entry, warnings } = normaliseEntry(parsed);
     renderResult(entry, warnings);
-    setStatus('Entrada generada. Revisa-la i copia-la al manifest.', 'ok');
+    setStatus('Fitxa proposada. Repassa-la abans d\'afegir-la.', 'ok');
   } catch (e) {
     const msg = String(e.message || e);
     let hint = '';
@@ -968,7 +793,7 @@ async function run() {
   }
 }
 
-/* ─── SYNC VOCABULARY FROM MANIFEST (optional) ──────────────────── */
+/* ─── MODELS AND VOCABULARY ─────────────────────────────────────── */
 async function loadModels() {
   const key = $('api-key').value.trim();
   if (!key) { toast('Posa primer la clau de Gemini', true); return; }
@@ -983,12 +808,14 @@ async function loadModels() {
     const usable = (data.models || [])
       .filter(m => (m.supportedGenerationMethods || []).includes('generateContent'))
       .map(m => (m.name || '').replace(/^models\//, ''))
-      .filter(n => /^gemini/i.test(n) && !/embedding|aqa|image|imagen|veo|tts|live/i.test(n));
+      .filter(n => /^gemini/i.test(n) && !/embedding|aqa|image|imagen|veo|tts|live|audio|robotics|computer-use/i.test(n));
 
     if (!usable.length) throw new Error('La clau no exposa cap model amb generateContent.');
 
-    // flash first (rapid/cheap), then the rest
-    usable.sort((a, b) => (/(flash)/i.test(b) ? 1 : 0) - (/(flash)/i.test(a) ? 1 : 0) || b.localeCompare(a));
+    // Google keeps the «-latest» names pointing at the newest model, so they go first;
+    // then flash (fast and cheap), newest first
+    const rank = n => n === 'gemini-flash-latest' ? 0 : /-latest$/.test(n) ? 1 : /flash/i.test(n) ? 2 : 3;
+    usable.sort((a, b) => rank(a) - rank(b) || b.localeCompare(a));
     const prev = $('model-sel').value;
     $('model-sel').innerHTML = usable.map(n => `<option value="${escHtml(n)}">${escHtml(n)}</option>`).join('');
     if (usable.includes(prev)) $('model-sel').value = prev;
@@ -1001,42 +828,25 @@ async function loadModels() {
     const hint = /Failed to fetch|NetworkError|CORS/i.test(msg)
       ? ' — possible bloqueig CORS o de xarxa; comprova que la clau és de Google AI Studio.'
       : (/API key|invalid|403|400/i.test(msg) ? ' — comprova que la clau és correcta i té l\'API activada.' : '');
-    setStatus('Error carregant models: ' + msg + hint, 'err');
+    setStatus('No s\'han pogut carregar els models: ' + msg + hint, 'err');
   }
 }
 
-function applyManifest(m) {
-  if (m?.vocabulary) {
-    vocab = {
-      origin: m.vocabulary.origin || vocab.origin,
-      format: m.vocabulary.format || vocab.format,
-      course: m.vocabulary.course || vocab.course,
-      math_sense: m.vocabulary.math_sense || vocab.math_sense,
-      activity: m.vocabulary.activity || vocab.activity,
-      type: m.vocabulary.type || vocab.type,
-    };
-  }
-  if (m?.vocabulary_labels) labels = Object.assign({}, labels, m.vocabulary_labels);
-  $('vocab-note').innerHTML = 'Vocabulari carregat des de <code>manifest.json</code> (sincronitzat).';
-}
-
-(async function syncVocab() {
+(async function loadVocab() {
   try {
     const res = await fetch('manifest.json', { cache: 'no-cache' });
-    if (res.ok) {
-      const m = await res.json();
-      applyManifest(m);
-      return;
-    }
-  } catch (_) {}
-  $('vocab-note').innerHTML = 'Vocabulari intern integrat. Col·loca aquest fitxer al costat de <code>manifest.json</code> perquè se sincronitzi automàticament.';
+    if (!res.ok) throw new Error('HTTP ' + res.status);
+    const m = await res.json();
+    vocab = m.vocabulary;
+    labels = m.vocabulary_labels;
+    if (state.file) run();
+  } catch (e) {
+    console.error(e);
+    setStatus("No s'ha pogut llegir el catàleg, i sense ell no es poden triar els temes. Torna a carregar la pàgina.", 'err');
+  }
 })();
 
 /* ─── EVENT WIRING ──────────────────────────────────────────────── */
-$('drop-zone').addEventListener('click', (e) => {
-  if (e.target.closest('.fc-x')) return;
-  $('file-input').click();
-});
 $('file-input').addEventListener('change', e => {
   const f = e.target.files?.[0];
   if (f) setFile(f);

@@ -1,6 +1,10 @@
-/* repartiment-data.js — Repartiment de continguts matemàtics ESO 2025-26
- * Compartit entre repartiment.html i seguiment.html.
- * No modifiqueu els noms de les constants (SENTITS, CLASSES, REPARTIMENT).
+/* repartiment-data.js — Continguts de cada curs d'ESO, per sentits i temes.
+ * El carreguen florence-cb.html (entrada «Per contingut») i valida-dades.js.
+ *
+ * Les hores són les que el departament preveu fer de debò. És normal que els blocs
+ * en sumin menys que «hores_any»: sortides, colònies, tallers i dies especials.
+ * La posició d'un contingut dins del tema és la clau de CONTINGUT_PIPELINE
+ * (pipeline-data.js): si n'insereixes o en reordenes, renumera-la allà també.
  */
 
 /* ─── SENTITS ───────────────────────────────────────────────────────── */
@@ -13,27 +17,15 @@ const SENTITS = {
   estocastic: { label: 'Sentit estocàstic',                short: 'Estocàstic' },
 };
 
-/* ─── CLASSES DEL DEPARTAMENT ───────────────────────────────────────── */
-const CLASSES = [
-  { id: '1ESO',     label: "1r d'ESO",     curs: '1ESO', group: '1' },
-  { id: '2ESO',     label: "2n d'ESO",     curs: '2ESO', group: '2' },
-  { id: '3ESO-B',   label: "3r d'ESO B",   curs: '3ESO', group: '3' },
-  { id: '3ESO-A',   label: "3r d'ESO A",   curs: '3ESO', group: '3' },
-  { id: '4ESO-PIM', label: "4t d'ESO PIM", curs: '4ESO', group: '4' },
-  { id: '4ESO-A',   label: "4t d'ESO A",   curs: '4ESO', group: '4' },
-  { id: '4ESO-B',   label: "4t d'ESO B",   curs: '4ESO', group: '4' },
-];
-
 /* ─── REPARTIMENT DE CONTINGUTS ──────────────────────────────────────
  * Estructura: curs → blocs (per sentit) → temes → continguts (items).
- * La clau de seguiment per tema és: "<sentit>/<tema.id>".
  */
 const REPARTIMENT = {
 
   /* ═══════════════════════════ 1r ESO ════════════════════════════ */
   '1ESO': {
     label: "1r d'ESO", hores_any: 90,
-    hores_info: '≈10 setmanes/trimestre · 3h/setmana',
+    hores_info: 'unes 10 setmanes per trimestre a 3 hores per setmana',
     blocs: [
       { sentit: 'comprensio', hores: 12, temes: [
         { id: 'comprensio-lectora', label: 'Comprensió lectora', hores: 12,
@@ -168,7 +160,7 @@ const REPARTIMENT = {
   /* ═══════════════════════════ 2n ESO ════════════════════════════ */
   '2ESO': {
     label: "2n d'ESO", hores_any: 90,
-    hores_info: '≈10 setmanes/trimestre · 3h/setmana',
+    hores_info: 'unes 10 setmanes per trimestre a 3 hores per setmana',
     blocs: [
       { sentit: 'comprensio', hores: 9, temes: [
         { id: 'comprensio-lectora', label: 'Comprensió lectora', hores: 9,
@@ -329,7 +321,7 @@ const REPARTIMENT = {
   /* ═══════════════════════════ 3r ESO ════════════════════════════ */
   '3ESO': {
     label: "3r d'ESO", hores_any: 90,
-    hores_info: '≈10 setmanes/trimestre · 3h/setmana',
+    hores_info: 'unes 10 setmanes per trimestre a 3 hores per setmana',
     blocs: [
       { sentit: 'comprensio', hores: 12, temes: [
         { id: 'comprensio-lectora', label: 'Comprensió lectora', hores: 12,
@@ -434,7 +426,7 @@ const REPARTIMENT = {
   /* ═══════════════════════════ 4t ESO ════════════════════════════ */
   '4ESO': {
     label: "4t d'ESO", hores_any: 120,
-    hores_info: '≈10 setmanes/trimestre · 4h/setmana',
+    hores_info: 'unes 10 setmanes per trimestre a 4 hores per setmana',
     blocs: [
       { sentit: 'comprensio', hores: 16, temes: [
         { id: 'comprensio-lectora', label: 'Comprensió lectora', hores: 16,
@@ -552,70 +544,4 @@ const REPARTIMENT = {
     ],
   },
 
-}; // end REPARTIMENT
-
-/* ════════════════════════════════════════════════════════════════════
- * CONTINGUTS_ACTIVITATS — pont entre el repartiment i el catàleg
- * ════════════════════════════════════════════════════════════════════
- * Relaciona un contingut concret d'un tema amb una o més ACTIVITATS del
- * vocabulari de manifest.json. repartiment.html ho fa servir per posar,
- * a l'esquerra d'aquell contingut, una petita icona que obre el cercador
- * (index.html) ja filtrat per aquelles activitats — PERÒ NOMÉS si el
- * catàleg té de debò algun material d'aquelles activitats. Si no n'hi ha,
- * no apareix cap icona.
- *
- * FORMAT:
- *   "<sentit>/<tema.id>": { <posició>: ["activitat-slug", ...], ... }
- *
- *   - <sentit>/<tema.id>  = la mateixa clau que fa servir el seguiment
- *                           (p. ex. "numeric/nombres-naturals").
- *   - <posició>           = el número que es veu al davant del contingut
- *                           (1, 2, 3…), és a dir la seva posició dins de
- *                           tema.continguts (començant per 1).
- *   - els slugs han d'existir a vocabulary.activity de manifest.json.
- *
- * COM AFEGIR-NE:
- *   1. Mira el número del contingut a repartiment.html (l'"1.", "2."…).
- *   2. Afegeix-hi els slugs d'activitat que li corresponen.
- *   El comentari del costat de cada línia és només per llegir-ho millor.
- *
- * NOTA: la clau és la POSICIÓ. Si algun dia reordenes o insereixes
- * continguts dins d'un tema, recorda renumerar aquí.
- *
- * Això d'aquí sota és un punt de partida (1r ESO) perquè es vegi
- * funcionant; amplia'l tema a tema segons el material que tingueu.
- */
-const CONTINGUTS_ACTIVITATS = {
-  "numeric/nombres-naturals": {
-    4: ["potencies"]                                  // 4. Potències de base i exponents naturals
-  },
-  "numeric/divisibilitat": {
-    1: ["divisibilitat"],                             // 1. Divisibilitat
-    2: ["divisibilitat"],                             // 2. Múltiples
-    3: ["divisibilitat"],                             // 3. Divisors
-    4: ["divisibilitat"],                             // 4. Criteris de divisibilitat
-    5: ["divisibilitat"],                             // 5. Nombres primers i compostos
-    6: ["divisibilitat"],                             // 6. Factorització en nombres primers
-    7: ["divisibilitat"]                              // 7. MCD i mcm
-  },
-  "numeric/fraccions": {
-    1: ["fraccions"],                                 // 1. Definició i representació d'una fracció
-    3: ["fraccions"],                                 // 3. Fraccions equivalents
-    4: ["fraccions"],                                 // 4. Simplificació de fraccions
-    8: ["fraccions"]                                  // 8. Fracció d'un nombre
-  },
-  "algebraic/llenguatge-algebraic": {
-    1: ["llenguatge-algebraic"]                       // 1. Traduir al llenguatge algebraic
-  },
-  "mesura/calcul-perimetres": {
-    1: ["arees-perimetres"],                          // 1. Definició de perímetre
-    2: ["arees-perimetres"],                          // 2. Càlcul del perímetre (quadrat, rectangle, polígon)
-    3: ["arees-perimetres", "circumferencia-cercle"]  // 3. Perímetre d'una circumferència
-  },
-  "mesura/calcul-arees": {
-    1: ["arees-perimetres"],                          // 1. Definició de superfície
-    2: ["arees-perimetres"],                          // 2. Àrea (quadrat, rectangle, triangle)
-    3: ["arees-perimetres", "circumferencia-cercle"], // 3. Àrea d'un cercle
-    4: ["arees-perimetres"]                           // 4. Àrea de figures que es poden descompondre
-  }
 };

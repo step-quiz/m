@@ -3,105 +3,10 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Editor del manifest — Material de matemàtiques</title>
+<title>Editor del catàleg · Biblioteca digital</title>
+<link rel="stylesheet" href="common.css">
+<link rel="stylesheet" href="eines.css">
 <style>
-  :root {
-    --bg:        #f5f5f7;
-    --surface:   #ffffff;
-    --surface-2: #fafafa;
-    --surface-3: #f0f0f3;
-    --text:      #1d1d1f;
-    --text-2:    #6e6e73;
-    --text-3:    #aeaeb2;
-    --accent:    #0071e3;
-    --accent-soft: rgba(0,113,227,.10);
-    --green:     #34c759;
-    --amber:     #ff9f0a;
-    --red:       #ff3b30;
-    --divider:   rgba(0,0,0,.08);
-    --divider-2: rgba(0,0,0,.04);
-    --radius:    14px;
-    --radius-sm: 8px;
-    --radius-xs: 5px;
-    --sh:        0 1px 2px rgba(0,0,0,.04), 0 2px 8px rgba(0,0,0,.05);
-    --sh-md:     0 4px 16px rgba(0,0,0,.07), 0 2px 6px rgba(0,0,0,.04);
-    --sh-lg:     0 16px 48px rgba(0,0,0,.15);
-    --ease:      cubic-bezier(.4,0,.2,1);
-    --mono:      ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace;
-  }
-
-  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
-  html, body {
-    min-height: 100%;
-    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
-    background: var(--bg);
-    color: var(--text);
-    -webkit-font-smoothing: antialiased;
-    font-size: 14px;
-    line-height: 1.45;
-  }
-
-  button { font: inherit; color: inherit; background: none; border: none; cursor: pointer; }
-  input, select, textarea { font: inherit; color: inherit; }
-  a { color: var(--accent); }
-
-  /* ── Topbar ─────────────────────────────────────────────────────── */
-  .topbar {
-    position: sticky; top: 0; z-index: 20;
-    display: flex; align-items: center; gap: 14px;
-    padding: 11px 22px;
-    background: rgba(255,255,255,.92);
-    backdrop-filter: saturate(180%) blur(20px);
-    -webkit-backdrop-filter: saturate(180%) blur(20px);
-    border-bottom: 1px solid var(--divider);
-  }
-  .topbar h1 {
-    font-size: 15px; font-weight: 700; letter-spacing: -.01em;
-  }
-  .topbar h1 .h-sub { color: var(--text-2); font-weight: 500; margin-left: 6px; }
-  .topbar .dirty {
-    font-size: 11px;
-    color: var(--amber);
-    background: rgba(255,159,10,.12);
-    padding: 3px 8px;
-    border-radius: 980px;
-    font-weight: 600;
-  }
-  .topbar .dirty[hidden] { display: none; }
-  .topbar .spacer { flex: 1; }
-  .topbar a.back { font-size: 12px; color: var(--text-2); text-decoration: none; }
-  .topbar a.back:hover { color: var(--text); }
-
-  .btn {
-    padding: 7px 14px;
-    border-radius: 980px;
-    font-size: 12px;
-    font-weight: 600;
-    transition: background .12s, color .12s, box-shadow .12s;
-    display: inline-flex; align-items: center; gap: 5px;
-  }
-  .btn svg { width: 12px; height: 12px; }
-  .btn-prim  { background: var(--accent); color: #fff; box-shadow: var(--sh); }
-  .btn-prim:hover { background: #0064cc; }
-  .btn-ghost { background: var(--surface-3); color: var(--text-2); }
-  .btn-ghost:hover { background: var(--divider); color: var(--text); }
-  .btn-danger { background: rgba(255,59,48,.10); color: var(--red); }
-  .btn-danger:hover { background: var(--red); color: #fff; }
-
-  /* ── Layout ─────────────────────────────────────────────────────── */
-  .container {
-    max-width: 1100px;
-    margin: 0 auto;
-    padding: 22px 22px 80px;
-  }
-
-  .panel {
-    background: var(--surface);
-    border-radius: var(--radius);
-    box-shadow: var(--sh);
-    margin-bottom: 16px;
-  }
   .panel > summary {
     list-style: none;
     cursor: pointer;
@@ -113,19 +18,10 @@
   .panel > summary svg.caret {
     width: 11px; height: 11px;
     color: var(--text-3);
-    transition: transform .15s;
   }
   .panel[open] > summary svg.caret { transform: rotate(90deg); }
   .panel > summary h2 {
-    font-size: 14px; font-weight: 700; letter-spacing: -.01em; flex: 1;
-  }
-  .panel > summary .panel-hint {
-    font-size: 11px; color: var(--text-3); font-weight: 500;
-  }
-  .panel-body {
-    padding: 0 18px 18px;
-    border-top: 1px solid var(--divider-2);
-    padding-top: 14px;
+    font-size: 14px; font-weight: 700; flex: 1;
   }
 
   /* ── Load-error screen (when the manifest can't be fetched) ─────── */
@@ -140,7 +36,7 @@
     text-align: center;
   }
   .load-error svg { width: 40px; height: 40px; color: var(--amber); margin: 0 auto 14px; }
-  .load-error h2 { font-size: 16px; font-weight: 700; margin-bottom: 10px; letter-spacing: -.01em; }
+  .load-error h2 { font-size: 16px; font-weight: 700; margin-bottom: 10px; }
   .load-error p { color: var(--text-2); font-size: 13px; line-height: 1.55; }
   .load-error code { font-family: var(--mono); background: var(--surface-3); padding: 1px 5px; border-radius: 4px; color: var(--text-2); }
   .dz-row { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
@@ -153,7 +49,7 @@
     align-items: start;
     margin-bottom: 10px;
   }
-  .row label { font-size: 12px; font-weight: 600; color: var(--text-2); padding-top: 7px; }
+  .row label { font-size: 13px; font-weight: 600; color: var(--text-2); padding-top: 7px; }
   .row label .req { color: var(--red); margin-left: 2px; }
   .row .field { min-width: 0; }
   .row input[type=text],
@@ -166,16 +62,13 @@
     background: var(--surface-2);
     border: 1px solid var(--divider);
     border-radius: var(--radius-xs);
-    transition: background .12s, border-color .12s, box-shadow .12s;
   }
   .row input:focus, .row textarea:focus, .row select:focus {
-    outline: none;
     background: var(--surface);
     border-color: var(--accent);
-    box-shadow: 0 0 0 3px var(--accent-soft);
   }
   .row textarea { min-height: 60px; resize: vertical; font-family: inherit; }
-  .row .hint { font-size: 11px; color: var(--text-3); margin-top: 3px; }
+  .row .hint { font-size: 13px; color: var(--text-3); margin-top: 3px; }
 
   /* ── Vocabulary chips ───────────────────────────────────────────── */
   .vocab-row {
@@ -187,7 +80,7 @@
     border-bottom: 1px solid var(--divider-2);
   }
   .vocab-row:last-child { border-bottom: none; }
-  .vocab-row > label { font-size: 12px; font-weight: 600; color: var(--text-2); padding-top: 8px; }
+  .vocab-row > label { font-size: 13px; font-weight: 600; color: var(--text-2); padding-top: 8px; }
   .vocab-row .chips {
     display: flex; flex-wrap: wrap; gap: 5px; align-items: center;
   }
@@ -196,12 +89,12 @@
     padding: 4px 4px 4px 9px;
     background: var(--surface-3);
     border-radius: 980px;
-    font-size: 12px;
+    font-size: 13px;
     color: var(--text);
   }
   .vchip .vchip-label {
     color: var(--text-2);
-    font-size: 10px;
+    font-size: 13px;
     border-left: 1px solid var(--divider);
     padding-left: 6px;
     margin-left: 2px;
@@ -211,7 +104,6 @@
     border-radius: 50%;
     display: inline-flex; align-items: center; justify-content: center;
     color: var(--text-3);
-    transition: background .12s, color .12s;
   }
   .vchip .vchip-edit:hover { background: var(--accent); color: #fff; }
   .vchip .vchip-del:hover  { background: var(--red); color: #fff; }
@@ -219,11 +111,10 @@
   .vchip-add {
     padding: 4px 10px;
     border-radius: 980px;
-    font-size: 12px;
+    font-size: 13px;
     font-weight: 600;
     color: var(--accent);
     background: var(--accent-soft);
-    transition: background .12s;
   }
   .vchip-add:hover { background: var(--accent); color: #fff; }
 
@@ -233,16 +124,15 @@
     background: var(--surface-2); padding: 9px 12px; margin-bottom: 9px;
   }
   .ablk-head { display: flex; align-items: center; gap: 7px; margin-bottom: 8px; }
-  .ablk-head .ablk-name { font-size: 12.5px; font-weight: 700; color: var(--text); }
+  .ablk-head .ablk-name { font-size: 13px; font-weight: 700; color: var(--text); }
   .ablk-head .ablk-count {
-    font-size: 10px; font-weight: 600; color: var(--text-2);
+    font-size: 13px; font-weight: 600; color: var(--text-2);
     background: var(--surface-3); border-radius: 980px; padding: 1px 7px;
   }
   .ablk-btn {
     width: 22px; height: 22px; border-radius: 6px;
     display: inline-flex; align-items: center; justify-content: center;
     color: var(--text-3); background: var(--surface-3);
-    transition: background .12s, color .12s;
   }
   .ablk-btn:first-of-type { margin-left: auto; }
   .ablk-btn:hover { background: var(--accent); color: #fff; }
@@ -250,35 +140,35 @@
   .ablk-btn-del:hover { background: var(--red); }
   .ablk-btn svg { width: 11px; height: 11px; }
   .ablk-items { display: flex; flex-wrap: wrap; gap: 5px; align-items: center; }
-  .ablk-empty { font-size: 11px; color: var(--text-3); font-style: italic; }
+  .ablk-empty { font-size: 13px; color: var(--text-3); font-style: italic; }
   .vchip.ablk-chip { padding: 4px 4px 4px 9px; }
   .ablk-rm {
     width: 18px; height: 18px; border-radius: 50%;
     display: inline-flex; align-items: center; justify-content: center;
-    color: var(--text-3); transition: background .12s, color .12s;
+    color: var(--text-3);
   }
   .ablk-rm:hover { background: var(--red); color: #fff; }
   .ablk-rm svg { width: 9px; height: 9px; }
   .ablk-warn {
-    width: 14px; height: 14px; border-radius: 50%; font-size: 10px; font-weight: 700;
+    width: 14px; height: 14px; border-radius: 50%; font-size: 13px; font-weight: 700;
     display: inline-flex; align-items: center; justify-content: center;
     background: var(--amber); color: #fff;
   }
   .ablk-orphans {
     border: 1px solid var(--amber); border-radius: var(--radius-sm);
-    background: rgba(255,159,10,.07); padding: 10px 12px; margin-bottom: 12px;
+    background: var(--amber-bg); padding: 10px 12px; margin-bottom: 12px;
   }
   .ablk-orphans-head {
     display: flex; align-items: center; gap: 7px;
-    font-size: 12px; font-weight: 600; color: #92600a; margin-bottom: 6px;
+    font-size: 13px; font-weight: 600; color: var(--amber); margin-bottom: 6px;
   }
   .ablk-orphans-head svg { width: 15px; height: 15px; flex: none; color: var(--amber); }
   .ablk-orphan-row { display: flex; align-items: center; gap: 8px; margin: 5px 0; flex-wrap: wrap; }
   .ablk-assign {
-    font-size: 11px; padding: 3px 7px; border-radius: 6px;
+    font-size: 13px; padding: 3px 7px; border-radius: 6px;
     border: 1px solid var(--divider); background: var(--surface); color: var(--text);
   }
-  .ablk-assign:focus { outline: none; border-color: var(--accent); }
+  .ablk-assign:focus { border-color: var(--accent); }
 
   /* ── Files table ────────────────────────────────────────────────── */
   .file-toolbar {
@@ -293,11 +183,10 @@
     border: 1px solid var(--divider);
     border-radius: 980px;
   }
-  .file-toolbar input[type=search]:focus {
-    outline: none; background: var(--surface);
-    border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft);
+  .file-toolbar input[type=search]:focus { background: var(--surface);
+    border-color: var(--accent);
   }
-  .file-toolbar .count { font-size: 12px; color: var(--text-2); font-variant-numeric: tabular-nums; }
+  .file-toolbar .count { font-size: 13px; color: var(--text-2); font-variant-numeric: tabular-nums; }
 
   .file-table {
     width: 100%;
@@ -305,15 +194,13 @@
     border-spacing: 0 4px;
   }
   .file-table thead th {
-    font-size: 10px; font-weight: 700;
-    text-transform: uppercase; letter-spacing: .06em;
+    font-size: 13px; font-weight: 700;
     color: var(--text-3);
     padding: 4px 10px;
     text-align: left;
   }
   .file-table tbody tr {
     background: var(--surface-2);
-    transition: background .12s;
   }
   .file-table tbody tr:hover { background: var(--surface-3); }
   .file-table tbody td {
@@ -340,7 +227,7 @@
   }
   .file-table .ft-id {
     font-family: var(--mono);
-    font-size: 10px;
+    font-size: 13px;
     color: var(--text-3);
     margin-top: 2px;
     max-width: 380px;
@@ -352,20 +239,19 @@
     display: inline-block;
     padding: 2px 7px;
     border-radius: 980px;
-    font-size: 10px;
+    font-size: 13px;
     font-weight: 600;
     background: var(--surface-3);
     color: var(--text-2);
     margin-right: 3px;
   }
-  .file-table .ft-pill.format-pdf { background: rgba(192,57,43,.10); color: #c0392b; }
-  .file-table .ft-pill.format-doc { background: rgba(37,99,235,.10); color: #2563eb; }
+  .file-table .ft-pill.format-pdf { background: var(--red-bg); color: var(--red); }
+  .file-table .ft-pill.format-doc { background: var(--blue-bg); color: var(--blue); }
   .file-table .ft-actions { text-align: right; white-space: nowrap; }
   .file-table .ft-actions button {
     width: 28px; height: 28px;
     border-radius: 6px;
     color: var(--text-2);
-    transition: background .12s, color .12s;
     display: inline-flex; align-items: center; justify-content: center;
   }
   .file-table .ft-actions button svg { width: 13px; height: 13px; }
@@ -382,22 +268,19 @@
   /* ── Modal ──────────────────────────────────────────────────────── */
   .modal-bg {
     position: fixed; inset: 0; z-index: 100;
-    background: rgba(0,0,0,.4);
+    background: rgba(20,30,45,.5);
     display: flex; align-items: center; justify-content: center;
     padding: 24px;
-    animation: fade-in .15s;
   }
   .modal-bg[hidden] { display: none; }
-  @keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
 
   /* ── Review queue overlay ───────────────────────────────────────── */
   .queue-bg {
     position: fixed; inset: 0; z-index: 90;
-    background: rgba(0,0,0,.4);
+    background: rgba(20,30,45,.5);
     display: flex; align-items: flex-start; justify-content: center;
     padding: 40px 24px;
     overflow-y: auto;
-    animation: fade-in .15s;
   }
   .queue-bg[hidden] { display: none; }
   .queue-panel {
@@ -408,15 +291,12 @@
     padding: 22px 24px 24px;
   }
   .queue-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 14px; }
-  .queue-head h2 { font-size: 17px; font-weight: 700; letter-spacing: -.02em; }
-  .queue-count { font-size: 12px; color: var(--text-2); font-weight: 600; }
+  .queue-head h2 { font-size: 17px; font-weight: 700; }
+  .queue-count { font-size: 13px; color: var(--text-2); font-weight: 600; }
   .queue-head-actions { display: flex; gap: 8px; flex-shrink: 0; }
-  .queue-intro { font-size: 12px; color: var(--text-2); line-height: 1.5; margin: 12px 0 16px; }
+  .queue-intro { font-size: 13px; color: var(--text-2); line-height: 1.5; margin: 12px 0 16px; }
   .queue-intro code { font-family: var(--mono); background: var(--surface-3); padding: 1px 5px; border-radius: 4px; }
   .queue-list { display: grid; gap: 10px; }
-
-  .btn-sm { padding: 5px 11px; font-size: 12px; }
-  .btn:disabled { opacity: .45; cursor: default; box-shadow: none; }
 
   .q-item {
     display: flex; align-items: flex-start; gap: 14px;
@@ -425,10 +305,10 @@
     background: var(--surface-2);
     padding: 13px 15px;
   }
-  .q-item.q-blocked { border-color: rgba(255,159,10,.5); background: rgba(255,159,10,.05); }
+  .q-item.q-blocked { border-color: var(--amber-line); background: var(--amber-bg); }
   .q-main { flex: 1; min-width: 0; }
-  .q-title { font-size: 14px; font-weight: 700; letter-spacing: -.01em; }
-  .q-sub { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 3px; font-size: 11px; }
+  .q-title { font-size: 14px; font-weight: 700; }
+  .q-sub { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 3px; font-size: 13px; }
   .q-sub .q-id { font-family: var(--mono); color: var(--text-3); }
   .q-sub .q-drive { font-family: var(--mono); color: var(--accent); text-decoration: none; cursor: pointer; }
   .q-sub .q-drive:hover { text-decoration: underline; }
@@ -437,9 +317,9 @@
   .q-chip {
     display: inline-flex; align-items: center;
     padding: 2px 8px; border-radius: 980px;
-    background: var(--surface-3); font-size: 11px; color: var(--text);
+    background: var(--surface-3); font-size: 13px; color: var(--text);
   }
-  .q-err { font-size: 11px; color: var(--amber); font-weight: 600; margin-top: 8px; }
+  .q-err { font-size: 13px; color: var(--amber); font-weight: 600; margin-top: 8px; }
   .q-actions { display: flex; flex-direction: column; gap: 6px; flex-shrink: 0; }
   @media (max-width: 560px) {
     .q-item { flex-direction: column; }
@@ -454,11 +334,6 @@
     max-width: 640px;
     max-height: calc(100vh - 48px);
     display: flex; flex-direction: column;
-    animation: slide-up .2s var(--ease);
-  }
-  @keyframes slide-up {
-    from { opacity: 0; transform: translateY(12px) scale(.98); }
-    to   { opacity: 1; transform: translateY(0)    scale(1); }
   }
   .modal-head {
     display: flex; align-items: center; gap: 8px;
@@ -486,7 +361,7 @@
     flex-shrink: 0;
   }
   .modal-foot .errmsg {
-    flex: 1; color: var(--red); font-size: 12px; font-weight: 600;
+    flex: 1; color: var(--red); font-size: 13px; font-weight: 600;
     align-self: center; text-align: left;
   }
 
@@ -501,9 +376,8 @@
     border-radius: 980px;
     background: var(--surface-2);
     border: 1px solid var(--divider);
-    font-size: 12px;
+    font-size: 13px;
     cursor: pointer;
-    transition: background .12s, border-color .12s, color .12s;
   }
   .check-cluster label:hover { background: var(--surface-3); }
   .check-cluster input { accent-color: var(--accent); }
@@ -513,29 +387,10 @@
     color: var(--accent);
   }
 
-  /* Toast */
-  .toast {
-    position: fixed; bottom: 22px; left: 50%; transform: translateX(-50%);
-    z-index: 200;
-    padding: 10px 18px;
-    background: var(--text);
-    color: #fff;
-    border-radius: 980px;
-    font-size: 13px; font-weight: 600;
-    box-shadow: var(--sh-lg);
-    animation: toast-in .25s var(--ease);
-  }
-  .toast.is-err { background: var(--red); }
-  .toast[hidden] { display: none; }
-  @keyframes toast-in {
-    from { opacity: 0; transform: translate(-50%, 8px); }
-    to   { opacity: 1; transform: translate(-50%, 0); }
-  }
-
   /* ── Validation panel ───────────────────────────────────────────── */
   .v-status {
     display: inline-flex; align-items: center; gap: 7px;
-    font-size: 12px; font-weight: 600;
+    font-size: 13px; font-weight: 600;
   }
   .v-dot { width: 9px; height: 9px; border-radius: 50%; flex: none; }
   .v-status.ok   { color: var(--green); } .v-status.ok   .v-dot { background: var(--green); }
@@ -544,8 +399,7 @@
 
   .v-section + .v-section { margin-top: 16px; }
   .v-section-title {
-    font-size: 11px; font-weight: 700; text-transform: uppercase;
-    letter-spacing: .04em; margin-bottom: 8px;
+    font-size: 13px; font-weight: 700; margin-bottom: 8px;
   }
   .v-section-title.err  { color: var(--red);   }
   .v-section-title.warn { color: var(--amber); }
@@ -557,16 +411,15 @@
   .v-group-head {
     display: flex; align-items: center; gap: 8px;
     width: 100%; padding: 9px 12px; text-align: left; cursor: pointer;
-    transition: background .12s;
   }
   .v-group-head:hover { background: var(--surface-3); }
   .v-group-title { font-size: 13px; font-weight: 600; }
-  .v-group-id    { font-family: var(--mono); font-size: 11px; color: var(--text-3); }
-  .v-group-count { margin-left: auto; font-size: 11px; font-weight: 600; color: var(--text-2); }
+  .v-group-id    { font-family: var(--mono); font-size: 13px; color: var(--text-3); }
+  .v-group-count { margin-left: auto; font-size: 13px; font-weight: 600; color: var(--text-2); }
 
   .v-issues { padding: 2px 12px 9px; }
-  .v-issue  { display: flex; align-items: baseline; gap: 8px; font-size: 12px; color: var(--text-2); padding: 2px 0; }
-  .v-issue .v-field { font-family: var(--mono); font-size: 11px; color: var(--text-3); min-width: 76px; flex: none; }
+  .v-issue  { display: flex; align-items: baseline; gap: 8px; font-size: 13px; color: var(--text-2); padding: 2px 0; }
+  .v-issue .v-field { font-family: var(--mono); font-size: 13px; color: var(--text-3); min-width: 76px; flex: none; }
   .v-issue.err  .v-field { color: var(--red);   }
   .v-issue.warn .v-field { color: var(--amber); }
 
@@ -576,25 +429,45 @@
   .ft-badges { display: inline-flex; gap: 5px; }
   .ft-badge {
     display: inline-flex; align-items: center; gap: 3px;
-    font-size: 10px; font-weight: 700; line-height: 1;
+    font-size: 13px; font-weight: 700; line-height: 1;
     padding: 3px 6px; border-radius: 980px; vertical-align: middle;
   }
-  .ft-badge.err  { background: rgba(255,59,48,.12);  color: var(--red); }
-  .ft-badge.warn { background: rgba(255,159,10,.16); color: #9a6300;     }
+  .ft-badge.err  { background: var(--red-bg);  color: var(--red); }
+  .ft-badge.warn { background: var(--amber-bg); color: var(--amber);     }
+
+  .panel[open] > .panel-body { border-top: 1px solid var(--divider-2); }
+  .dirty { padding: 3px 10px; border-radius: 8px; background: var(--amber-bg); font-size: 13.5px; font-weight: 600; color: var(--amber); }
+  /* Al mòbil i a mitja pantalla, cada fitxa ocupa dues línies en lloc de cinc columnes */
+  @media (max-width: 760px) {
+    .file-toolbar { flex-wrap: wrap; }
+    .file-toolbar input[type=search] { flex: 1 1 220px; }
+    .file-table, .file-table tbody { display: block; }
+    .file-table thead { display: none; }
+    .file-table tbody tr { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 6px; margin-bottom: 8px; padding: 10px 12px; border: 1px solid var(--divider); border-radius: var(--radius-sm); }
+    .file-table tbody td, .file-table tbody td:first-child, .file-table tbody td:last-child { padding: 0; border: 0; }
+    .file-table tbody td:first-child { flex: 1 0 100%; min-width: 0; }
+    .file-table tbody td.ft-actions { margin-left: auto; }
+    .file-table .ft-title { max-width: none; white-space: normal; }
+    .file-table .ft-id { max-width: 100%; }
+    .row, .vocab-row { grid-template-columns: minmax(0, 1fr); gap: 4px; }
+    .modal-bg { padding: 0; }
+    .modal { max-width: none; max-height: 100dvh; height: 100dvh; border-radius: 0; }
+    .modal-foot { flex-wrap: wrap; border-radius: 0; }
+    .modal-foot .errmsg { flex-basis: 100%; }
+    .queue-bg { padding: 12px; }
+  }
 </style>
 </head>
 <body>
 
-<header class="topbar">
-  <h1>Editor de manifest<span class="h-sub">· material de matemàtiques</span></h1>
-  <span class="dirty" id="dirty-flag" hidden>● Canvis sense desar</span>
-  <div class="spacer"></div>
-  <a class="back" href="index.html">← Tornar al cercador</a>
-  <button class="btn btn-prim" id="btn-save">
-    <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 1v8M3 6l3 3 3-3M2 11h8"/></svg>
-    Descarrega manifest
-  </button>
-</header>
+<header id="cap"></header>
+<script src="common.js"></script>
+<div class="eina">
+  <div><h1>Editor del catàleg</h1><p>Afegeix materials i corregeix-ne les fitxes. Quan acabis, descarrega el fitxer i puja'l al repositori.</p></div>
+  <span class="dirty" id="dirty-flag" hidden>Hi ha canvis sense descarregar</span>
+  <button class="btn pri" id="btn-save">Descarrega manifest.json</button>
+</div>
+
 
 <main class="container" id="container">
   <!-- populated by JS -->
@@ -612,14 +485,13 @@
         <span class="queue-count" id="queue-count"></span>
       </div>
       <div class="queue-head-actions">
-        <button class="btn btn-prim" id="queue-accept-all" title="Accepta totes les entrades vàlides">Accepta-ho tot</button>
-        <button class="btn btn-ghost" id="queue-close" title="Tanca la cua (les entrades pendents es perdran)">Tanca</button>
+        <button class="btn pri" id="queue-accept-all" title="Accepta totes les entrades vàlides">Accepta-ho tot</button>
+        <button class="btn" id="queue-close" title="Tanca la cua (les entrades pendents es perdran)">Tanca</button>
       </div>
     </div>
     <p class="queue-intro">
-      Aquestes propostes venen de <code>extreu-json.html</code>. Revisa-les una a una:
-      <strong>Accepta</strong> per afegir-la al manifest, <strong>Edita</strong> per ajustar-la abans, o <strong>Descarta</strong>.
-      Les que no tinguin enllaç de Drive no es poden acceptar fins que les editis.
+      Són les fitxes que ha proposat la IA. Revisa-les una a una: accepta-la, edita-la abans o descarta-la.
+      Les que no tenen enllaç del Drive no es poden acceptar fins que l'hi posis.
     </p>
     <div class="queue-list" id="queue-list"></div>
   </div>
@@ -627,16 +499,21 @@
 
 <div class="toast" id="toast" hidden></div>
 
-<script src="common.js"></script>
 <script>
 /* ═══════════════════════════════════════════════════════════════════
    Manifest editor — vanilla JS, no dependencies.
    ═══════════════════════════════════════════════════════════════════ */
 
-/* Els grups de filtre són els de common.js (FILTER_GROUPS); l'editor només
-   en canvia l'ordre, que és el dels camps del formulari. */
-const EDITOR_GROUPS = ['origin', 'format', 'course', 'math_sense', 'activity', 'type']
-  .map(k => FILTER_GROUPS.find(g => g.key === k));
+/* Camps de cada fitxa, en l'ordre del formulari: key és la clau del vocabulari i
+   field, el camp de la fitxa. */
+const EDITOR_GROUPS = [
+  { key: 'origin',     label: 'Origen',          field: 'origin' },
+  { key: 'format',     label: 'Format',          field: 'format' },
+  { key: 'course',     label: 'Cursos',          field: 'courses' },
+  { key: 'math_sense', label: 'Sentit matemàtic', field: 'math_sense' },
+  { key: 'activity',   label: 'Temes',           field: 'activities' },
+  { key: 'type',       label: 'Tipus',           field: 'type' },
+];
 
 /* ─── STATE ─────────────────────────────────────────────────────── */
 const state = {
@@ -645,12 +522,13 @@ const state = {
   fileSearch: '',
   editing: null,   // file being edited; null when modal closed
   editingNew: false,
+  editingStart: '',        // the form as it was opened, to know whether closing loses changes
   queueEditingUid: null,  // uid of the review-queue item currently open in the modal
 };
 
 const $ = id => document.getElementById(id);
 
-/* ─── HELPERS ─── (escHtml i slugify són a common.js) ──────────── */
+/* ─── HELPERS (escHtml and slugify are in common.js) ────────────── */
 function attr(s) { return escHtml(s); }
 
 function label(value) {
@@ -674,7 +552,7 @@ function toast(msg, isErr = false, dur = 2200) {
 }
 
 /* ─── LOAD / SAVE ───────────────────────────────────────────────── */
-function loadFromText(text, sourceName) {
+function loadFromText(text) {
   let data;
   try { data = JSON.parse(text); }
   catch (e) { toast('JSON invàlid: ' + e.message, true, 4000); return false; }
@@ -693,7 +571,6 @@ function loadFromText(text, sourceName) {
   state.dirty = false;
   $('dirty-flag').hidden = true;
   render();
-  toast(`Manifest carregat (${data.files.length} fitxers)${sourceName ? ' des de ' + sourceName : ''}`);
   // If extreu-json handed off an entry via #new=..., consume it now.
   if (typeof consumePrefilledEntry === 'function') consumePrefilledEntry();
   return true;
@@ -706,15 +583,15 @@ function downloadManifest() {
   const v = validateManifest();
   if (v.errors.length) {
     const ok = confirm(
-      `El manifest té ${v.errors.length} error${v.errors.length === 1 ? '' : 's'} `
-      + `que poden trencar els filtres del cercador (IDs duplicats o valors fora del vocabulari).\n\n`
+      `El catàleg té ${v.errors.length} error${v.errors.length === 1 ? '' : 's'} `
+      + `(identificadors repetits o valors que no són al vocabulari).\n\n`
       + `Vols descarregar-lo igualment?`
     );
     if (!ok) return;
   }
   // Stamp generated date
   state.manifest.generated = new Date().toISOString().slice(0, 10);
-  const text = JSON.stringify(state.manifest, null, 2);
+  const text = JSON.stringify(state.manifest, null, 2) + '\n';
   const blob = new Blob([text], { type: 'application/json' });
   const url = URL.createObjectURL(blob);
   const a = document.createElement('a');
@@ -743,13 +620,13 @@ const VALIDATION_FIELDS = [
   { field: 'math_sense', vkey: 'math_sense', multi: false, label: 'Sentit',    required: false },
   { field: 'type',       vkey: 'type',       multi: false, label: 'Tipus',     required: false },
   { field: 'courses',    vkey: 'course',     multi: true,  label: 'Curs',      required: false },
-  { field: 'activities', vkey: 'activity',   multi: true,  label: 'Activitat', required: false },
+  { field: 'activities', vkey: 'activity',   multi: true,  label: 'Tema', required: false },
 ];
 // Fields whose absence is only a warning (entry still usable, just less findable).
 const COMPLETENESS_WARN = [
   { field: 'courses',    msg: 'Sense curs' },
   { field: 'math_sense', msg: 'Sense sentit matemàtic' },
-  { field: 'activities', msg: 'Sense activitat' },
+  { field: 'activities', msg: 'Sense tema' },
   { field: 'type',       msg: 'Sense tipus' },
 ];
 // Whole-test resources (proves CB) span many senses at once, so a single
@@ -817,17 +694,17 @@ function validateManifest() {
   const blockSet = new Set(blockItems);
   // (a) activity in the vocabulary but in no block → invisible in the advanced filter
   for (const a of acts) {
-    if (!blockSet.has(a)) vpush('activitat', `"${a}" no és a cap bloc → no es podrà filtrar al cercador (mode Avançat)`);
+    if (!blockSet.has(a)) vpush('tema', `"${a}" no és a cap bloc: no sortirà a la portada`);
   }
   // (b) a block references an activity that isn't in the vocabulary
   for (const it of new Set(blockItems)) {
-    if (!acts.includes(it)) vpush('bloc', `un bloc conté "${it}", que no és al vocabulari d'activitats`);
+    if (!acts.includes(it)) vpush('bloc', `un bloc conté "${it}", que no és al vocabulari de temes`);
   }
   // (c) the same activity listed in more than one block
   const seen = {};
   for (const it of blockItems) seen[it] = (seen[it] || 0) + 1;
   for (const it of Object.keys(seen)) {
-    if (seen[it] > 1) vpush('bloc', `"${it}" és a ${seen[it]} blocs (sortirà repetida al filtre)`);
+    if (seen[it] > 1) vpush('bloc', `"${it}" és a ${seen[it]} blocs: sortirà repetit a la portada`);
   }
 
   const byId = new Map();
@@ -873,7 +750,7 @@ function renderValidationPanel() {
   if (!nE && !totalW) {
     body = `<div class="v-ok-msg">
       <svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="var(--green)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8.5l3.5 3.5L13 4.5"/></svg>
-      Cap ID duplicat, cap valor fora del vocabulari, totes les entrades tenen curs, sentit, activitat i tipus, i cada activitat és dins d'un bloc.
+      Cap ID duplicat, cap valor fora del vocabulari, totes les fitxes tenen curs, sentit, tema i tipus, i cada tema és dins d'un bloc.
     </div>`;
   } else {
     const section = (title, cls, list) => {
@@ -916,7 +793,7 @@ function renderValidationPanel() {
     };
     body = section('Errors — trenquen els filtres', 'err', v.errors)
          + section('Avisos — entrades incompletes', 'warn', v.warnings)
-         + flatSection('Activitats i blocs', v.vocabIssues);
+         + flatSection('Temes i blocs', v.vocabIssues);
   }
 
   return `
@@ -949,17 +826,12 @@ function renderLoadError() {
         <path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/>
         <path d="M12 9v4M12 17h.01"/>
       </svg>
-      <h2>No s'ha pogut carregar el manifest del repositori</h2>
+      <h2>No s'ha pogut carregar el catàleg</h2>
       <p>
-        Aquesta pàgina edita el <code>manifest.json</code> que hi ha publicat al costat seu.
-        Ara mateix no s'ha pogut llegir — normalment perquè s'ha obert el fitxer en local
-        (<code>file://</code>) o perquè la connexió ha fallat.
-      </p>
-      <p style="margin-top:6px">
-        Obre aquesta pàgina des del lloc publicat i torna-ho a provar.
+        Comprova la connexió i torna-ho a provar.
       </p>
       <div class="dz-row" style="margin-top:16px">
-        <button class="btn btn-prim" id="le-retry">Torna-ho a provar</button>
+        <button class="btn pri" id="le-retry">Torna-ho a provar</button>
       </div>
     </div>
   `;
@@ -974,13 +846,12 @@ function renderEditor() {
       <summary>
         <svg class="caret" viewBox="0 0 10 10" fill="currentColor"><path d="M3 1l4 4-4 4z"/></svg>
         <h2>Vocabulari</h2>
-        <span class="panel-hint">Valors disponibles per cada categoria d'etiqueta</span>
+        <span class="panel-hint">Els valors que es poden triar a cada camp</span>
       </summary>
       <div class="panel-body" id="vocab-body">
         ${EDITOR_GROUPS.map(G => renderVocabRow(G)).join('')}
         <div class="hint" style="margin-top:10px">
-          Clica una etiqueta per editar el seu nom visible. El × la treu del vocabulari
-          (els fitxers que la facin servir mantindran el valor, però sortirà sense format).
+          Amb el llapis canvies el nom que es veu; amb la creu, treus el valor del vocabulari.
         </div>
       </div>
     </details>
@@ -988,8 +859,8 @@ function renderEditor() {
     <details class="panel">
       <summary>
         <svg class="caret" viewBox="0 0 10 10" fill="currentColor"><path d="M3 1l4 4-4 4z"/></svg>
-        <h2>Blocs d'activitats</h2>
-        <span class="panel-hint">Com s'agrupa el filtre d'activitats al cercador</span>
+        <h2>Blocs de temes</h2>
+        <span class="panel-hint">Com s'agrupen els temes a la portada</span>
       </summary>
       <div class="panel-body" id="ablocks-body">
         ${renderActivityBlocks()}
@@ -999,16 +870,16 @@ function renderEditor() {
     <details class="panel" open>
       <summary>
         <svg class="caret" viewBox="0 0 10 10" fill="currentColor"><path d="M3 1l4 4-4 4z"/></svg>
-        <h2>Fitxers</h2>
-        <span class="panel-hint">${m.files.length} ${m.files.length === 1 ? 'fitxer' : 'fitxers'}</span>
+        <h2>Materials</h2>
+        <span class="panel-hint">${m.files.length} ${m.files.length === 1 ? 'material' : 'materials'}</span>
       </summary>
       <div class="panel-body">
         <div class="file-toolbar">
-          <input id="file-search" type="search" placeholder="Filtra per títol o ID…" value="${attr(state.fileSearch)}">
+          <input id="file-search" type="search" placeholder="Filtra per títol o ID…" aria-label="Filtra els materials" value="${attr(state.fileSearch)}">
           <span class="count" id="file-count"></span>
-          <button class="btn btn-prim" id="btn-add-file">
+          <button class="btn pri" id="btn-add-file">
             <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 2v8M2 6h8"/></svg>
-            Afegir fitxer
+            Afegeix un material
           </button>
         </div>
         <div id="file-list"></div>
@@ -1035,7 +906,7 @@ function renderVocabRow(G) {
     const lbl = state.manifest.vocabulary_labels[v];
     return `
       <span class="vchip" data-vchip-group="${attr(G.key)}" data-vchip-value="${attr(v)}">
-        <span class="vchip-value"><code style="font-family:var(--mono);font-size:11px">${escHtml(v)}</code></span>
+        <span class="vchip-value"><code style="font-family:var(--mono);font-size:13px">${escHtml(v)}</code></span>
         ${lbl ? `<span class="vchip-label">${escHtml(lbl)}</span>` : ''}
         <button class="vchip-edit" title="Edita etiqueta visible">
           <svg viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M1 8l1.5-.5L8 2l-1-1-5.5 5.5L1 8z"/></svg>
@@ -1078,11 +949,11 @@ function renderFileList() {
     : `${m.files.length}`;
 
   if (!m.files.length) {
-    $('file-list').innerHTML = `<div class="empty-files">Cap fitxer encara. Clica <strong>Afegir fitxer</strong> per començar.</div>`;
+    $('file-list').innerHTML = `<div class="empty-files">Encara no hi ha cap material. Afegeix el primer.</div>`;
     return;
   }
   if (!filtered.length) {
-    $('file-list').innerHTML = `<div class="empty-files">Cap fitxer coincideix amb la cerca.</div>`;
+    $('file-list').innerHTML = `<div class="empty-files">Cap material no coincideix amb la cerca.</div>`;
     return;
   }
 
@@ -1102,10 +973,10 @@ function renderFileList() {
             <td>${(f.courses || []).slice(0, 3).map(c => `<span class="ft-pill">${escHtml(label(c))}</span>`).join('')}${(f.courses || []).length > 3 ? `<span class="ft-pill">+${(f.courses.length - 3)}</span>` : ''}</td>
             <td>${f.type ? `<span class="ft-pill">${escHtml(label(f.type))}</span>` : '—'}</td>
             <td class="ft-actions">
-              <button class="edit" title="Edita">
+              <button class="edit" title="Edita" aria-label="Edita la fitxa">
                 <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M1 11l1.5-.5L11 2 10 1 1.5 9.5 1 11z"/></svg>
               </button>
-              <button class="del" title="Elimina">
+              <button class="del" title="Treu del catàleg" aria-label="Treu del catàleg">
                 <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><path d="M3 4v6a1 1 0 0 0 1 1h4a1 1 0 0 0 1-1V4M1 4h10M5 2h2"/></svg>
               </button>
             </td>
@@ -1150,7 +1021,7 @@ function removeVocabValue(groupKey, value) {
     return Array.isArray(v) ? v.includes(value) : v === value;
   });
   if (inUse.length) {
-    if (!confirm(`Aquest valor s'usa a ${inUse.length} fitxer(s). Vols treure'l del vocabulari igualment?\n(els fitxers mantindran el valor però es mostrarà sense format)`)) return;
+    if (!confirm(`Aquest valor es fa servir en ${inUse.length === 1 ? 'una fitxa' : inUse.length + ' fitxes'}. Vols treure'l del vocabulari igualment?\nLes fitxes el conservaran, però sortirà sense nom.`)) return;
   }
   state.manifest.vocabulary[groupKey] = state.manifest.vocabulary[groupKey].filter(x => x !== value);
   // Keep activity_blocks in sync: a removed activity must also leave any block.
@@ -1162,9 +1033,9 @@ function removeVocabValue(groupKey, value) {
 }
 
 /* ─── ACTIVITY BLOCKS ───────────────────────────────────────────── */
-/* The activity filter in the search UI (advanced mode) is built ONLY from
-   activity_blocks[].items. An activity that's in the vocabulary but in no
-   block can't be filtered there — this editor is what keeps them in sync. */
+/* The topics on the home page come ONLY from activity_blocks[].items. A topic
+   that is in the vocabulary but in no block never shows up there: this editor
+   is what keeps both in sync. */
 function activityBlocks() {
   if (!Array.isArray(state.manifest.activity_blocks)) state.manifest.activity_blocks = [];
   return state.manifest.activity_blocks;
@@ -1200,7 +1071,7 @@ function deleteActivityBlock(i) {
   const b = activityBlocks()[i];
   if (!b) return;
   const n = (b.items || []).length;
-  const warn = n ? `\nLes seves ${n} activitat${n === 1 ? '' : 's'} quedaran sense bloc (no filtrables fins que les reassignis).` : '';
+  const warn = n ? `\n${n === 1 ? 'El seu tema quedarà' : `Els seus ${n} temes quedaran`} sense bloc fins que ${n === 1 ? "l'hi" : "els hi"} tornis a assignar.` : '';
   if (!confirm(`Eliminar el bloc "${b.label}"?${warn}`)) return;
   activityBlocks().splice(i, 1);
   setDirty();
@@ -1247,12 +1118,12 @@ function renderActivityBlocks() {
     <div class="ablk-orphans">
       <div class="ablk-orphans-head">
         <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 1.5L15 14H1L8 1.5z"/><path d="M8 6.4v3.4M8 11.6v.2"/></svg>
-        ${orphans.length} activitat${orphans.length === 1 ? '' : 's'} sense bloc — no ${orphans.length === 1 ? 'apareixerà' : 'apareixeran'} al filtre d'Activitat del cercador
+        ${orphans.length} tem${orphans.length === 1 ? 'a' : 'es'} sense bloc: no ${orphans.length === 1 ? 'sortirà' : 'sortiran'} a la portada
       </div>
       ${orphans.map(v => `
         <div class="ablk-orphan-row">
           <span class="vchip">
-            <span class="vchip-value"><code style="font-family:var(--mono);font-size:11px">${escHtml(v)}</code></span>
+            <span class="vchip-value"><code style="font-family:var(--mono);font-size:13px">${escHtml(v)}</code></span>
             <span class="vchip-label">${escHtml(label(v))}</span>
           </span>
           <select class="ablk-assign" data-assign-activity="${attr(v)}">
@@ -1260,7 +1131,7 @@ function renderActivityBlocks() {
             ${blocks.map((b, bi) => `<option value="${bi}">${escHtml(b.label)}</option>`).join('')}
           </select>
         </div>`).join('')}
-      ${blocks.length ? '' : `<div class="hint" style="margin-top:8px">Encara no hi ha cap bloc. Crea'n un amb «+ bloc nou» i després assigna-hi les activitats.</div>`}
+      ${blocks.length ? '' : `<div class="hint" style="margin-top:8px">Encara no hi ha cap bloc. Crea'n un amb «+ bloc nou» i després assigna-hi els temes.</div>`}
     </div>` : '';
 
   const blockList = blocks.map((b, i) => {
@@ -1268,13 +1139,13 @@ function renderActivityBlocks() {
     const chips = items.length
       ? items.map(v => `
           <span class="vchip ablk-chip">
-            <span class="vchip-value"><code style="font-family:var(--mono);font-size:11px">${escHtml(v)}</code></span>
+            <span class="vchip-value"><code style="font-family:var(--mono);font-size:13px">${escHtml(v)}</code></span>
             ${state.manifest.vocabulary.activity.includes(v)
               ? ''
-              : '<span class="ablk-warn" title="Aquest valor no és al vocabulari d&#39;activitats">!</span>'}
+              : '<span class="ablk-warn" title="Aquest valor no és al vocabulari de temes">!</span>'}
             <button class="ablk-rm" data-ablk-idx="${i}" data-ablk-val="${attr(v)}" title="Treu d'aquest bloc">${ICON_XSM}</button>
           </span>`).join('')
-      : '<span class="ablk-empty">Cap activitat en aquest bloc</span>';
+      : '<span class="ablk-empty">Cap tema en aquest bloc</span>';
     return `
       <div class="ablk">
         <div class="ablk-head">
@@ -1292,36 +1163,35 @@ function renderActivityBlocks() {
   return `
     ${orphanBox}
     ${blockList}
-    <button class="btn btn-ghost" data-ablk-add="1" style="margin-top:2px">+ bloc nou</button>
+    <button class="btn" data-ablk-add="1" style="margin-top:2px">+ bloc nou</button>
     <div class="hint" style="margin-top:10px">
-      Els blocs són com s'agrupa el filtre <strong>Activitat</strong> del cercador (mode Avançat).
-      Una activitat que no sigui en cap bloc no s'hi podrà filtrar. Cada activitat va en un sol bloc;
-      per moure-la, treu-la del bloc actual (×) i torna a assignar-la des de la llista de dalt.
+      Són els blocs de la portada: Nombres, Àlgebra, Geometria… Un tema que no sigui en cap bloc no hi surt.
+      Cada tema va en un sol bloc: per moure'l, treu-lo del bloc on és i torna'l a assignar des de la llista de dalt.
     </div>`;
 }
 
 /* ─── FILE MODAL ────────────────────────────────────────────────── */
+const emptyFile = () => ({
+  title: '', id: '', drive_id: '', format: 'pdf', origin: state.manifest.vocabulary.origin[0] || '',
+  courses: [], math_sense: '', activities: [], type: '', year: null, notes: ''
+});
+
 function openModal(file) {
   state.editingNew = !file;
   // Working copy so cancel discards changes
   state.editing = file
     ? JSON.parse(JSON.stringify(file))
-    : {
-        id: '',
-        drive_id: '',
-        title: '',
-        format: 'pdf',
-        origin: state.manifest.vocabulary.origin[0] || '',
-        courses: [],
-        math_sense: '',
-        activities: [],
-        type: '',
-        year: null,
-        notes: ''
-      };
+    : emptyFile();
   renderModal();
   $('modal-bg').hidden = false;
-  setTimeout(() => $('f-title')?.focus(), 50);
+  $('f-title').focus();
+}
+
+/* Tancar sense desar: si has canviat res, abans ho pregunta */
+function cancelModal() {
+  if (JSON.stringify(readModal()) !== state.editingStart
+      && !confirm("Has fet canvis en aquesta fitxa. Vols tancar-la sense desar-los?")) return;
+  closeModal();
 }
 
 function closeModal() {
@@ -1344,8 +1214,8 @@ function renderModal() {
   const m = state.manifest;
   $('modal').innerHTML = `
     <div class="modal-head">
-      <h2>${state.editingNew ? 'Nou fitxer' : 'Edita fitxer'}</h2>
-      <button class="m-close" id="m-close" title="Tanca (Esc)">
+      <h2>${state.editingNew ? 'Material nou' : 'Edita la fitxa'}</h2>
+      <button class="m-close" id="m-close" title="Tanca" aria-label="Tanca">
         <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 2l8 8M10 2l-8 8"/></svg>
       </button>
     </div>
@@ -1360,21 +1230,21 @@ function renderModal() {
         <label for="f-id">ID intern <span class="req">*</span></label>
         <div class="field">
           <input id="f-id" type="text" value="${attr(f.id)}" placeholder="auto-generat des del títol">
-          <div class="hint">Identificador estable per a URLs. Només minúscules, números i guions.</div>
+          <div class="hint">No el canviïs un cop publicat: hi ha enllaços que el fan servir. Només minúscules, números i guions.</div>
         </div>
       </div>
       <div class="row">
         <label for="f-drive">Drive ID</label>
         <div class="field">
           <input id="f-drive" type="text" value="${attr(f.drive_id)}" placeholder="ex: 1AbCdEfGhIjKlMnOpQrStUv (de https://drive.google.com/file/d/…)">
-          <div class="hint">Drive ID <strong>o</strong> URL (cal un dels dos). També acceptes l'URL de Drive completa, l'extreu automàticament.</div>
+          <div class="hint">Cal un Drive ID o una URL. Pots enganxar-hi l'enllaç sencer del Drive: se'n queda l'ID.</div>
         </div>
       </div>
       <div class="row">
         <label for="f-url">URL</label>
         <div class="field">
           <input id="f-url" type="text" value="${attr(f.url || '')}" placeholder="ex: https://cb.step-quiz.net/test.html?p=1&amp;nivell=4eso&amp;any=2025">
-          <div class="hint">Per a recursos web (proves CB, GeoGebra…). Si l'omples, s'obre aquest enllaç en comptes del Drive.</div>
+          <div class="hint">Per a webs (proves CB, GeoGebra…). Si l'omples, s'obre aquest enllaç i no el del Drive.</div>
         </div>
       </div>
       <div class="row">
@@ -1400,7 +1270,7 @@ function renderModal() {
         </div>
       </div>
       <div class="row">
-        <label>Curs(os)</label>
+        <label>Cursos</label>
         <div class="field check-cluster" id="f-courses">
           ${(m.vocabulary.course || []).map(v => {
             const on = (f.courses || []).includes(v);
@@ -1427,10 +1297,10 @@ function renderModal() {
         </div>
       </div>
       <div class="row">
-        <label>Activitats</label>
+        <label>Temes</label>
         <div class="field check-cluster" id="f-acts">
           ${(m.vocabulary.activity || []).length === 0
-            ? '<div class="hint">No hi ha activitats al vocabulari. Afegeix-ne a la secció Vocabulari de més amunt.</div>'
+            ? '<div class="hint">No hi ha temes al vocabulari. Afegeix-ne a la secció Vocabulari.</div>'
             : (m.vocabulary.activity || []).map(v => {
                 const on = (f.activities || []).includes(v);
                 return `<label class="${on ? 'is-checked' : ''}">
@@ -1456,29 +1326,42 @@ function renderModal() {
         </div>
       </div>
       <div class="row">
+        <label>Idioma</label>
+        <div class="field check-cluster" id="f-lang">
+          ${[['', 'Català'], ['es', 'Castellà']].map(([v, nom]) => `
+            <label class="${(f.lang || '') === v ? 'is-checked' : ''}">
+              <input type="radio" name="f-lang" value="${v}" ${(f.lang || '') === v ? 'checked' : ''}>
+              ${nom}
+            </label>
+          `).join('')}
+        </div>
+      </div>
+      <div class="row">
         <label for="f-year">Any</label>
         <div class="field">
           <input id="f-year" type="number" min="1990" max="2100" value="${attr(f.year ?? '')}" placeholder="ex: 2024" style="max-width:120px">
         </div>
       </div>
       <div class="row">
-        <label for="f-notes">Notes</label>
+        <label for="f-notes">Descripció</label>
         <div class="field">
-          <textarea id="f-notes" placeholder="Comentaris, número d'exercicis, observacions…">${escHtml(f.notes || '')}</textarea>
+          <textarea id="f-notes" placeholder="Què s'hi fa, en una frase">${escHtml(f.notes || '')}</textarea>
+          <div class="hint">Surt a la targeta del material: ajuda a triar-lo sense obrir-lo.</div>
         </div>
       </div>
     </div>
     <div class="modal-foot">
       <div class="errmsg" id="m-err"></div>
-      <button class="btn btn-ghost" id="m-cancel">Cancel·la</button>
-      ${state.editingNew ? '' : `<button class="btn btn-danger" id="m-delete">Elimina</button>`}
-      <button class="btn btn-prim" id="m-save">${state.editingNew ? 'Crea fitxer' : 'Desa canvis'}</button>
+      <button class="btn" id="m-cancel">Cancel·la</button>
+      ${state.editingNew ? '' : `<button class="btn perill" id="m-delete">Elimina</button>`}
+      <button class="btn pri" id="m-save">${state.editingNew ? 'Afegeix-lo' : 'Desa els canvis'}</button>
     </div>
   `;
 
   // Wire up modal
-  $('m-close').onclick = closeModal;
-  $('m-cancel').onclick = closeModal;
+  state.editingStart = JSON.stringify(readModal());
+  $('m-close').onclick = cancelModal;
+  $('m-cancel').onclick = cancelModal;
   $('m-save').onclick = saveModal;
   if ($('m-delete')) $('m-delete').onclick = deleteEditing;
 
@@ -1524,9 +1407,18 @@ function readModal() {
   f.math_sense = document.querySelector('input[name=f-math]:checked')?.value || '';
   f.activities = [...document.querySelectorAll('input[name=f-acts]:checked')].map(x => x.value);
   f.type     = document.querySelector('input[name=f-type]:checked')?.value || '';
+  f.lang     = document.querySelector('input[name=f-lang]:checked')?.value || '';
   const y = $('f-year').value.trim();
   f.year     = y ? parseInt(y, 10) : null;
   f.notes    = $('f-notes').value.trim();
+  return f;
+}
+
+/* Removes every empty field, so that the JSON only holds real data */
+function tidyFile(f) {
+  for (const k in f) {
+    if (f[k] === '' || f[k] == null || (Array.isArray(f[k]) && !f[k].length)) delete f[k];
+  }
   return f;
 }
 
@@ -1541,32 +1433,20 @@ function saveModal() {
   if (!f.drive_id && !f.url) return (err.textContent = 'Cal un Drive ID o una URL');
   if (!f.format)   return (err.textContent = 'Tria un format');
 
-  // Uniqueness
-  const others = state.manifest.files.filter(x => x !== state.editing && x.id === f.id);
-  // When editing, state.editing is a clone — find original by reference instead via id
   const origId = state.editingNew ? null : state.editing.id;
-  if (!state.editingNew) {
-    // same-id okay if it's our original
-  }
   const conflict = state.manifest.files.find(x => x.id === f.id && x.id !== origId);
-  if (conflict) return (err.textContent = `Ja existeix un fitxer amb ID "${f.id}"`);
+  if (conflict) return (err.textContent = `Ja hi ha una fitxa amb l'ID «${f.id}»`);
 
-  // Clean empty values for tidiness
-  if (!f.year) delete f.year;
-  if (!f.url) delete f.url;
-  if (!f.math_sense) delete f.math_sense;
-  if (!f.type) delete f.type;
-  if (!f.notes) delete f.notes;
-  if (!f.activities.length) delete f.activities;
-  if (!f.courses.length) delete f.courses;
+  tidyFile(f);
 
   if (state.editingNew) {
     state.manifest.files.push(f);
-    toast(`Fitxer "${f.title}" afegit`);
+    toast(`«${f.title}» afegit`);
   } else {
     const idx = state.manifest.files.findIndex(x => x.id === origId);
-    if (idx >= 0) state.manifest.files[idx] = f;
-    toast(`Fitxer "${f.title}" desat`);
+    // Fields the form doesn't know about are kept
+    if (idx >= 0) state.manifest.files[idx] = tidyFile({ ...state.manifest.files[idx], ...readModal(), id: f.id });
+    toast(`«${f.title}» desat`);
   }
   // If this was an entry edited from the review queue, drop it from the queue.
   if (state.queueEditingUid != null) {
@@ -1580,12 +1460,12 @@ function saveModal() {
 function deleteEditing() {
   const id = state.editing?.id;
   if (!id) return;
-  if (!confirm(`Eliminar el fitxer "${state.editing.title}"?\nNo afecta el fitxer real al Drive, només l'entrada al manifest.`)) return;
+  if (!confirm(`Vols treure «${state.editing.title}» del catàleg?\nEl fitxer del Drive no es toca.`)) return;
   state.manifest.files = state.manifest.files.filter(x => x.id !== id);
   setDirty();
   closeModal();
   render();
-  toast('Fitxer eliminat');
+  toast('Fitxa eliminada');
 }
 
 /* ─── EVENT WIRING ──────────────────────────────────────────────── */
@@ -1595,7 +1475,7 @@ $('btn-save').onclick = () => {
 };
 $('queue-accept-all').onclick = acceptAllQueue;
 $('queue-close').onclick = () => {
-  if (reviewQueue.length && !confirm(`Tancar la cua? Es descartaran ${reviewQueue.length} entrada(es) pendents.`)) return;
+  if (reviewQueue.length && !confirm(`Vols tancar la llista? Es perdran les fitxes que encara no has acceptat (${reviewQueue.length}).`)) return;
   closeReviewQueue();
 };
 
@@ -1645,11 +1525,11 @@ document.addEventListener('click', e => {
     const id = delRow.closest('tr').dataset.fileId;
     const f = state.manifest.files.find(x => x.id === id);
     if (!f) return;
-    if (!confirm(`Eliminar el fitxer "${f.title}"?\nNo afecta el fitxer real al Drive, només l'entrada al manifest.`)) return;
+    if (!confirm(`Vols treure «${f.title}» del catàleg?\nEl fitxer del Drive no es toca.`)) return;
     state.manifest.files = state.manifest.files.filter(x => x.id !== id);
     setDirty();
     render();
-    toast('Fitxer eliminat');
+    toast('Fitxa eliminada');
     return;
   }
   // File: row click (anywhere not on action buttons) → edit
@@ -1672,7 +1552,7 @@ document.addEventListener('change', e => {
 
 // Escape closes modal
 document.addEventListener('keydown', e => {
-  if (e.key === 'Escape' && state.editing) closeModal();
+  if (e.key === 'Escape' && state.editing) cancelModal();
 });
 
 // Prevent accidental nav with unsaved changes
@@ -1719,26 +1599,11 @@ function consumePrefilledEntry() {
   pendingPrefilledEntry = null;
   // Open as NEW (not edit), merging incoming on top of the default empty entry
   state.editingNew = true;
-  state.editing = Object.assign(
-    {
-      id: '',
-      drive_id: '',
-      title: '',
-      format: 'pdf',
-      origin: state.manifest.vocabulary.origin[0] || '',
-      courses: [],
-      math_sense: '',
-      activities: [],
-      type: '',
-      year: null,
-      notes: ''
-    },
-    incoming
-  );
+  state.editing = Object.assign(emptyFile(), incoming);
   renderModal();
   $('modal-bg').hidden = false;
-  setTimeout(() => $('f-title')?.focus(), 50);
-  toast('Entrada pre-emplenada des de extreu-json');
+  $('f-title').focus();
+  toast('Fitxa omplerta per la IA: revisa-la');
 }
 
 /* ─── REVIEW QUEUE (batch hand-off from the basket) ─────────────────
@@ -1752,7 +1617,7 @@ function openReviewQueue(entries) {
   reviewQueue = entries.map(e => ({ uid: ++reviewSeq, entry: e }));
   renderReviewQueue();
   $('queue-bg').hidden = false;
-  toast(`${reviewQueue.length} entrada(es) per revisar des de extreu-json`);
+  toast(`${reviewQueue.length === 1 ? 'Una fitxa' : reviewQueue.length + ' fitxes'} per revisar`);
 }
 
 function closeReviewQueue() {
@@ -1764,14 +1629,7 @@ function closeReviewQueue() {
 // Build a complete file object from a proposed entry, applying the same
 // defaults the modal uses, then validate it the same way saveModal does.
 function buildFileFromEntry(entry) {
-  const f = Object.assign(
-    {
-      id: '', drive_id: '', title: '', format: 'pdf',
-      origin: state.manifest.vocabulary.origin[0] || '',
-      courses: [], math_sense: '', activities: [], type: '', year: null, notes: ''
-    },
-    JSON.parse(JSON.stringify(entry))
-  );
+  const f = Object.assign(emptyFile(), JSON.parse(JSON.stringify(entry)));
   if (!f.id && f.title) f.id = slugify(f.title);
   return f;
 }
@@ -1784,7 +1642,7 @@ function validateQueueEntry(f) {
   if (!f.drive_id && !f.url) return 'Falta l\'enllaç de Drive';
   if (!f.format) return 'Falta el format';
   const conflict = state.manifest.files.find(x => x.id === f.id);
-  if (conflict) return `Ja existeix un fitxer amb ID "${f.id}"`;
+  if (conflict) return `Ja hi ha una fitxa amb l'ID «${f.id}»`;
   return null;
 }
 
@@ -1795,19 +1653,10 @@ function acceptQueueItem(uid) {
   const errMsg = validateQueueEntry(f);
   if (errMsg) { toast(errMsg, true); return; }
 
-  // Tidy empties, mirroring saveModal()
-  if (!f.year) delete f.year;
-  if (!f.url) delete f.url;
-  if (!f.math_sense) delete f.math_sense;
-  if (!f.type) delete f.type;
-  if (!f.notes) delete f.notes;
-  if (!f.activities || !f.activities.length) delete f.activities;
-  if (!f.courses || !f.courses.length) delete f.courses;
-
-  state.manifest.files.push(f);
+  state.manifest.files.push(tidyFile(f));
   setDirty();
   reviewQueue = reviewQueue.filter(q => q.uid !== uid);
-  toast(`Fitxer "${f.title}" afegit`);
+  toast(`«${f.title}» afegit`);
   if (!reviewQueue.length) { closeReviewQueue(); return; }
   renderReviewQueue();
 }
@@ -1829,7 +1678,7 @@ function editQueueItem(uid) {
   renderModal();
   $('queue-bg').hidden = true;    // hide the queue behind the modal
   $('modal-bg').hidden = false;
-  setTimeout(() => $('f-title')?.focus(), 50);
+  $('f-title').focus();
 }
 
 function acceptAllQueue() {
@@ -1839,24 +1688,17 @@ function acceptAllQueue() {
   for (const item of reviewQueue) {
     const f = buildFileFromEntry(item.entry);
     if (validateQueueEntry(f)) { remaining.push(item); continue; }
-    if (!f.year) delete f.year;
-    if (!f.url) delete f.url;
-    if (!f.math_sense) delete f.math_sense;
-    if (!f.type) delete f.type;
-    if (!f.notes) delete f.notes;
-    if (!f.activities || !f.activities.length) delete f.activities;
-    if (!f.courses || !f.courses.length) delete f.courses;
-    state.manifest.files.push(f);
+    state.manifest.files.push(tidyFile(f));
     added++;
   }
   if (added) setDirty();
   reviewQueue = remaining;
   if (!reviewQueue.length) {
-    toast(`${added} fitxer(s) afegit(s)`);
+    toast(`${added === 1 ? 'Una fitxa afegida' : added + ' fitxes afegides'}`);
     closeReviewQueue();
     return;
   }
-  toast(`${added} afegit(s); ${remaining.length} pendents (revisa'ls)`, remaining.length > 0);
+  toast(`${added} afegides; en queden ${remaining.length} per revisar`, remaining.length > 0);
   renderReviewQueue();
 }
 
@@ -1903,9 +1745,9 @@ function renderReviewQueue() {
           ${errMsg ? `<div class="q-err">${escHtml(errMsg)}</div>` : ''}
         </div>
         <div class="q-actions">
-          <button class="btn btn-sm btn-prim q-accept" data-uid="${uid}" ${blocked ? 'disabled' : ''} title="${blocked ? escHtml(errMsg) : 'Afegeix al manifest'}">Accepta</button>
-          <button class="btn btn-sm btn-ghost q-edit" data-uid="${uid}">Edita</button>
-          <button class="btn btn-sm btn-ghost q-discard" data-uid="${uid}">Descarta</button>
+          <button class="btn sm pri q-accept" data-uid="${uid}" ${blocked ? 'disabled' : ''} title="${blocked ? escHtml(errMsg) : 'Afegeix al manifest'}">Accepta</button>
+          <button class="btn sm q-edit" data-uid="${uid}">Edita</button>
+          <button class="btn sm q-discard" data-uid="${uid}">Descarta</button>
         </div>
       </div>`;
   }).join('');
@@ -1922,14 +1764,14 @@ function renderReviewQueue() {
     const res = await fetch('manifest.json', { cache: 'no-cache' });
     if (res.ok) {
       const text = await res.text();
-      loadFromText(text, 'manifest.json');
+      loadFromText(text);
       consumePrefilledEntry();
       return;
     }
   } catch {}
   render();  // load-error screen
   if (pendingQueue) {
-    toast(`No s'ha pogut carregar el manifest; les ${pendingQueue.length} entrada(es) d'extreu-json no s'han pogut obrir`, true, 6000);
+    toast(`No s'ha pogut carregar el catàleg, i les fitxes de la IA no s'han pogut obrir. Torna-ho a provar`, true, 6000);
   } else if (pendingPrefilledEntry) {
     toast('No s\'ha pogut carregar el manifest del repositori', true, 5000);
   }

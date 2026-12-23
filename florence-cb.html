@@ -2,1126 +2,419 @@
 <html lang="ca">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>Florence i proves CB · Tasques riques i preguntes de competències bàsiques</title>
-<!-- Dades del currículum (SENTITS, REPARTIMENT, CONTINGUTS_ACTIVITATS) i el pont
-     cap a Florence/CB (PIPELINES, CONTINGUT_PIPELINE). Són <script src> i no
-     fetch(), així que la pàgina segueix funcionant sense servidor. Si algun dels
-     dos falta, l'entrada «Per contingut» s'amaga i la resta no se n'assabenta.
-     Els enllaços a les fitxes (Drive) sí que es llegeixen de manifest.json amb
-     fetch(): sense servidor la pàgina funciona igual, però sense aquests botons. -->
-<script src="repartiment-data.js"></script>
-<script src="pipeline-data.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Florence i proves CB · Biblioteca digital</title>
+<meta name="description" content="Per a cada contingut de matemàtiques de l'ESO, una tasca de Florence i preguntes de competències bàsiques.">
+<link rel="stylesheet" href="common.css">
 <style>
-:root{
- --navy:#1f3a5f; --blue:#2e75b6; --blue-bg:#eaf1fa; --blue-soft:#185fa5;
- --teal:#0f6e56; --teal-bg:#e1f5ee;
- --ink:#22262b; --muted:#5f5e5a; --hint:#8a8a85;
- --line:#dfe3ea; --bg:#f7f8fa; --card:#ffffff; --hover:#f1f4f8;
- --amber:#b56010; --amber-bg:#fdf3e5; --amber-line:#e0aa60;
- /* Un color per a cada curs amb sessions Florence. Només pinta l'identificador
-    de la sessió (S1, S2…): el curs de l'alumnat ja no es codifica amb colors. */
- --g1:#8a3d10; --g2:#2a2f86; --g3:#0f6e56; --g4:#5c2a6b;
- --topbar-h:62px; --sidebar-w:318px;
- /* Paleta dels sentits matemàtics. Són els mateixos valors que
-    repartiment.html, perquè un tema es reconegui igual a les dues pàgines. */
- --s-comprensio:#506080; --s-numeric:#1a6fa8; --s-espacial:#1a8a5c;
- --s-mesura:#b56010; --s-algebraic:#6b3fa0; --s-estocastic:#a02848;
-}
-*{box-sizing:border-box}
-[hidden]{display:none!important}
 html,body{height:100%}
-body{margin:0;background:var(--bg);color:var(--ink);overflow:hidden;
- font-family:"Segoe UI",system-ui,-apple-system,sans-serif;line-height:1.55}
-button{font:inherit}
-.app{height:100dvh;display:flex;flex-direction:column}
+body{overflow:hidden}
+.app{height:100vh;height:100dvh;display:flex;flex-direction:column}
+.main{position:relative;flex:1;display:flex;min-height:0}
 
-/* ─── Barra superior: només orientació (on sóc) i ajuda ─────────────── */
-.topbar{height:var(--topbar-h);flex:0 0 auto;display:flex;align-items:center;gap:14px;
- padding:0 18px;background:var(--card);border-bottom:1px solid var(--line);z-index:30}
-.brand{min-width:0;line-height:1.2}
-.brand h1{font-size:18px;font-weight:800;color:var(--navy);margin:0;white-space:nowrap}
-.brand .sub{font-size:12.5px;color:var(--hint);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}
-.topbar .spacer{flex:1}
-.iconbtn{flex:0 0 auto;width:38px;height:38px;border:1px solid var(--line);background:var(--card);
- border-radius:9px;cursor:pointer;display:flex;align-items:center;justify-content:center;color:var(--navy);transition:.15s;text-decoration:none}
-.iconbtn:hover{background:var(--navy);color:#fff;border-color:var(--navy)}
-.iconbtn svg{width:18px;height:18px}
-.helpbtn{flex:0 0 auto;display:inline-flex;align-items:center;gap:7px;height:38px;padding:0 14px;
- border:1px solid var(--line);background:var(--card);border-radius:9px;cursor:pointer;
- font-size:13px;font-weight:600;color:var(--navy);transition:.15s}
-.helpbtn:hover{background:var(--navy);color:#fff;border-color:var(--navy)}
-.helpbtn svg{width:17px;height:17px}
-.hamb{display:none}
-
-.main{flex:1 1 auto;display:flex;min-height:0}
-
-/* ─── Panell lateral: primer COM busques, després PER A QUI, després QUÈ ── */
-.sidebar{flex:0 0 var(--sidebar-w);width:var(--sidebar-w);background:var(--card);
- border-right:1px solid var(--line);display:flex;flex-direction:column;min-height:0;z-index:20}
-.nav{flex:0 0 auto;padding:14px 14px 12px;border-bottom:1px solid var(--line);display:flex;flex-direction:column;gap:12px}
-.navlab{font-size:12px;font-weight:600;color:var(--muted);margin:0 0 5px 2px}
-.seg{display:flex;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:3px;gap:3px}
-.seg button{flex:1 1 0;border:0;background:none;color:var(--muted);cursor:pointer;border-radius:7px;
- font-weight:600;white-space:nowrap;transition:.15s}
-.seg button:hover{color:var(--navy);background:#eceff4}
-.seg.modes button{font-size:13.5px;padding:8px 6px}
-.seg.modes button[aria-pressed="true"]{background:var(--card);color:var(--navy);box-shadow:0 1px 3px rgba(20,30,45,.14)}
-.seg.cursos button{font-size:13px;padding:5px 4px}
-.seg.cursos button[aria-pressed="true"]{background:var(--blue-bg);color:var(--blue-soft);box-shadow:inset 0 0 0 1px #b9d0ec}
-.findwrap input{width:100%;font:inherit;font-size:13px;padding:8px 11px;border:1px solid var(--line);
- border-radius:9px;background:var(--bg);color:var(--ink)}
-.findwrap input:focus{outline:none;border-color:var(--blue);background:var(--card)}
-.m-sessions .only-rep{display:none}
-
-.legend{flex:0 0 auto;display:flex;align-items:center;gap:7px;padding:8px 16px;font-size:12px;
- color:var(--muted);border-bottom:1px solid var(--line)}
-.legend:empty{display:none}
-.list{flex:1 1 auto;overflow-y:auto;padding:6px 8px 20px}
-
-/* Llista de sessions (entrada «Per sessió Florence») */
-.grp{display:flex;align-items:baseline;gap:8px;font-size:12.5px;font-weight:700;color:var(--navy);padding:12px 10px 5px}
-.grp .n{font-size:11px;font-weight:600;color:var(--hint)}
-.grp.altre{color:var(--muted)}
-.senseses{margin:16vh auto 0;max-width:520px;text-align:center;font-size:18px;font-weight:600;color:var(--muted)}
-.grpnote{margin:10px 8px 2px;padding:9px 11px;font-size:12.5px;color:var(--amber);background:var(--amber-bg);
- border:1px solid var(--amber-line);border-radius:9px;line-height:1.4}
-.srow{display:flex;align-items:flex-start;gap:10px;width:100%;text-align:left;padding:8px 10px;border-radius:9px;
- cursor:pointer;border:1px solid transparent;background:none;color:inherit;transition:.12s}
+/* ─── Panell lateral: com busques, per a qui i què ─────────────────── */
+.sidebar{flex:0 0 330px;display:flex;flex-direction:column;min-height:0;border-right:1px solid var(--line);background:var(--card)}
+.nav{flex:none;display:flex;flex-direction:column;gap:12px;padding:14px;border-bottom:1px solid var(--line)}
+.nav .seg{display:flex}
+.nav .seg button{flex:1;padding:0 6px}
+.navlab{margin-bottom:5px;font-size:13px;font-weight:600;color:var(--muted)}
+.nav .camp{min-height:40px;font-size:15px}
+.m-sessions .cont{display:none}
+.list{flex:1;overflow-y:auto;padding:6px 8px 20px}
+.llegenda{display:flex;align-items:center;gap:7px;padding:8px 10px 2px;font-size:13px;color:var(--muted)}
+.com{flex:none;border-top:1px solid var(--line);padding:6px 10px}
+.srow{display:flex;align-items:flex-start;gap:10px;width:100%;padding:9px 10px;border:1px solid transparent;border-radius:9px;background:none;text-align:left;line-height:1.35}
 .srow:hover{background:var(--hover)}
-.srow.sel{background:var(--blue-bg);border-color:var(--blue)}
-.sid{flex:0 0 auto;font-size:11px;font-weight:800;letter-spacing:.03em;padding:2px 7px;border-radius:6px;
- background:var(--bg);margin-top:1px;white-space:nowrap}
-.g1 .sid,.sid.g1{color:var(--g1)} .g2 .sid,.sid.g2{color:var(--g2)}
-.g3 .sid,.sid.g3{color:var(--g3)} .g4 .sid,.sid.g4{color:var(--g4)}
-.srow.sel .sid{background:#fff}
-.sbody{min-width:0;display:block}
-.stit{display:block;font-size:13.5px;font-weight:600;line-height:1.3;color:var(--ink)}
-.smeta{display:block;font-size:11.5px;color:var(--hint);margin-top:2px}
-
-/* Arbre del currículum (entrada «Per contingut») */
-.sentitgrp{margin:6px 0 10px}
-.sentithd{display:flex;align-items:baseline;gap:7px;padding:5px 8px;font-size:12px;font-weight:800;letter-spacing:.02em}
-.sentithd .h{font-weight:600;color:var(--hint);font-size:11px}
-.temabox{border-left:3px solid var(--line);margin:0 0 3px 8px;padding-left:2px}
-.temahd{display:flex;align-items:baseline;gap:6px;width:100%;text-align:left;border:0;background:none;
- font-size:13.3px;font-weight:600;color:var(--ink);padding:5px 8px;border-radius:7px;cursor:pointer}
-.temahd:hover{background:var(--hover)}
-.temahd .caret{flex:0 0 auto;color:var(--hint);font-size:10px;transition:transform .15s}
-.temahd.open .caret{transform:rotate(90deg)}
-.temahd .tl{min-width:0;flex:1}
-.temahd .h{flex:0 0 auto;font-size:11px;font-weight:600;color:var(--hint)}
-.buits{flex:0 0 auto;display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:600;color:var(--hint)}
-.contlist{margin:0 0 6px;padding:0;list-style:none}
-.contlist[hidden]{display:none}
-.controw{display:flex;gap:8px;align-items:baseline;width:100%;text-align:left;border:0;background:none;
- font-size:13px;line-height:1.35;color:var(--ink);padding:5px 8px 5px 10px;border-radius:7px;cursor:pointer}
-.controw:hover{background:var(--hover)}
+.srow.sel{border-color:var(--blue);background:var(--blue-bg)}
+.sid{flex:none;padding:1px 7px;border-radius:6px;background:var(--bg);font-size:13px;font-weight:700;color:var(--navy);white-space:nowrap}
+.srow b{display:block;font-size:14.5px;font-weight:600}
+.srow small{font-size:13px;color:var(--hint)}
+.grp{padding:12px 10px 5px;font-size:13.5px;font-weight:700;color:var(--navy)}
+.sentithd{padding:10px 8px 4px;font-size:14px;font-weight:700}
+.sentithd span,.temahd .h{font-size:13px;font-weight:400;color:var(--hint)}
+.tema{margin:0 0 3px 8px;padding-left:2px;border-left:3px solid var(--c)}
+.temahd,.controw{display:flex;align-items:baseline;gap:7px;width:100%;padding:6px 8px;border:0;border-radius:7px;background:none;text-align:left;line-height:1.35}
+.temahd{font-size:14.5px;font-weight:600}
+.temahd::before{content:"";flex:none;align-self:center;border:5px solid transparent;border-left-color:var(--hint);border-right:0;transition:transform .15s}
+.temahd[aria-expanded=true]::before{transform:rotate(90deg)}
+.temahd>span:first-child{flex:1}
+.temahd:hover,.controw:hover{background:var(--hover)}
+.controw{font-size:14px}
+.controw .n{flex:none;min-width:15px;font-size:13px;color:var(--hint)}
 .controw.sel{background:var(--blue-bg);color:var(--navy);font-weight:600}
-.controw .n{flex:0 0 auto;font-size:11px;font-weight:700;color:var(--hint);min-width:12px}
-.controw.sel .n{color:var(--blue-soft)}
 .controw.buit{color:var(--hint)}
-.controw .t{min-width:0}
-/* Marcador d'excepció: només el porten els continguts SENSE tasca ni pràctica.
-   La norma (en tenen) no es marca; així, a 2n, on en tenen tots, no hi ha soroll. */
-.mkslot{flex:0 0 9px;align-self:center;display:inline-flex}
-.mk{display:inline-block;width:9px;height:9px;border-radius:50%;border:1.5px solid #b7bec9;background:transparent;flex:0 0 auto}
-.hitmeta{display:block;font-size:11px;color:var(--hint);font-weight:400;margin-top:1px}
-.nores{padding:16px 14px;font-size:12.5px;color:var(--hint)}
+.controw small{display:block;font-size:13px;font-weight:400}
+.contlist{margin-bottom:6px;list-style:none}
+.buits{display:inline-flex;align-items:center;gap:4px;font-size:13px;font-weight:400;color:var(--hint)}
+/* Anell buit: contingut sense tasca ni pràctica. Els altres no duen cap marca. */
+.mk{flex:none;align-self:center;width:9px;height:9px;border:1.5px solid var(--line-fort);border-radius:50%}
+.nores{padding:14px;font-size:14px;color:var(--muted)}
 
-/* ─── Panell de detall ──────────────────────────────────────────────── */
-.detailwrap{flex:1 1 auto;overflow-y:auto;min-width:0}
+/* ─── Detall ──────────────────────────────────────────────────────── */
+.detailwrap{flex:1;min-width:0;overflow-y:auto}
 .detail{max-width:920px;margin:0 auto;padding:26px 34px 70px}
-.back{display:inline-flex;align-items:center;gap:6px;border:0;background:none;padding:4px 0;margin:0 0 10px;
- color:var(--blue);font-size:13px;font-weight:600;cursor:pointer}
-.back:hover{text-decoration:underline}
-.back svg{width:15px;height:15px}
-.crumb{display:flex;align-items:center;flex-wrap:wrap;gap:6px;font-size:12.5px;color:var(--hint);font-weight:600;margin-bottom:4px}
-.crumb .sep{color:#c3c9d4}
-.detail h2{margin:0 0 4px;font-size:23px;line-height:1.25;color:var(--navy)}
-.nucli{font-size:13.5px;color:var(--muted);font-style:italic;margin:4px 0 0}
-.idees{display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin:10px 0 0;font-size:12px;color:var(--hint);font-weight:600}
-.idea{font-size:12px;font-weight:600;padding:2px 9px;border-radius:12px;background:var(--bg);color:var(--muted);border:1px solid var(--line)}
-
-.tag{display:inline-block;font-size:11.5px;font-weight:600;padding:2px 9px;border-radius:10px;white-space:nowrap;line-height:1.5}
-.tag.alt{background:var(--amber-bg);color:var(--amber);border:1px solid var(--amber-line)}
-.tag.focus{background:var(--teal-bg);color:var(--teal);border:1px solid #9fd6c4}
-a.ftit{text-decoration:none}
-.prova{display:inline-block;font-size:11.5px;font-weight:600;padding:2px 9px;border-radius:10px;white-space:nowrap;
- border:1px solid var(--line);color:var(--muted);background:var(--card)}
-.prova.mine{background:var(--blue-bg);color:var(--blue-soft);border-color:#b9d0ec}
-.dots{display:inline-flex;gap:3px;vertical-align:middle}
-.dots i{width:7px;height:7px;border-radius:50%;background:var(--navy)}
-.dots i.o{background:transparent;box-shadow:inset 0 0 0 1.5px #b7bec9}
-.relac{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:600;color:var(--muted);white-space:nowrap}
-
-/* Passos numerats: la seqüència de classe és la mateixa a les dues entrades */
-.step{display:grid;grid-template-columns:30px minmax(0,1fr);gap:0 16px;margin-top:30px}
-.stepn{width:30px;height:30px;border-radius:50%;background:var(--navy);color:#fff;font-weight:800;font-size:14px;
- display:flex;align-items:center;justify-content:center}
-.stephd{display:flex;align-items:center;gap:12px;flex-wrap:wrap;min-height:30px}
-.stephd h3{margin:0;font-size:16.5px;color:var(--navy);flex:1 1 auto}
-.lede{margin:3px 0 12px;font-size:13.3px;color:var(--muted);max-width:70ch}
-
-.btn{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--card);border-radius:8px;
- padding:7px 13px;cursor:pointer;font-size:13px;font-weight:600;color:var(--navy);transition:.15s;white-space:nowrap;text-decoration:none}
-.btn:hover{background:var(--navy);color:#fff;border-color:var(--navy)}
-.btn svg{width:15px;height:15px;flex:0 0 auto}
-.btn.pri{background:var(--blue);border-color:var(--blue);color:#fff}
-.btn.pri:hover{background:var(--navy);border-color:var(--navy)}
-.btn.sm{padding:4px 10px;font-size:12.3px}
-.btn.sm svg{width:14px;height:14px}
-
-.fcard{border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-bottom:10px;background:var(--card)}
-.ftop{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
-.ftit{border:0;background:none;padding:0;cursor:pointer;font-size:15.5px;font-weight:700;color:var(--navy);text-align:left}
-.ftit:hover{color:var(--blue);text-decoration:underline}
+.obrellista{display:none}
+.crumb{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-bottom:4px;font-size:13.5px;font-weight:600;color:var(--hint)}
+.detail h2{font-size:24px;line-height:1.25;color:var(--navy)}
+.detail h2:focus{outline:none}
+.nucli{margin-top:5px;font-size:14.5px;color:var(--muted)}
+.idees{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.step{display:grid;grid-template-columns:30px minmax(0,1fr);gap:0 16px;margin-top:32px}
+.stepn{display:flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;background:var(--navy);color:#fff;font-weight:700}
+.stephd{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;min-height:30px}
+.stephd h3{flex:1 1 260px;font-size:17px;color:var(--navy)}
+.lede{margin:3px 0 12px;max-width:70ch;font-size:14px;color:var(--muted)}
+.fcard{margin-bottom:10px;padding:14px 16px;border:1px solid var(--line);border-radius:12px;background:var(--card)}
+.ftop{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.ftit{padding:0;border:0;background:none;font-size:16px;font-weight:700;color:var(--navy);text-align:left;text-decoration:none}
+button.ftit:hover,a.ftit:hover{color:var(--blue);text-decoration:underline}
 .ftop .relac{margin-left:auto}
-.fnucli{font-size:13px;color:var(--muted);font-style:italic;margin:5px 0 11px}
-.fact{display:flex;gap:8px;flex-wrap:wrap}
-
-.cbgrp{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:700;color:var(--ink);margin:18px 0 6px}
-.cbgrp:first-child{margin-top:4px}
-.cbgrp .n{font-size:11.5px;font-weight:600;color:var(--hint)}
-.cblist{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
-.cbrow{display:grid;grid-template-columns:minmax(0,1fr) auto auto auto;align-items:center;gap:10px;
- padding:7px 6px;border-bottom:1px solid var(--line)}
-.cbrow:hover{background:var(--hover)}
-.cbmain{display:flex;align-items:baseline;gap:12px;min-width:0;border:0;background:none;padding:2px 0;
- text-align:left;cursor:pointer;color:var(--ink)}
-.cbid{flex:0 0 62px;font-weight:700;font-size:13.5px;white-space:nowrap}
-.cbdesc{font-size:14px;color:var(--muted);line-height:1.4}
-.cbmain:hover .cbdesc{color:var(--blue);text-decoration:underline}
-
-.rellist{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
-.rellist button{display:flex;gap:10px;align-items:flex-start;width:100%;text-align:left;border:1px solid var(--line);
- border-radius:10px;background:var(--card);padding:10px 12px;cursor:pointer;color:inherit;transition:.12s}
+.fcard p{margin:5px 0 12px;font-size:14px;color:var(--muted)}
+.fact{display:flex;flex-wrap:wrap;gap:8px}
+.relac{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;color:var(--muted);white-space:nowrap}
+.dots{display:inline-flex;gap:3px}
+.dots i{width:8px;height:8px;border-radius:50%;background:var(--navy)}
+.dots i.o{background:none;box-shadow:inset 0 0 0 1.5px var(--line-fort)}
+.cbgrp{display:flex;align-items:center;gap:8px;margin:18px 0 6px;font-size:14px;font-weight:700}
+.files{border-top:1px solid var(--line);list-style:none}
+.files button{display:flex;align-items:center;gap:6px 14px;width:100%;min-height:42px;padding:7px 8px;border:0;border-bottom:1px solid var(--line);background:none;font-size:14.5px;text-align:left}
+.files button:hover{background:var(--hover)}
+.files button>span:first-child{flex:1}
+.files button:hover>span:first-child{color:var(--blue);text-decoration:underline}
+.files small{font-size:13px;color:var(--hint);white-space:nowrap}
+.peu{margin-top:10px;font-size:14px;color:var(--muted)}
+.rellist{display:grid;gap:8px;list-style:none}
+.rellist button{display:flex;align-items:flex-start;gap:10px;width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card);text-align:left;line-height:1.4}
 .rellist button:hover{border-color:var(--blue);background:var(--hover)}
-.rellist .rt{display:block;font-size:14px;font-weight:600;color:var(--navy)}
-.rellist .rd{display:block;font-size:12.5px;color:var(--muted);margin-top:1px}
+.rellist b{display:block;font-size:14.5px;color:var(--navy)}
+.rellist small{font-size:13.5px;color:var(--muted)}
+.resta{margin-top:38px;padding-top:18px;border-top:1px solid var(--line)}
+.resta h3{margin-bottom:6px;font-size:15.5px;color:var(--navy)}
+.intro{margin-top:20px;padding:18px 22px;border:1px solid var(--line);border-radius:12px;background:var(--card)}
+.intro ol{margin:10px 0;padding-left:22px}
+.ajuda{width:min(640px,94vw);max-height:88vh;padding:22px 28px;border-radius:14px;box-shadow:var(--ombra);overflow:auto;font-size:14.5px}
+.ajuda h2{font-size:19px;color:var(--navy)}
+.ajuda h3{margin:16px 0 5px;font-size:15px;color:var(--navy)}
+.ajuda ul{padding-left:20px}
+.ajuda li,.ajuda p{margin-top:6px}
+.ajuda .btn{float:right}
 
-.resta{margin-top:36px;padding-top:18px;border-top:1px solid var(--line)}
-.resta h3{margin:0 0 3px;font-size:14.5px;color:var(--navy)}
-.contsibs{list-style:none;margin:8px 0 0;padding:0;font-size:13.3px}
-.contsibs li{display:flex;gap:9px;padding:3px 0;align-items:baseline}
-.contsibs li.buit{color:var(--hint)}
-.contsibs .n{flex:0 0 auto;font-size:11px;font-weight:700;color:var(--hint);min-width:13px}
-.contsibs button{border:0;background:none;color:inherit;text-align:left;padding:0;cursor:pointer}
-.contsibs button:hover{color:var(--blue);text-decoration:underline}
-.contsibs li.here button{font-weight:700;color:var(--navy);cursor:default;text-decoration:none}
-
-.emptystate{border:1px dashed var(--line);border-radius:11px;padding:14px 16px;background:var(--card)}
-.emptystate p{margin:0 0 8px;font-size:13.3px;color:var(--muted)}
-.emptystate p:last-child{margin-bottom:0}
-.intro{border:1px solid var(--line);border-radius:12px;padding:18px 22px;background:var(--card);margin-top:20px}
-.intro p{margin:0 0 10px;font-size:14px;color:var(--muted)}
-.intro p:last-child{margin-bottom:0}
-.intro ol{margin:0 0 12px;padding-left:22px;font-size:14px;color:var(--ink)}
-.intro li{margin-bottom:4px}
-
-/* ─── Vista prèvia de la pregunta (amb ◀ ▶ per recórrer la llista) ─── */
-.pvoverlay{position:fixed;inset:0;background:rgba(20,30,45,.55);display:none;align-items:center;justify-content:center;z-index:55;padding:18px}
-.pvoverlay.show{display:flex}
-.pvcard{background:var(--card);border-radius:14px;max-width:960px;width:100%;height:92dvh;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 18px 48px rgba(20,30,45,.3)}
-.pvtop{flex:0 0 auto;display:flex;align-items:center;gap:10px;padding:11px 14px;border-bottom:1px solid var(--line)}
-.pvinfo{min-width:0;margin-right:auto;line-height:1.3}
-.pvname{font-weight:800;color:var(--navy);font-size:15px}
-.pvdesc{display:block;font-size:12.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.pvcount{font-size:12px;color:var(--hint);font-weight:600;white-space:nowrap}
-.pvnav{display:flex;gap:4px}
-.pvbody{flex:1 1 auto;min-height:0;overflow:hidden;background:var(--bg);padding:14px;display:flex;align-items:center;justify-content:center}
-.pvbody img{max-width:100%;max-height:100%;object-fit:contain;border:1px solid var(--line);border-radius:6px;background:#fff}
-
-.backdrop{position:fixed;inset:0;background:rgba(20,30,45,.4);opacity:0;pointer-events:none;transition:.2s;z-index:15}
-.backdrop.show{opacity:1;pointer-events:auto}
-
-/* ─── Ajuda ─────────────────────────────────────────────────────────── */
-.infooverlay{position:fixed;inset:0;background:rgba(20,30,45,.45);display:none;align-items:center;justify-content:center;z-index:50;padding:20px}
-.infooverlay.show{display:flex}
-.infocard{background:var(--card);border-radius:14px;max-width:640px;width:100%;max-height:86dvh;overflow-y:auto;padding:22px 28px;box-shadow:0 18px 48px rgba(20,30,45,.28)}
-.infocard h3{margin:0 0 10px;color:var(--navy);font-size:18px}
-.infocard h4{margin:16px 0 6px;color:var(--navy);font-size:14px}
-.infocard p{font-size:13.5px;color:var(--muted);margin:0 0 10px}
-.infocard ul{font-size:13.3px;color:var(--muted);margin:0 0 10px;padding-left:18px}
-.infocard li{margin-bottom:6px}
-.infoclose{float:right;border:none;background:var(--bg);width:32px;height:32px;border-radius:8px;cursor:pointer;color:var(--muted);font-size:18px;line-height:1}
-.infoclose:hover{background:var(--navy);color:#fff}
-
-/* ─── Pantalles estretes: es manté funcional, sense més pretensions ─── */
 @media(max-width:820px){
- .hamb{display:flex}
- .brand .sub,.helpbtn span{display:none}
- .topbar{gap:8px;padding:0 10px}
- .sidebar{position:fixed;top:var(--topbar-h);bottom:0;left:0;width:88vw;max-width:340px;
-  transform:translateX(-102%);transition:transform .22s ease;box-shadow:6px 0 24px rgba(20,30,45,.18)}
- .sidebar.open{transform:translateX(0)}
- .detail{padding:18px 16px 60px}
- .cbrow{grid-template-columns:minmax(0,1fr) auto auto}
- .cbrow .prova{display:none}
+ .sidebar{position:absolute;inset:0 auto 0 0;z-index:20;width:min(360px,92vw);transform:translateX(-102%);visibility:hidden;transition:transform .2s,visibility .2s;box-shadow:var(--ombra)}
+ .obert .sidebar{transform:none;visibility:visible}
+ .obert .main::after{content:"";position:absolute;inset:0;z-index:15;background:rgba(20,30,45,.45)}
+ .obrellista{display:inline-flex;margin-bottom:14px}
+ .detail{padding:16px 16px 60px}
+ .detail h2{font-size:21px}
+ .files button{flex-wrap:wrap}
+ .files button>span:first-child{flex-basis:200px}
 }
-@media(min-width:821px){.backdrop{display:none}}
-
-button:focus-visible,a:focus-visible,input:focus-visible,[role="button"]:focus-visible{
- outline:none;box-shadow:0 0 0 3px rgba(46,117,182,.35)}
+@media(max-width:520px){.step{grid-template-columns:minmax(0,1fr);gap:8px}.ftop .relac{margin-left:0;flex-basis:100%}}
 </style>
 </head>
 <body>
-<div class="app">
-
- <header class="topbar">
-  <a class="iconbtn" href="index.html" title="Torna al cercador de material" aria-label="Torna al cercador de material">
-   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 19l-7-7 7-7M3 12h18"/></svg>
-  </a>
-  <button class="iconbtn hamb" id="hambBtn" aria-label="Obre el panell de navegació">
-   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
-  </button>
-  <div class="brand">
-   <h1>Florence i proves CB</h1>
-   <span class="sub">Tasques riques de Florence i preguntes de les proves de competències bàsiques per practicar-les</span>
-  </div>
-  <div class="spacer"></div>
-  <button class="helpbtn" id="infoBtn" aria-label="Com funciona aquesta pàgina">
-   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.6 9.3a2.5 2.5 0 0 1 4.8.9c0 1.7-2.4 2.2-2.4 3.6M12 17v.2"/></svg>
-   <span>Com funciona</span>
-  </button>
- </header>
-
+<div class="app" id="app">
+ <header id="cap" data-pagina="florence"></header>
+ <script src="common.js"></script>
  <div class="main">
-  <aside class="sidebar" id="sidebar">
+  <aside class="sidebar" id="sidebar" aria-label="Tria un contingut o una sessió">
    <div class="nav">
-    <div class="seg modes" id="modeSwitch" role="group" aria-label="Com vols buscar">
-     <button type="button" data-mode="repartiment" aria-pressed="true">Per contingut</button>
-     <button type="button" data-mode="sessions" aria-pressed="false">Per sessió Florence</button>
+    <div class="seg" id="modes" role="group" aria-label="Com vols buscar">
+     <button type="button" data-mode="contingut">Per contingut</button>
+     <button type="button" data-mode="sessions">Per sessió</button>
     </div>
-    <div>
-     <div class="navlab" id="cursosLab">Els meus alumnes fan</div>
-     <div class="seg cursos" id="cursos" role="group" aria-labelledby="cursosLab"></div>
-    </div>
-    <div class="findwrap only-rep">
-     <input type="search" id="find" placeholder="Cerca un contingut a tots els cursos…"
-            aria-label="Cerca un contingut del repartiment" autocomplete="off">
-    </div>
+    <div><p class="navlab" id="cursLab">Els meus alumnes fan</p>
+     <div class="seg" id="cursos" role="group" aria-labelledby="cursLab"></div></div>
+    <div class="cont"><label class="sr" for="find">Cerca un contingut a tots els cursos</label>
+     <input class="camp" type="search" id="find" placeholder="Cerca a tots els cursos…" autocomplete="off"></div>
    </div>
-   <div class="legend" id="legend"></div>
    <div class="list" id="list"></div>
+   <div class="com"><button type="button" class="btn net sm" id="comFunciona">Com funciona</button></div>
   </aside>
-  <main class="detailwrap" id="detailwrap">
-   <div class="detail" id="detail"></div>
-  </main>
- </div>
-
-</div>
-
-<div class="backdrop" id="backdrop"></div>
-
-<div class="infooverlay" id="infoOverlay" role="dialog" aria-modal="true" aria-labelledby="infoTitol">
- <div class="infocard">
-  <button class="infoclose" id="infoClose" aria-label="Tanca">×</button>
-  <h3 id="infoTitol">Com funciona</h3>
-  <p>La pàgina uneix tres coses: el repartiment de continguts del departament, les tasques riques de Florence i les preguntes de les proves de competències bàsiques (CB). La idea de classe és sempre la mateixa: primer la tasca Florence, que planteja el contingut com un problema obert, i després les preguntes CB, que el consoliden.</p>
-  <h4>Dues maneres de començar</h4>
-  <ul>
-   <li><b>Per contingut:</b> tries el curs dels teus alumnes i el contingut que toca (per exemple, el teorema de Pitàgores de 2n). La pàgina et proposa la tasca Florence, l'activitat focus si n'hi ha, les preguntes CB i el material del catàleg.</li>
-   <li><b>Per sessió Florence:</b> si ja saps quina sessió faràs, la tries i en baixes les preguntes CB.</li>
-  </ul>
-  <p>El curs que triïs («Els meus alumnes fan») es manté quan canvies d'una manera a l'altra.</p>
-  <h4>Què vol dir cada etiqueta</h4>
-  <ul>
-   <li><b>Pensada per a 3r d'ESO:</b> la sessió Florence es va dissenyar per a un altre curs que el dels teus alumnes. Serveix igual; només surt quan no coincideix.</li>
-   <li><b>Focus:</b> activitat curta de Florence (10–20 min) que fa aflorar un error típic per discutir-lo a classe, amb una microavaluació final. Les trobaràs totes al catàleg, amb el tipus <a href="index.html?type=focus" target="_blank" rel="noopener">«Activitat focus»</a>.</li>
-   <li><b>Prova de 2n / Prova de 4t:</b> de quina prova CB surt la pregunta. L'alumnat de 1r i 2n farà la de 2n (diagnòstica); el de 3r i 4t, la de 4t (final d'etapa). La prova dels teus alumnes surt destacada en blau.</li>
-   <li><b>●●● Molt relacionada · ●●○ Relacionada · ●○○ Relació parcial:</b> com de a prop queda del contingut central de la sessió (mateix contingut, contingut afí o secundari).</li>
-   <li><b>○ davant d'un contingut:</b> encara no té cap tasca ni pràctica associades. Vol dir que ni Florence ni les proves CB publicades el toquen directament. Els que no duen marca, en tenen.</li>
-  </ul>
-  <h4>Les preguntes</h4>
-  <ul>
-   <li>Cada pregunta és una imatge PNG autònoma (capçalera, enunciat i pregunta, sense la resposta), a punt per projectar o repartir.</li>
-   <li>Clica la pregunta o «Veure» per obrir-la en gran. Dins la vista prèvia, les fletxes ◀ ▶ (o les del teclat) passen a la pregunta anterior o següent de la mateixa llista.</li>
-   <li>«Baixa-les totes» descarrega totes les preguntes de la llista, una darrere l'altra.</li>
-  </ul>
+  <main class="detailwrap" id="detailwrap"><h1 class="sr">Florence i proves CB</h1><div class="detail" id="detail"></div></main>
  </div>
 </div>
 
-<div class="pvoverlay" id="pvOverlay" role="dialog" aria-modal="true" aria-labelledby="pvName">
- <div class="pvcard">
-  <div class="pvtop">
-   <div class="pvinfo"><span class="pvname" id="pvName"></span><span class="pvdesc" id="pvDesc"></span></div>
-   <span class="pvcount" id="pvCount"></span>
-   <div class="pvnav">
-    <button class="btn sm" id="pvPrev" aria-label="Pregunta anterior">◀</button>
-    <button class="btn sm" id="pvNext" aria-label="Pregunta següent">▶</button>
-   </div>
-   <a class="btn sm" id="pvDl" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg> Baixa</a>
-   <button class="infoclose" id="pvClose" aria-label="Tanca la vista prèvia">×</button>
-  </div>
-  <div class="pvbody"><img id="pvImg" alt=""></div>
- </div>
-</div>
-
+<script src="repartiment-data.js"></script>
+<script src="pipeline-data.js"></script>
+<script src="florence-data.js"></script>
+<script src="cb-textos.js"></script>
+<script src="materials.js"></script>
+<script src="cb.js"></script>
 <script>
-function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
-const PAYLOAD = {"d1": [{"id": "F_1ESO_S01", "titol": "Sanefes", "cataleg": "fl-1eso-s01-sanefes", "nucli": "raó entre quantitats: el motiu mínim d'una sanefa fixa la raó 3:2:1 entre triangles, trapezis i hexàgons; comandes sense peces sobrants (múltiples); taules de proporcionalitat; raó vs fracció; expressar la raó amb una frase i amb notació", "cb": [{"id": 194, "desc": "proporcionalitat directa en una recepta (3 ous → 5 ous)", "src": "2ESO", "pes": 3}, {"id": 184, "desc": "proporcionalitat directa (grams de tint per litre)", "src": "4ESO", "pes": 3}, {"id": 186, "desc": "corregir una mescla mantenint la proporció", "src": "4ESO", "pes": 3}, {"id": 185, "desc": "fracció que representa una part del total", "src": "4ESO", "pes": 2}, {"id": 112, "desc": "fracció/raó '1 de cada n' a partir de barra %", "src": "2ESO", "pes": 2}, {"id": 192, "desc": "comparar raons: preu per quilogram de quatre etiquetes", "src": "2ESO", "pes": 2}, {"id": 200, "desc": "quina figura NO es pot compondre amb les peces donades", "src": "2ESO", "pes": 1}, {"id": 51, "desc": "patró periòdic de figures (mcm de períodes)", "src": "4ESO", "pes": 1}, {"id": 101, "desc": "patró cíclic/seqüència periòdica (mòdul)", "src": "2ESO", "pes": 1}, {"id": 202, "desc": "comptar un tipus de peça a la figura 6 (patró)", "src": "2ESO", "pes": 1}]}], "d2": [{"id": "F_2ESO_S01", "titol": "Perímetre i àrea: una relació conflictiva", "cataleg": "fl-2eso-s01-perimetre-area", "nucli": "perímetre vs àrea de rectangles; conjecturar; quan P=A, P>A, P<A; taula", "cb": [{"id": 104, "desc": "perímetre de figura composta sobre quadrícula", "src": "2ESO", "pes": 3}, {"id": 113, "desc": "àrea de figura composta sobre quadrícula", "src": "2ESO", "pes": 3}, {"id": 114, "desc": "perímetre (mur) sobre quadrícula", "src": "2ESO", "pes": 3}, {"id": 215, "desc": "àrea de figura composta (sostre en forma d'L)", "src": "2ESO", "pes": 3}, {"id": 216, "desc": "perímetre de figura composta (canalització del contorn)", "src": "2ESO", "pes": 3}, {"id": 105, "desc": "dividir figura en dues parts iguals (simetria/àrea, espacial)", "src": "2ESO", "pes": 2}, {"id": 89, "desc": "perímetre de marc (llistó)", "src": "4ESO", "pes": 2}, {"id": 131, "desc": "àrea del quadrat (rajola)", "src": "4ESO", "pes": 1}, {"id": 191, "desc": "llargada de paper per embolicar una capsa (contorn en 3D)", "src": "2ESO", "pes": 1}]}, {"id": "F_2ESO_S02", "titol": "Podem construir-ho?", "cataleg": "fl-2eso-s02-podem-construir-ho", "nucli": "desenvolupaments plans de poliedres (cub, octàedre, prisma/Toblerone); 2D<->3D", "cb": [{"id": 126, "desc": "desenvolupament pla del cub (quins plecs formen cub)", "src": "2ESO", "pes": 3}, {"id": 80, "desc": "desenvolupament pla del cub (quin NO és vàlid)", "src": "4ESO", "pes": 3}, {"id": 61, "desc": "desenvolupament pla de l'octàedre", "src": "4ESO", "pes": 3}, {"id": 42, "desc": "cos de revolució (girar figura -> con) espacial 3D", "src": "4ESO", "pes": 2}, {"id": 62, "desc": "dividir octàedre en dues parts (espacial 3D)", "src": "4ESO", "pes": 2}, {"id": 191, "desc": "embolicar una capsa: pas de 3D a pla (desenvolupament)", "src": "2ESO", "pes": 2}, {"id": 161, "desc": "quantes caixes cúbiques caben en un prisma (encaix 3D)", "src": "4ESO", "pes": 2}, {"id": 130, "desc": "comptar cubs en pila 3D (visualització espacial)", "src": "2ESO", "pes": 1}, {"id": 129, "desc": "comptar cares a pintar en construcció 3D (superfície)", "src": "2ESO", "pes": 1}]}, {"id": "F_2ESO_S03", "titol": "Veure per créixer: percentatges en acció", "cataleg": "fl-2eso-s03-percentatges-accio", "nucli": "increment absolut vs relatiu (%); lectura de gràfic de columnes; alçada final", "cb": [{"id": 108, "desc": "percentatge: descompte del 25%", "src": "2ESO", "pes": 3}, {"id": 95, "desc": "percentatge: sumar % de categories d'un sector", "src": "2ESO", "pes": 3}, {"id": 110, "desc": "percentatge a partir de barres", "src": "2ESO", "pes": 3}, {"id": 193, "desc": "percentatge de descompte a partir de preu inicial i final", "src": "2ESO", "pes": 3}, {"id": 207, "desc": "percentatge del complementari (els que NO són socis)", "src": "2ESO", "pes": 3}, {"id": 107, "desc": "comparació de preus, estalvi (resta)", "src": "2ESO", "pes": 2}, {"id": 94, "desc": "interpretar dades en diagrama de sectors (proporció part/tot)", "src": "2ESO", "pes": 2}, {"id": 111, "desc": "fracció a partir de sectors (part/tot)", "src": "2ESO", "pes": 2}, {"id": 112, "desc": "fracció/raó '1 de cada n' a partir de barra %", "src": "2ESO", "pes": 2}, {"id": 117, "desc": "percentatge de partides guanyades", "src": "2ESO", "pes": 2}, {"id": 146, "desc": "percentatge de tandes 'molt bones'", "src": "4ESO", "pes": 2}, {"id": 192, "desc": "comparar raons: preu per quilogram de quatre etiquetes", "src": "2ESO", "pes": 2}, {"id": 194, "desc": "proporcionalitat directa en una recepta (3 ous → 5 ous)", "src": "2ESO", "pes": 2}, {"id": 86, "desc": "percentatge invers (nombre de fotos donat preu descomptat)", "src": "4ESO", "pes": 1}]}, {"id": "F_2ESO_S04", "titol": "Fem matemàtiques (Tauler i fitxes)", "cataleg": "fl-2eso-s04-fem-matematiques", "nucli": "joc estratègic tipus Nim; estratègia guanyadora; raonament lògic; simetria de posicions", "cb": [{"id": 115, "desc": "nombres enters +/-, optimitzar puntuació (diana)", "src": "2ESO", "pes": 2}, {"id": 116, "desc": "recompte sistemàtic de casos/combinatòria (maneres d'obtenir suma)", "src": "2ESO", "pes": 2}, {"id": 199, "desc": "repartiment equitatiu d'una despesa (qui dona i qui rep)", "src": "2ESO", "pes": 2}, {"id": 204, "desc": "figura invariant per simetria horitzontal i vertical", "src": "2ESO", "pes": 2}, {"id": 205, "desc": "composició de tres moviments (gir de 90º i dues simetries)", "src": "2ESO", "pes": 2}, {"id": 179, "desc": "recompte de parelles sense repetir (combinatòria)", "src": "4ESO", "pes": 2}, {"id": 98, "desc": "optimitzar recorregut: comparar longituds de trajectes", "src": "2ESO", "pes": 1}]}, {"id": "F_2ESO_S05", "titol": "El cas del riu: dades a judici", "cataleg": "fl-2eso-s05-cas-del-riu", "nucli": "estadística i pensament crític; proporcions/percentatges; lectura de gràfics; mitjana com a indicador; concentració (raó)", "cb": [{"id": 109, "desc": "lectura de taula, suma de dades", "src": "2ESO", "pes": 3}, {"id": 93, "desc": "lectura gràfic barres, suma de dades", "src": "2ESO", "pes": 3}, {"id": 118, "desc": "mitjana aritmètica", "src": "2ESO", "pes": 3}, {"id": 206, "desc": "lectura de diagrama: total de persones sòcies", "src": "2ESO", "pes": 3}, {"id": 210, "desc": "triar el gràfic que representa una taula de doble entrada", "src": "2ESO", "pes": 3}, {"id": 217, "desc": "mitjana aritmètica de quatre dades (mm de pluja)", "src": "2ESO", "pes": 3}, {"id": 96, "desc": "distàncies en mapa, desigualtat triangular/coherència de senyals", "src": "2ESO", "pes": 2}, {"id": 94, "desc": "interpretar dades en diagrama de sectors (proporció part/tot)", "src": "2ESO", "pes": 2}, {"id": 141, "desc": "proporcionalitat: mitjana MB per imatge", "src": "4ESO", "pes": 2}, {"id": 207, "desc": "percentatge a partir de dades d'un gràfic", "src": "2ESO", "pes": 2}, {"id": 218, "desc": "de mm de pluja a litres per superfície (raó i llindar)", "src": "2ESO", "pes": 2}, {"id": 99, "desc": "interval (estimació amb rang min-max), multiplicació", "src": "2ESO", "pes": 1}]}, {"id": "F_2ESO_S06", "titol": "Un tangram diferent", "cataleg": "fl-2eso-s06-tangram-diferent", "nucli": "semblança; com varia l'àrea d'un triangle en funció de l'augment del costat (relació quadràtica àrea–costat); trama isomètrica; generalitzar", "cb": [{"id": 14, "desc": "relació d'àrees per factor d'escala (1m vs 25cm)", "src": "4ESO", "pes": 3}, {"id": 200, "desc": "quina figura NO es pot compondre amb les peces donades", "src": "2ESO", "pes": 3}, {"id": 131, "desc": "àrea del quadrat (rajola)", "src": "4ESO", "pes": 2}, {"id": 132, "desc": "relació d'àrees: quadrat inscrit unint punts mitjos = meitat", "src": "4ESO", "pes": 2}, {"id": 127, "desc": "relació de volums entre cubs (escala: quants petits caben al gran)", "src": "2ESO", "pes": 2}, {"id": 100, "desc": "expressió algebraica: V=5·S (proporcionalitat, generalitzar)", "src": "2ESO", "pes": 2}, {"id": 204, "desc": "simetries d'una figura formada per quatre peces", "src": "2ESO", "pes": 2}, {"id": 99, "desc": "interval (estimació amb rang min-max), multiplicació", "src": "2ESO", "pes": 1}, {"id": 50, "desc": "àrea en funció del costat: C^2/8 (expressió algebraica)", "src": "4ESO", "pes": 1}]}, {"id": "F_2ESO_S07", "titol": "Ruta a l'infinit!", "cataleg": "fl-2eso-s07-ruta-a-linfinit", "nucli": "coordenades; moviments en graella; patrons/regularitats; nombre de punts del camí", "cb": [{"id": 103, "desc": "codificació de trajecte amb punts cardinals en graella (moviments)", "src": "2ESO", "pes": 3}, {"id": 119, "desc": "seqüència d'ordres en graella, orientació espacial (robot)", "src": "2ESO", "pes": 3}, {"id": 101, "desc": "patró cíclic/seqüència periòdica (mòdul)", "src": "2ESO", "pes": 3}, {"id": 201, "desc": "continuar una sèrie de figures (figura 5)", "src": "2ESO", "pes": 3}, {"id": 202, "desc": "comptar un tipus de peça a la figura 6 (patró)", "src": "2ESO", "pes": 3}, {"id": 203, "desc": "generalitzar el patró fins a la figura 10", "src": "2ESO", "pes": 3}, {"id": 211, "desc": "recompte de camins diferents en un graf sense repetir tram", "src": "2ESO", "pes": 3}, {"id": 120, "desc": "bucle REPETEIX, patró repetitiu en graella (robot)", "src": "2ESO", "pes": 2}, {"id": 102, "desc": "distància en quadrícula (camí més curt, escala mapa)", "src": "2ESO", "pes": 2}, {"id": 125, "desc": "associar recorregut a gràfic (funció/moviment)", "src": "2ESO", "pes": 2}, {"id": 212, "desc": "recorregut més curt d'anada i tornada", "src": "2ESO", "pes": 2}, {"id": 168, "desc": "patró lineal: segments necessaris per a 10 anelles", "src": "4ESO", "pes": 2}, {"id": 116, "desc": "recompte sistemàtic de casos/combinatòria (maneres d'obtenir suma)", "src": "2ESO", "pes": 1}]}, {"id": "F_2ESO_S08", "titol": "El lleó i el pastís", "cataleg": "fl-2eso-s08-lleo-i-el-pastis", "nucli": "fraccions iteratives (1/2^n); plegar/tallar paper; potències; expressió algebraica del patró; polígons del tall", "cb": [{"id": 198, "desc": "fraccions del pastís: 1/4 reservat i 1/12 per persona", "src": "2ESO", "pes": 3}, {"id": 111, "desc": "fracció a partir de sectors (part/tot)", "src": "2ESO", "pes": 2}, {"id": 112, "desc": "fracció/raó '1 de cada n' a partir de barra %", "src": "2ESO", "pes": 2}, {"id": 116, "desc": "recompte sistemàtic de casos/combinatòria (maneres d'obtenir suma)", "src": "2ESO", "pes": 2}, {"id": 166, "desc": "dividir una circumferència en 16 parts iguals (graus)", "src": "4ESO", "pes": 2}, {"id": 185, "desc": "fracció que representa una part del total", "src": "4ESO", "pes": 2}, {"id": 122, "desc": "generalització algebraica: caselles+2·girs", "src": "2ESO", "pes": 1}]}, {"id": "F_2ESO_S09", "titol": "Fent el préssec", "cataleg": "fl-2eso-s09-fent-el-pressec", "nucli": "fraccions d'una quantitat amb resultat enter; el denominador ha de ser divisor; divisibilitat; estratègia de tria de fraccions", "cb": [{"id": 111, "desc": "fracció a partir de sectors (part/tot)", "src": "2ESO", "pes": 3}, {"id": 112, "desc": "fracció/raó '1 de cada n' a partir de barra %", "src": "2ESO", "pes": 3}, {"id": 32, "desc": "fracció d'un total", "src": "4ESO", "pes": 3}, {"id": 19, "desc": "divisibilitat/divisors (mínim jugadors amb residu)", "src": "4ESO", "pes": 3}, {"id": 195, "desc": "quantitat màxima possible limitada per l'ingredient escàs", "src": "2ESO", "pes": 3}, {"id": 181, "desc": "divisibilitat: quin gruix NO divideix exactament 1 metre", "src": "4ESO", "pes": 3}, {"id": 95, "desc": "percentatge: sumar % de categories d'un sector", "src": "2ESO", "pes": 2}, {"id": 208, "desc": "quina part del total representa un subconjunt (fracció)", "src": "2ESO", "pes": 2}, {"id": 185, "desc": "fracció d'una mescla a partir de quantitats", "src": "4ESO", "pes": 2}, {"id": 108, "desc": "percentatge: descompte del 25%", "src": "2ESO", "pes": 1}, {"id": 116, "desc": "recompte sistemàtic de casos/combinatòria (maneres d'obtenir suma)", "src": "2ESO", "pes": 1}]}, {"id": "F_2ESO_S010", "titol": "Més enllà de la sort", "cataleg": "fl-2eso-s10-mes-enlla-de-la-sort", "nucli": "probabilitat: significats intuïtiu, freqüencial (freqüència relativa) i clàssic (regla de Laplace); successos equiprobables i no equiprobables; estacions (monedes, xinxetes, dòmino, dau 8 cares, cartes, ruleta); conjectura vs experiment vs teoria", "cb": [{"id": 128, "desc": "probabilitat simple (capses)", "src": "2ESO", "pes": 3}, {"id": 18, "desc": "probabilitat simple (sorteig 1/n)", "src": "4ESO", "pes": 3}, {"id": 33, "desc": "probabilitat: casos favorables/total (paperetes)", "src": "4ESO", "pes": 3}, {"id": 135, "desc": "probabilitat: coincidència de color triat", "src": "4ESO", "pes": 3}, {"id": 78, "desc": "comparar probabilitats entre daus (8,10,12 cares)", "src": "4ESO", "pes": 3}, {"id": 79, "desc": "independència de successos/fal·làcia jugador (dau)", "src": "4ESO", "pes": 3}, {"id": 209, "desc": "quin succés és més probable en un sorteig no equiprobable", "src": "2ESO", "pes": 3}, {"id": 180, "desc": "probabilitat de treure dos elements a l'atzar", "src": "4ESO", "pes": 3}, {"id": 189, "desc": "probabilitat a partir d'una taula de freqüències", "src": "4ESO", "pes": 3}, {"id": 76, "desc": "freqüència: comptar resultats parells (dau)", "src": "4ESO", "pes": 2}, {"id": 77, "desc": "percentatge d'una freqüència (dau)", "src": "4ESO", "pes": 2}, {"id": 142, "desc": "probabilitat simple (peça negra)", "src": "4ESO", "pes": 2}, {"id": 43, "desc": "probabilitat simple (cornets)", "src": "4ESO", "pes": 2}, {"id": 20, "desc": "probabilitat: equiprobabilitat segons nombre de jugadors", "src": "4ESO", "pes": 2}, {"id": 44, "desc": "probabilitat (gustos preferits, unió)", "src": "4ESO", "pes": 1}, {"id": 45, "desc": "probabilitat condicionada (després de treure'n)", "src": "4ESO", "pes": 1}]}, {"id": "F_2ESO_S11", "titol": "Del paper a la gràfica: explorant rectangles", "cataleg": "fl-2eso-s11-del-paper-a-la-grafica", "nucli": "de taula a expressió algebraica a gràfic; rectangles de perímetre fix; funció; representar punts", "cb": [{"id": 121, "desc": "comptar consum: avança+gir (expressió numèrica en graella)", "src": "2ESO", "pes": 3}, {"id": 122, "desc": "generalització algebraica: caselles+2·girs", "src": "2ESO", "pes": 3}, {"id": 123, "desc": "lectura gràfic temps-estat (durada del recorregut)", "src": "2ESO", "pes": 3}, {"id": 196, "desc": "triar el gràfic que descriu una evolució temperatura–temps", "src": "2ESO", "pes": 3}, {"id": 124, "desc": "interpretar gràfic + taula consum (comptar girs)", "src": "2ESO", "pes": 2}, {"id": 125, "desc": "associar recorregut a gràfic (funció/moviment)", "src": "2ESO", "pes": 2}, {"id": 120, "desc": "bucle REPETEIX, patró repetitiu en graella (robot)", "src": "2ESO", "pes": 2}, {"id": 100, "desc": "expressió algebraica: V=5·S (proporcionalitat, generalitzar)", "src": "2ESO", "pes": 2}, {"id": 197, "desc": "ritme de variació mitjà (graus per minut)", "src": "2ESO", "pes": 2}, {"id": 190, "desc": "plantejar una equació a partir d'un enunciat", "src": "2ESO", "pes": 2}, {"id": 170, "desc": "llegir l'expressió que relaciona dues variables en un gràfic", "src": "4ESO", "pes": 2}, {"id": 178, "desc": "expressar una variable en funció de l'altra (ºC ↔ ºF)", "src": "4ESO", "pes": 2}]}], "d3": [{"id": "F_3ESO_S01", "titol": "Construir per pensar: capses i models", "cataleg": "fl-3eso-s01-capses-i-models", "nucli": "volum de prismes; conjecturar i ordenar per volum; modelitzar la funció altura–volum i representar-ne la gràfica", "cb": [{"id": 137, "desc": "volum del cilindre pi·r^2·h", "src": "4ESO", "pes": 3}, {"id": 48, "desc": "volum de l'esfera (bola de gelat) aprox", "src": "4ESO", "pes": 3}, {"id": 127, "desc": "relació de volums entre cubs (escala: quants petits caben al gran)", "src": "2ESO", "pes": 3}, {"id": 138, "desc": "relació de volums quan canvia el radi (factor d'escala)", "src": "4ESO", "pes": 3}, {"id": 160, "desc": "volum d'un prisma i repartiment per persona", "src": "4ESO", "pes": 3}, {"id": 161, "desc": "quants cubs de 40 cm caben dins un prisma", "src": "4ESO", "pes": 3}, {"id": 130, "desc": "comptar cubs en pila 3D (visualització espacial)", "src": "2ESO", "pes": 2}, {"id": 144, "desc": "visualització espacial 3D (quina construcció no s'obté)", "src": "4ESO", "pes": 2}, {"id": 143, "desc": "patró figural 3D: peces del pis quadrat (n^2)", "src": "4ESO", "pes": 2}, {"id": 54, "desc": "identificar gràfic de proporcionalitat (tarifa diària)", "src": "4ESO", "pes": 2}, {"id": 24, "desc": "identificar gràfic d'una relació funcional (proporcionalitat amb tram fix)", "src": "4ESO", "pes": 1}, {"id": 165, "desc": "quocient de longituds amb canvi d'unitat (3 m ÷ 15 cm)", "src": "4ESO", "pes": 1}, {"id": 183, "desc": "mides encadenades sobre un dibuix acotat", "src": "4ESO", "pes": 1}]}, {"id": "F_3ESO_S02", "titol": "Quadrats inclinats", "cataleg": "fl-3eso-s02-quadrats-inclinats", "nucli": "àrea de quadrats inclinats en geoplà; patró a^2+b^2 (Pitàgores); de taula a expressió algebraica", "cb": [{"id": 132, "desc": "relació d'àrees: quadrat inscrit unint punts mitjos = meitat", "src": "4ESO", "pes": 3}, {"id": 133, "desc": "costat del quadrat inclinat (Pitàgores/aprox) sqrt", "src": "4ESO", "pes": 3}, {"id": 131, "desc": "àrea del quadrat (rajola)", "src": "4ESO", "pes": 3}, {"id": 74, "desc": "successió de quadrats n^2: suma acumulada", "src": "4ESO", "pes": 3}, {"id": 164, "desc": "teorema de Pitàgores en un tram d'escala", "src": "4ESO", "pes": 3}, {"id": 75, "desc": "identificar gràfic de funció quadràtica (1,4,9,16...)", "src": "4ESO", "pes": 2}, {"id": 14, "desc": "relació d'àrees per factor d'escala (1m vs 25cm)", "src": "4ESO", "pes": 2}, {"id": 127, "desc": "relació de volums entre cubs (escala: quants petits caben al gran)", "src": "2ESO", "pes": 2}, {"id": 50, "desc": "àrea en funció del costat: C^2/8 (expressió algebraica)", "src": "4ESO", "pes": 2}, {"id": 81, "desc": "proporcionalitat de mides DIN A (escala)", "src": "4ESO", "pes": 1}, {"id": 165, "desc": "relació entre altura total i altura d'un esglaó", "src": "4ESO", "pes": 1}]}, {"id": "F_3ESO_S03", "titol": "Pujant escales", "cataleg": "fl-3eso-s03-pujant-escales", "nucli": "recompte sistemàtic ordenat de casos (maneres de pujar n esglaons d'1 o 2); cerca de patró; successió de Fibonacci (cada terme = suma dels dos anteriors)", "cb": [{"id": 116, "desc": "recompte sistemàtic de casos/combinatòria (maneres d'obtenir suma)", "src": "2ESO", "pes": 3}, {"id": 70, "desc": "patró figural: fitxes a afegir per figura (diferència)", "src": "4ESO", "pes": 3}, {"id": 71, "desc": "continuar successió (figura 9) patró lineal", "src": "4ESO", "pes": 3}, {"id": 72, "desc": "generalització inversa (quina figura té 125 fitxes)", "src": "4ESO", "pes": 3}, {"id": 73, "desc": "expressió algebraica y=2n-1 + gràfic (de patró a funció)", "src": "4ESO", "pes": 3}, {"id": 74, "desc": "successió de quadrats n^2: suma acumulada", "src": "4ESO", "pes": 3}, {"id": 168, "desc": "patró lineal: segments per a 10 anelles", "src": "4ESO", "pes": 3}, {"id": 169, "desc": "generalització inversa: anelles a partir de 19 segments", "src": "4ESO", "pes": 3}, {"id": 179, "desc": "recompte sistemàtic de parelles sense repetició", "src": "4ESO", "pes": 3}, {"id": 112, "desc": "fracció/raó '1 de cada n' a partir de barra %", "src": "2ESO", "pes": 2}, {"id": 75, "desc": "identificar gràfic de funció quadràtica (1,4,9,16...)", "src": "4ESO", "pes": 2}, {"id": 51, "desc": "patró periòdic de figures (mcm de períodes)", "src": "4ESO", "pes": 2}, {"id": 52, "desc": "continuar successió de figures (recompte)", "src": "4ESO", "pes": 2}, {"id": 101, "desc": "patró cíclic/seqüència periòdica (mòdul)", "src": "2ESO", "pes": 2}, {"id": 203, "desc": "generalitzar un patró figural fins al terme 10", "src": "2ESO", "pes": 2}, {"id": 143, "desc": "patró figural 3D: peces del pis quadrat (n^2)", "src": "4ESO", "pes": 1}]}, {"id": "F_3ESO_S04", "titol": "Fem matemàtiques (Taules i fitxes)", "cataleg": "fl-3eso-s04-fem-matematiques", "nucli": "joc estratègic tipus Nim (triangle, pentàgon estrellat); estratègia guanyadora; raonament", "cb": [{"id": 115, "desc": "nombres enters +/-, optimitzar puntuació (diana)", "src": "2ESO", "pes": 2}, {"id": 116, "desc": "recompte sistemàtic de casos/combinatòria (maneres d'obtenir suma)", "src": "2ESO", "pes": 2}, {"id": 199, "desc": "repartiment equitatiu: qui ha de donar i qui ha de rebre", "src": "2ESO", "pes": 2}, {"id": 179, "desc": "enumerar tots els casos possibles de manera ordenada", "src": "4ESO", "pes": 2}, {"id": 98, "desc": "optimitzar recorregut: comparar longituds de trajectes", "src": "2ESO", "pes": 1}]}, {"id": "F_3ESO_S05", "titol": "Es poden menjar els peixos? (Part1)", "cataleg": "fl-3eso-s05-peixos-llacs-part1", "nucli": "núvol de dispersió; correlació; recta d'ajust; relació longitud-mercuri; estimar/extrapolar", "cb": [{"id": 28, "desc": "semblança de triangles/Tales (ombres proporcionals)", "src": "4ESO", "pes": 3}, {"id": 69, "desc": "comparar raons (telèfons vs persones)", "src": "4ESO", "pes": 2}, {"id": 1, "desc": "recompte de punts en gràfic de dispersió temporal", "src": "4ESO", "pes": 2}, {"id": 2, "desc": "recompte amb llindar (punts >= valor) en gràfic", "src": "4ESO", "pes": 2}, {"id": 15, "desc": "lectura gràfic barres agrupades", "src": "4ESO", "pes": 2}, {"id": 173, "desc": "triar el gràfic que representa una distribució de dades", "src": "4ESO", "pes": 2}, {"id": 187, "desc": "identificar la categoria més freqüent d'una taula", "src": "4ESO", "pes": 2}, {"id": 141, "desc": "proporcionalitat: mitjana MB per imatge", "src": "4ESO", "pes": 1}]}, {"id": "F_3ESO_S06", "titol": "Fake news. Peixos (caixa i bigotis)", "cataleg": "fl-3eso-s06-fake-news-peixos-llacs", "nucli": "diagrama de caixa i bigotis; quartils, mediana; dispersió; pensament crític amb dades", "cb": [{"id": 17, "desc": "mitjana ponderada", "src": "4ESO", "pes": 3}, {"id": 41, "desc": "mitjana ponderada (estrelles)", "src": "4ESO", "pes": 3}, {"id": 172, "desc": "mitjana de places ocupades en quatre setmanes", "src": "4ESO", "pes": 3}, {"id": 35, "desc": "mitjana aritmètica", "src": "4ESO", "pes": 2}, {"id": 118, "desc": "mitjana aritmètica", "src": "2ESO", "pes": 2}, {"id": 158, "desc": "mitjana com a estimació (pes per persona)", "src": "4ESO", "pes": 2}, {"id": 217, "desc": "mitjana aritmètica de dades anuals", "src": "2ESO", "pes": 2}, {"id": 187, "desc": "freqüència més alta d'una taula de defectes", "src": "4ESO", "pes": 2}, {"id": 147, "desc": "lectura gràfic de diferències (màxim)", "src": "4ESO", "pes": 1}]}, {"id": "F_3ESO_S07", "titol": "Qui en dona més?", "cataleg": "fl-3eso-s07-qui-en-dona-mes", "nucli": "percentatges encadenats vs suma; +10 vs +10%; estratègia per maximitzar; increment relatiu", "cb": [{"id": 153, "desc": "percentatge de disminució (increment relatiu negatiu)", "src": "4ESO", "pes": 3}, {"id": 37, "desc": "percentatge com a expressió: 0,12·D", "src": "4ESO", "pes": 3}, {"id": 108, "desc": "percentatge: descompte del 25%", "src": "2ESO", "pes": 3}, {"id": 40, "desc": "percentatge de percentatge (60% dels d'1-2 estrelles)", "src": "4ESO", "pes": 3}, {"id": 171, "desc": "percentatge d'ocupació a partir d'un gràfic", "src": "4ESO", "pes": 3}, {"id": 174, "desc": "comparar raons: preu per plaça setmana a setmana", "src": "4ESO", "pes": 3}, {"id": 188, "desc": "comparar proporcions entre lots de mida diferent", "src": "4ESO", "pes": 3}, {"id": 186, "desc": "corregir una mescla mantenint la proporció", "src": "4ESO", "pes": 3}, {"id": 85, "desc": "percentatge: descompte 25%", "src": "4ESO", "pes": 2}, {"id": 86, "desc": "percentatge invers (nombre de fotos donat preu descomptat)", "src": "4ESO", "pes": 2}, {"id": 16, "desc": "percentatge a partir de dades", "src": "4ESO", "pes": 2}, {"id": 39, "desc": "percentatge d'una categoria", "src": "4ESO", "pes": 2}, {"id": 67, "desc": "percentatge relatiu (connexió/població) per zones", "src": "4ESO", "pes": 2}, {"id": 68, "desc": "diferència de percentatges entre zones", "src": "4ESO", "pes": 2}, {"id": 184, "desc": "proporcionalitat directa (grams de tint per litre)", "src": "4ESO", "pes": 2}, {"id": 159, "desc": "escalar una magnitud mantenint la mitjana", "src": "4ESO", "pes": 2}, {"id": 182, "desc": "regla de tres amb pesos (quants discos hi ha a la bossa)", "src": "4ESO", "pes": 2}]}, {"id": "F_3ESO_S08", "titol": "Com podem construir-ho?", "cataleg": "fl-3eso-s08-com-podem-construir-ho", "nucli": "poliedres; ordre dels vèrtexs; desenvolupaments plans (tetraedre, dau, bipiràmide); arestes/vèrtexs", "cb": [{"id": 61, "desc": "desenvolupament pla de l'octàedre", "src": "4ESO", "pes": 3}, {"id": 80, "desc": "desenvolupament pla del cub (quin NO és vàlid)", "src": "4ESO", "pes": 3}, {"id": 63, "desc": "comptar arestes octàedre, longitud total", "src": "4ESO", "pes": 3}, {"id": 62, "desc": "dividir octàedre en dues parts (espacial 3D)", "src": "4ESO", "pes": 3}, {"id": 126, "desc": "desenvolupament pla del cub (quins plecs formen cub)", "src": "2ESO", "pes": 2}, {"id": 42, "desc": "cos de revolució (girar figura -> con) espacial 3D", "src": "4ESO", "pes": 2}, {"id": 161, "desc": "encaixar cubs dins d'un prisma (visualització 3D)", "src": "4ESO", "pes": 2}, {"id": 167, "desc": "eixos de simetria d'una figura composta", "src": "4ESO", "pes": 2}, {"id": 144, "desc": "visualització espacial 3D (quina construcció no s'obté)", "src": "4ESO", "pes": 1}]}, {"id": "F_3ESO_S09", "titol": "Quadrat d'una suma: notable o excel·lent?", "cataleg": "fl-3eso-s09-quadrat-suma", "nucli": "identitats notables (a+b)^2; àrea de quadrat descomposta; (10+6)^2 != 10^2+6^2; expressions", "cb": [{"id": 50, "desc": "àrea en funció del costat: C^2/8 (expressió algebraica)", "src": "4ESO", "pes": 3}, {"id": 65, "desc": "expressió d'àrea per patró iteratiu: (5/9)·A (fractal)", "src": "4ESO", "pes": 3}, {"id": 175, "desc": "sistema d'equacions (habitacions individuals i dobles)", "src": "4ESO", "pes": 3}, {"id": 64, "desc": "percentatge d'àrea retallada (triangle Sierpinski)", "src": "4ESO", "pes": 2}, {"id": 132, "desc": "relació d'àrees: quadrat inscrit unint punts mitjos = meitat", "src": "4ESO", "pes": 2}, {"id": 21, "desc": "plantejar equació a partir d'enunciat", "src": "4ESO", "pes": 2}, {"id": 87, "desc": "sistema d'equacions (modelització)", "src": "4ESO", "pes": 2}, {"id": 151, "desc": "sistema d'equacions (cistelles 1/2/3 punts)", "src": "4ESO", "pes": 2}, {"id": 178, "desc": "aïllar una variable d'una expressió lineal", "src": "4ESO", "pes": 2}, {"id": 122, "desc": "generalització algebraica: caselles+2·girs", "src": "2ESO", "pes": 1}]}, {"id": "F_3ESO_S10", "titol": "Parabolitza't", "cataleg": "fl-3eso-s10-parabolitzat", "nucli": "funcions i paràboles amb GeoGebra; translacions de funcions en el pla; relació entre dues variables; de taula de valors a gràfic; funció quadràtica", "cb": [{"id": 75, "desc": "identificar gràfic de funció quadràtica (1,4,9,16...)", "src": "4ESO", "pes": 3}, {"id": 73, "desc": "expressió algebraica y=2n-1 + gràfic (de patró a funció)", "src": "4ESO", "pes": 3}, {"id": 54, "desc": "identificar gràfic de proporcionalitat (tarifa diària)", "src": "4ESO", "pes": 3}, {"id": 24, "desc": "identificar gràfic d'una relació funcional (proporcionalitat amb tram fix)", "src": "4ESO", "pes": 3}, {"id": 170, "desc": "de gràfic a expressió: relació entre dues variables", "src": "4ESO", "pes": 3}, {"id": 163, "desc": "gràfic altura–temps amb trams constants (aturades)", "src": "4ESO", "pes": 3}, {"id": 178, "desc": "expressió de ºC en funció de ºF (funció afí)", "src": "4ESO", "pes": 3}, {"id": 58, "desc": "interpretar gràfic distància-temps (lectura)", "src": "4ESO", "pes": 2}, {"id": 59, "desc": "interpretar gràfic desnivell-distància (lectura)", "src": "4ESO", "pes": 2}, {"id": 155, "desc": "lectura gràfic decreixent: on baixa més (pendent)", "src": "4ESO", "pes": 2}, {"id": 123, "desc": "lectura gràfic temps-estat (durada del recorregut)", "src": "2ESO", "pes": 2}, {"id": 56, "desc": "funció afí Y=30+5X (modelització)", "src": "4ESO", "pes": 2}, {"id": 157, "desc": "funció afí decreixent A=50-5D (pendent negatiu, modelització)", "src": "4ESO", "pes": 2}, {"id": 176, "desc": "aplicar una funció afí (de ºC a ºF)", "src": "4ESO", "pes": 2}, {"id": 177, "desc": "aplicar la funció inversa (de ºF a ºC)", "src": "4ESO", "pes": 2}, {"id": 162, "desc": "temps total com a funció del nombre de trams i aturades", "src": "4ESO", "pes": 2}, {"id": 196, "desc": "associar una situació al seu gràfic temps–temperatura", "src": "2ESO", "pes": 2}, {"id": 74, "desc": "successió de quadrats n^2: suma acumulada", "src": "4ESO", "pes": 1}, {"id": 125, "desc": "associar recorregut a gràfic (funció/moviment)", "src": "2ESO", "pes": 1}]}, {"id": "F_3ESO_S11", "titol": "Daus intransitius", "cataleg": "fl-3eso-s11-daus-intransitius", "nucli": "probabilitat amb la regla de Laplace; analitzar tots els casos possibles; comparar quin dau guanya (intransitivitat); identificar estratègia guanyadora", "cb": [{"id": 78, "desc": "comparar probabilitats entre daus (8,10,12 cares)", "src": "4ESO", "pes": 3}, {"id": 79, "desc": "independència de successos/fal·làcia jugador (dau)", "src": "4ESO", "pes": 3}, {"id": 135, "desc": "probabilitat: coincidència de color triat", "src": "4ESO", "pes": 3}, {"id": 33, "desc": "probabilitat: casos favorables/total (paperetes)", "src": "4ESO", "pes": 3}, {"id": 18, "desc": "probabilitat simple (sorteig 1/n)", "src": "4ESO", "pes": 3}, {"id": 180, "desc": "probabilitat de treure dos botons a l'atzar", "src": "4ESO", "pes": 3}, {"id": 189, "desc": "probabilitat a partir de freqüències (5.000 botons)", "src": "4ESO", "pes": 3}, {"id": 76, "desc": "freqüència: comptar resultats parells (dau)", "src": "4ESO", "pes": 2}, {"id": 77, "desc": "percentatge d'una freqüència (dau)", "src": "4ESO", "pes": 2}, {"id": 142, "desc": "probabilitat simple (peça negra)", "src": "4ESO", "pes": 2}, {"id": 20, "desc": "probabilitat: equiprobabilitat segons nombre de jugadors", "src": "4ESO", "pes": 2}, {"id": 43, "desc": "probabilitat simple (cornets)", "src": "4ESO", "pes": 2}, {"id": 209, "desc": "comparar la probabilitat de dos successos no equiprobables", "src": "2ESO", "pes": 2}, {"id": 45, "desc": "probabilitat condicionada (després de treure'n)", "src": "4ESO", "pes": 1}, {"id": 44, "desc": "probabilitat (gustos preferits, unió)", "src": "4ESO", "pes": 1}]}], "d4": [{"id": "F_4ESO_S01", "titol": "Qui té la raó?", "cataleg": "fl-4eso-s01-qui-te-la-rao", "nucli": "raons entre els costats d'un triangle rectangle (co/h, ca/h, co/ca): només depenen de l'angle, no de la mida; semblança i Tales; angles complementaris; trobar costats i angles amb la taula de raons; porta d'entrada al sinus, el cosinus i la tangent", "cb": [{"id": 10, "desc": "pendent d'una rampa: % de desnivell = altura / longitud horitzontal", "src": "4ESO", "pes": 3}, {"id": 28, "desc": "semblança de triangles/Tales (ombres proporcionals)", "src": "4ESO", "pes": 3}, {"id": 9, "desc": "escala: la raó altura/llargada d'un esglaó dona la llargada total", "src": "4ESO", "pes": 3}, {"id": 88, "desc": "mantenir la proporció entre els costats en reduir una fotografia", "src": "4ESO", "pes": 2}, {"id": 133, "desc": "triangle rectangle isòsceles (45°): costat del quadrat inclinat", "src": "4ESO", "pes": 2}, {"id": 164, "desc": "teorema de Pitàgores en un tram d'escala", "src": "4ESO", "pes": 2}, {"id": 165, "desc": "raó entre dues longituds: el resultat no té unitats (3 m ÷ 15 cm)", "src": "4ESO", "pes": 1}, {"id": 14, "desc": "relació d'àrees per factor d'escala (1m vs 25cm)", "src": "4ESO", "pes": 1}]}], "ff1": [], "ff2": [["F_2ESO_S01", "F_2ESO_S11", "àrea/perímetre ↔ rectangles a la gràfica"], ["F_2ESO_S01", "F_2ESO_S06", "àrea i com creix amb el costat"], ["F_2ESO_S06", "F_2ESO_S11", "de la situació geomètrica a l'expressió/gràfic"], ["F_2ESO_S07", "F_2ESO_S11", "patrons → generalització algebraica"], ["F_2ESO_S07", "F_2ESO_S08", "patrons i regularitats (potències)"], ["F_2ESO_S03", "F_2ESO_S05", "percentatges/dades i interpretació crítica"], ["F_2ESO_S08", "F_2ESO_S09", "fraccions: pastís ↔ préssec"], ["F_2ESO_S04", "F_2ESO_S09", "resolució de problemes amb estratègia (Thinking Classroom)"], ["F_2ESO_S04", "F_2ESO_S010", "jocs: estratègia ↔ atzar"], ["F_2ESO_S08", "F_2ESO_S11", "expressió algebraica d'un patró"]], "ff3": [["F_3ESO_S01", "F_3ESO_S08", "poliedres: volum ↔ desenvolupaments"], ["F_3ESO_S01", "F_3ESO_S10", "modelitzar una funció i representar-la (volum ↔ paràbola)"], ["F_3ESO_S02", "F_3ESO_S09", "àrea de quadrats ↔ (a+b)² (descomposició)"], ["F_3ESO_S02", "F_3ESO_S10", "de taula/patró a gràfic (funció quadràtica)"], ["F_3ESO_S03", "F_3ESO_S04", "recompte sistemàtic i estratègia (Thinking Classroom)"], ["F_3ESO_S03", "F_3ESO_S10", "successió → representació gràfica"], ["F_3ESO_S05", "F_3ESO_S06", "estadística: dispersió ↔ caixa i bigotis"], ["F_3ESO_S04", "F_3ESO_S11", "jocs: estratègia ↔ atzar (daus)"], ["F_3ESO_S09", "F_3ESO_S07", "expressions algebraiques / generalitzar"]], "ff4": [], "focus": [{"id": "FO_1ESO_01", "titol": "La motxilla", "curs": "1ESO", "bloc": "I1", "conflicte": "Interpretar el percentatge com un increment additiu absolut, no relatiu.", "cataleg": "fl-focus-1eso-01-la-motxilla"}, {"id": "FO_1ESO_02", "titol": "Una classe molt esportiva", "curs": "1ESO", "bloc": "I1", "conflicte": "Pensar els percentatges com a parts que sempre es poden sumar sense tenir en compte la base, total o quantitat de referència.", "cataleg": "fl-focus-1eso-02-classe-esportiva"}, {"id": "FO_1ESO_03", "titol": "Els preus varien", "curs": "1ESO", "bloc": "I1", "conflicte": "Creure que increments i decrements percentuals oposats es compensen.", "cataleg": "fl-focus-1eso-03-els-preus-varien"}, {"id": "FO_1ESO_04", "titol": "La sabateria", "curs": "1ESO", "bloc": "I1", "conflicte": "Interpretar les relacions d'una taula de percentatges de forma additiva en lloc de multiplicativa.", "cataleg": "fl-focus-1eso-04-la-sabateria"}, {"id": "FO_2ESO_01", "titol": "La foto", "curs": "2ESO", "bloc": "I1", "conflicte": "Pensar que, quan les longituds d'una figura s'amplien segons una determinada raó, l'àrea augmenta segons aquesta mateixa raó.", "cataleg": "fl-focus-2eso-01-la-foto"}, {"id": "FO_2ESO_02", "titol": "L'edifici", "curs": "2ESO", "bloc": "I1", "conflicte": "Pensar que la relació k² entre àrees es pot aplicar encara que les diferents dimensions no hagin variat segons la mateixa raó.", "cataleg": "fl-focus-2eso-02-l-edifici"}, {"id": "FO_2ESO_03", "titol": "El logo", "curs": "2ESO", "bloc": "I1", "conflicte": "Pensar que la mateixa raó que relaciona les àrees de dues figures també relaciona les seves longituds.", "cataleg": "fl-focus-2eso-03-el-logo"}, {"id": "FO_3ESO_01", "titol": "Comparem triangles (I)", "curs": "3ESO", "bloc": "I1", "conflicte": "Pensar que dos triangles deixen de ser semblants quan un d'ells està girat o capgirat.", "cataleg": "fl-focus-3eso-01-comparem-triangles-1"}, {"id": "FO_3ESO_02", "titol": "Comparem triangles (II)", "curs": "3ESO", "bloc": "I1", "conflicte": "Pensar que n'hi ha prou que alguns costats tinguin la mateixa proporció perquè dos triangles siguin semblants.", "cataleg": "fl-focus-3eso-02-comparem-triangles-2"}, {"id": "FO_4ESO_01", "titol": "El dia sense IVA", "curs": "4ESO", "bloc": "I1", "conflicte": "Pensar que una reducció d'un determinat percentatge aplicada al valor final desfà un augment previ del mateix percentatge.", "cataleg": "fl-focus-4eso-01-el-dia-sense-iva"}, {"id": "FO_1ESO_05", "titol": "El suc de taronja", "curs": "1ESO", "bloc": "I1", "conflicte": "Pensar que, per mantenir la mateixa proporció entre dues quantitats, n'hi ha prou a sumar el mateix valor a totes dues.", "cataleg": "fl-focus-1eso-05-el-suc-de-taronja"}, {"id": "FO_1ESO_06", "titol": "La cinta elàstica", "curs": "1ESO", "bloc": "I1", "conflicte": "Pensar que, quan la longitud d'un segment augmenta una determinada quantitat, la distància de qualsevol punt del segment a un dels seus extrems augmenta aquesta mateixa quantitat.", "cataleg": "fl-focus-1eso-06-la-cinta-elastica"}]};
-// Grafs disponibles. Per incorporar 1r o 4t ESO només cal omplir PAYLOAD.d1/ff1
-// o PAYLOAD.d4/ff4: el grup de sessions, el color i la navegació apareixen
-// sols. Vegeu ACTUALITZACIO-ANUAL.md.
-const GRAFS=[['1','1r ESO'],['2','2n ESO'],['3','3r ESO'],['4','4t ESO']];
-function grafsActius(){return GRAFS.filter(([g])=>(PAYLOAD['d'+g]||[]).length);}
-/* Les fitxes (de l'alumnat a les sessions, docent a les activitats focus)
-   viuen al Drive. L'enllaç només és al catàleg: cada sessió diu quina fitxa
-   del catàleg és la seva (camp «cataleg») i ENLLACOS es carrega de
-   manifest.json en arrencar. */
-const ENLLACOS={};
-function enllacDrive(f){
- if(f.url)return f.url;
- if(!f.drive_id)return null;
- const id=encodeURIComponent(f.drive_id);
- return f.format==='doc'?`https://docs.google.com/document/d/${id}/edit`:`https://drive.google.com/file/d/${id}/view`;
-}
-function pdfFor(n){return (n.cataleg&&ENLLACOS[n.cataleg])||null;}
-function shortId(id){return id.replace(/^F_\dESO_/,'').replace('S010','S10').replace(/^S0/,'S');}
+const $ = id => document.getElementById(id);
 
-/* ═══════════════════════════════════════════════════════════════════
-   VOCABULARI DE LA INTERFÍCIE
-   ───────────────────────────────────────────────────────────────────
-   «Curs» vol dir una sola cosa a tota la pàgina: el curs dels teus
-   alumnes (variable `alumnes`). Els altres dos «cursos» que hi ha a les
-   dades tenen nom propi perquè no es confonguin:
-     · el curs per al qual es va dissenyar la sessió Florence
-       → «Pensada per a 3r d'ESO» (només surt si no coincideix);
-     · la prova CB d'on surt la pregunta
-       → «Prova de 2n» / «Prova de 4t».
-   L'encaix (pes 1-3) es diu amb paraules i punts, no amb colors.
-   ═══════════════════════════════════════════════════════════════════ */
-const ORDINAL={'1':'1r','2':'2n','3':'3r','4':'4t'};
-const nomCurs=g=>ORDINAL[g]+" d'ESO";
-const RELACIO   ={3:'Molt relacionada', 2:'Relacionada',  1:'Relació parcial'};
-const RELACIO_PL={3:'Molt relacionades',2:'Relacionades', 1:'Relació parcial'};
-const RELACIO_TIP={3:'Treballa el mateix contingut central',2:'Treballa un contingut afí',1:'Hi toca de manera secundària'};
-function dots(p){return '<span class="dots" aria-hidden="true">'+[1,2,3].map(i=>i>p?'<i class="o"></i>':'<i></i>').join('')+'</span>';}
-/* La prova CB que farà aquest alumnat: la diagnòstica de 2n o la de final
-   d'etapa de 4t. Serveix per destacar les preguntes que li tocaran. */
-const provaDe=g=>(g==='1'||g==='2')?'2ESO':'4ESO';
-const nomProva=src=>src==='2ESO'?'Prova de 2n':'Prova de 4t';
+/* ═══ VOCABULARI ══════════════════════════════════════════════════════
+   «Curs» vol dir una sola cosa: el dels teus alumnes. Els altres dos cursos de
+   les dades tenen nom propi: «Pensada per a 3r d'ESO» (la sessió) i «Prova de
+   2n» o «Prova de 4t» (d'on surt la pregunta). L'encaix (1-3) es diu amb
+   paraules i punts. */
+const RELACIO = { 3: 'Molt relacionada', 2: 'Relacionada', 1: 'Relació parcial' };
+const RELACIO_PL = { 3: 'Molt relacionades', 2: 'Relacionades', 1: 'Relació parcial' };
+const dots = p => `<span class="dots" aria-hidden="true">${[1, 2, 3].map(i => `<i${i > p ? ' class="o"' : ''}></i>`).join('')}</span>`;
+/* 1r i 2n preparen la prova de 2n; 3r i 4t, la de 4t */
+const provaDe = curs => curs === '1ESO' || curs === '2ESO' ? '2eso' : '4eso';
+const curt = id => id.replace(/^F_\dESO_S0?/, 'S');
+const pensada = curs => curs === alumnes ? '' : `<span class="et ambre">Pensada per a ${nomCurs(curs)}</span>`;
 
-const REP_OK = typeof REPARTIMENT !== 'undefined' && typeof SENTITS !== 'undefined'
-            && typeof PIPELINES  !== 'undefined' && typeof CONTINGUT_PIPELINE !== 'undefined';
-const CURSOS=['1ESO','2ESO','3ESO','4ESO'];
-const cursDeGraf=g=>g+'ESO';
-const grafDeCurs=c=>c.charAt(0);
+const SES = Object.fromEntries(SESSIONS.map(s => [s.id, s])), FOC = Object.fromEntries(FOCUS.map(f => [f.id, f]));
+const idsCb = s => [3, 2, 1].flatMap(p => s.cb[p]);
+const relacions = id => RELACIONS.filter(r => r[0] === id || r[1] === id).map(r => [r[0] === id ? r[1] : r[0], r[2]]);
+const distancia = curs => Math.abs(curs[0] - alumnes[0]);
 
-/* ─── Estat ───────────────────────────────────────────────────────── */
-let mode    = REP_OK ? 'repartiment' : 'sessions';  // 'repartiment' = «Per contingut»
-let alumnes = (grafsActius()[0]||['2'])[0];         // curs dels alumnes: '1'…'4'
-let sel     = {key:null, pos:0};                    // contingut triat
-let selId   = null;                                 // sessió triada
-let query   = '';                                   // cercador de continguts
-let origen  = null;                                 // {key,pos,sid}: d'on venim en saltar a una sessió
-const obertes = new Set();                          // temes desplegats a l'arbre
+/* ═══ ESTAT ═══════════════════════════════════════════════════════════ */
+let mode = 'contingut';               // o 'sessions'
+let alumnes = '1ESO';                 // el curs dels teus alumnes
+let sel = { key: null, pos: 0 };      // contingut triat
+let sessio = null;                    // sessió triada
+let origen = null;                    // {key, pos, sid}: d'on venim en saltar d'un contingut a una sessió
+let query = '';
+const obertes = new Set();            // temes desplegats
 
-/* Índexs sobre el PAYLOAD: sessió per id, i la fitxa de cada pregunta CB.
-   Les descripcions d'una mateixa CB varien lleugerament d'una sessió a
-   l'altra; ens quedem amb la primera que apareix. */
-const SESS={}, CBINFO={};
-GRAFS.forEach(([g])=>(PAYLOAD['d'+g]||[]).forEach(n=>{
- SESS[n.id]=Object.assign({graf:g},n);
- n.cb.forEach(c=>{if(!CBINFO[c.id])CBINFO[c.id]={src:c.src,desc:c.desc};});
-}));
-/* Activitats focus: activitats curtes de Florence que ataquen un error
-   típic. No formen graf ni porten preguntes CB pròpies: les proposen els
-   fils de pipeline-data.js (camp «focus») i surten com a pas propi a
-   l'entrada «Per contingut». La fitxa és al Drive (camp «cataleg»). */
-const FOCUS={};
-(PAYLOAD.focus||[]).forEach(f=>{FOCUS[f.id]=Object.assign({graf:grafDeCurs(f.curs)},f);});
-function idSessio(sid){const n=SESS[sid];return n?ORDINAL[n.graf]+' · '+shortId(sid):shortId(sid);}
-function relFor(id){
- const n=SESS[id];if(!n)return [];
- const out=[];(PAYLOAD['ff'+n.graf]||[]).forEach(e=>{
-  if(e[0]===id)out.push([e[1],e[2]]);else if(e[1]===id)out.push([e[0],e[2]]);
- });return out;
+/* ═══ DADES ═══════════════════════════════════════════════════════════ */
+/* key: '<CURS>|<sentit>/<tema.id>' */
+function temaDe(key) {
+  const [, curs, sentit, id] = /^(\dESO)\|([^/]+)\/(.+)$/.exec(key || '') || [];
+  const bloc = curs && REPARTIMENT[curs].blocs.find(b => b.sentit === sentit), tema = bloc && bloc.temes.find(t => t.id === id);
+  return tema ? { curs, sentit, tema } : null;
 }
-/* Ordre dels grups de sessions: primer el curs dels alumnes i després els
-   altres, del més proper al més llunyà. */
-function ordreGrafs(){
- const a=Number(alumnes);
- return grafsActius().map(([g])=>g).sort((x,y)=>(Math.abs(x-a)-Math.abs(y-a))||(x-y));
-}
-function primeraSessio(){const g=ordreGrafs()[0];return g?PAYLOAD['d'+g][0].id:null;}
-/* Un curs sense sessions pensades per a ell no mostra cap llista ni cap
-   sessió d'un altre curs: només l'avís. Així queda clar que no n'hi ha cap
-   de publicada. L'única excepció és quan el professorat demana una sessió
-   concreta des d'un contingut (o per URL): aleshores es mostra aquella. */
-const teSessions=g=>(PAYLOAD['d'+g]||[]).length>0;
-const avisSenseSessions=()=>`Encara no hi ha sessions pensades per a ${nomCurs(alumnes)}.`;
-
-const normal=s=>String(s||'').toLowerCase().normalize('NFD')
- .replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,' ').trim();
-const majus=s=>String(s||'').charAt(0).toUpperCase()+String(s||'').slice(1);
-
-/* Quins cursos tenen sessions Florence, en text. Es dedueix del PAYLOAD. */
-function cursosAmbGraf(){
- const l=grafsActius().map(([g])=>ORDINAL[g]);
- if(!l.length)return '';
- return l.length===1?l[0]:l.slice(0,-1).join(', ')+' i '+l[l.length-1];
-}
-function etiquetaCurs(c){return (REP_OK&&(REPARTIMENT[c]||{}).label)||nomCurs(grafDeCurs(c));}
-
-/* ─── Dades del repartiment ───────────────────────────────────────── */
-function temaPerKey(key){
- if(!REP_OK||!key)return null;
- const i=key.indexOf('|');if(i<0)return null;
- const curs=key.slice(0,i),j=key.indexOf('/',i);
- const sentit=key.slice(i+1,j),tid=key.slice(j+1);
- const bloc=((REPARTIMENT[curs]||{}).blocs||[]).find(b=>b.sentit===sentit);
- const tema=bloc&&bloc.temes.find(t=>t.id===tid);
- return tema?{curs,sentit,tema,key}:null;
-}
-/* Els fils didàctics d'un contingut. Una posició que no existeix (perquè
-   s'ha reordenat el repartiment i no s'ha renumerat el pont) no peta:
-   simplement no retorna res. */
-function filsDe(key,pos){
- const m=CONTINGUT_PIPELINE[key]||{};
- return (m[pos]||[]).map(id=>PIPELINES[id]).filter(Boolean);
-}
-/* Fusiona els fils d'un contingut en una sola proposta: les sessions
-   sense repetir (amb l'encaix més alt de tots els fils), i les activitats
-   focus i les preguntes CB sense repetir, en l'ordre en què els fils les
-   recomanen. */
-function proposta(key,pos){
- const fils=filsDe(key,pos);
- const perSessio=new Map();
- fils.forEach(f=>(f.florence||[]).forEach(([sid,pes])=>{
-  perSessio.set(sid,Math.max(perSessio.get(sid)||0,pes));
- }));
- const sess=[...perSessio].map(([sid,pes])=>({sid,pes,node:SESS[sid]}))
-  .filter(x=>x.node)
-  .sort((a,b)=>b.pes-a.pes||a.sid.localeCompare(b.sid));
- const vistes=new Set(),cbs=[];
- fils.forEach(f=>(f.cb||[]).forEach(id=>{
-  if(!vistes.has(id)&&CBINFO[id]){vistes.add(id);cbs.push(id);}
- }));
- const focus=[];
- fils.forEach(f=>(f.focus||[]).forEach(id=>{
-  if(FOCUS[id]&&!focus.includes(FOCUS[id]))focus.push(FOCUS[id]);
- }));
- return {fils,sess,cbs,focus};
-}
-/* Activitats del catàleg per a aquest contingut. CONTINGUTS_ACTIVITATS no
-   porta el curs a la clau, així que la mateixa taula s'aplica a tots els
-   cursos que comparteixen «<sentit>/<tema.id>»; per compensar-ho, l'enllaç
-   que generem filtra també per curs. Si la posició no hi és, provem amb la
-   unió de tot el tema. */
-function activitatsDe(key,pos){
- if(typeof CONTINGUTS_ACTIVITATS==='undefined')return {acts:[],ambit:''};
- const t=temaPerKey(key);if(!t)return {acts:[],ambit:''};
- const m=CONTINGUTS_ACTIVITATS[t.sentit+'/'+t.tema.id]||{};
- if((m[pos]||[]).length)return {acts:m[pos].slice(),ambit:'contingut'};
- const totes=new Set();
- Object.keys(m).forEach(p=>{
-  if(Number(p)<=t.tema.continguts.length)(m[p]||[]).forEach(a=>totes.add(a));
- });
- return {acts:[...totes],ambit:'tema'};
+const filsDe = (key, pos) => ((CONTINGUT_PIPELINE[key] || {})[pos] || []).map(id => PIPELINES[id]).filter(Boolean);
+/* El que proposen els fils d'un contingut, sense repetir: les sessions (amb
+   l'encaix més alt), les activitats focus, les preguntes CB i els materials. */
+function proposta(key, pos, curs) {
+  const fils = filsDe(key, pos), pes = {};
+  for (const f of fils) for (const [id, p] of f.florence || []) pes[id] = Math.max(pes[id] || 0, p);
+  const sess = Object.entries(pes).map(([id, p]) => ({ s: SES[id], p })).filter(x => x.s).sort((a, b) => b.p - a.p || a.s.id.localeCompare(b.s.id));
+  const focus = [...new Set(fils.flatMap(f => f.focus || []))].map(id => FOC[id]).sort((a, b) => distancia(a.curs) - distancia(b.curs));
+  const cbs = [...new Set(fils.flatMap(f => f.cb))];
+  const temes = [...new Set(fils.flatMap(f => f.activitats || []))], jaHiSon = new Set([...sess.map(x => x.s.cataleg), ...focus.map(f => f.cataleg)]);
+  const mats = ordenaMaterials(cataleg.files.filter(f => esDelCurs(f, curs) && !jaHiSon.has(f.id) && (f.activities || []).some(a => temes.includes(a))), temes);
+  return { fils, sess, focus, cbs, temes, mats };
 }
 
-/* ─── Preferències: l'últim curs i l'última manera de buscar ──────── */
-const PREF='florence-cb.pref';
-function desaPrefs(){try{localStorage.setItem(PREF,JSON.stringify({mode,alumnes}));}catch(e){}}
-function llegeixPrefs(){
- try{
-  const p=JSON.parse(localStorage.getItem(PREF)||'{}');
-  if(p.alumnes&&ORDINAL[p.alumnes])alumnes=p.alumnes;
-  if(p.mode==='sessions'||(p.mode==='repartiment'&&REP_OK))mode=p.mode;
- }catch(e){}
+/* ═══ PANELL LATERAL ══════════════════════════════════════════════════ */
+function pintaNav() {
+  $('app').classList.toggle('m-sessions', mode === 'sessions');
+  $('modes').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.mode === mode));
+  $('cursos').innerHTML = Object.entries(CURSOS).map(([c, nom]) => `<button type="button" id="curs-${c}" data-curs="${c}" aria-pressed="${c === alumnes}">${nom}</button>`).join('');
 }
-
-/* ─── Icones ──────────────────────────────────────────────────────── */
-const SVG=p=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>`;
-const ICONA_ULL  =SVG('<path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7-11-7-11-7z"/><circle cx="12" cy="12" r="3"/>');
-const ICONA_BAIXA=SVG('<path d="M12 4v11M7 10l5 5 5-5M5 20h14"/>');
-const ICONA_PDF  =SVG('<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/>');
-const ICONA_EXT  =SVG('<path d="M14 3h7v7M21 3l-9 9M19 14v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h5"/>');
-const ICONA_BACK =SVG('<path d="M10 19l-7-7 7-7M3 12h18"/>');
-
-/* ─── Calaix lateral (només en pantalles estretes) ────────────────── */
-function isMobile(){return window.matchMedia('(max-width:820px)').matches;}
-function openDrawer(){document.getElementById('sidebar').classList.add('open');document.getElementById('backdrop').classList.add('show');}
-function closeDrawer(){document.getElementById('sidebar').classList.remove('open');document.getElementById('backdrop').classList.remove('show');}
-function toggleInfo(on){document.getElementById('infoOverlay').classList.toggle('show',on);}
-
-/* ═══════════════════════════════════════════════════════════════════
-   PANELL LATERAL
-   ═══════════════════════════════════════════════════════════════════ */
-function renderNav(){
- document.body.className='m-'+mode;
- document.querySelectorAll('#modeSwitch button').forEach(b=>
-  b.setAttribute('aria-pressed',String(b.dataset.mode===mode)));
- document.getElementById('cursos').innerHTML=CURSOS.map(c=>{
-  const g=grafDeCurs(c);
-  return `<button type="button" data-curs="${g}" aria-pressed="${g===alumnes}" title="${esc(etiquetaCurs(c))}">${ORDINAL[g]}</button>`;
- }).join('');
+function pintaLlista() {
+  $('list').innerHTML = mode === 'sessions' ? llistaSessions() : normalize(query).length > 1 ? llistaCerca() : arbre();
+  const s = $('list').querySelector('.sel');
+  if (s) s.scrollIntoView({ block: 'nearest' });
 }
-function setLegend(hiHaBuits){
- document.getElementById('legend').innerHTML=hiHaBuits
-  ?'<span class="mk" aria-hidden="true"></span> Encara sense tasca ni pràctica associades':'';
+function llistaSessions() {
+  const cursos = [...new Set(SESSIONS.map(s => s.curs))].sort((a, b) => distancia(a) - distancia(b) || a.localeCompare(b));
+  return cursos.map(c => `<p class="grp">Pensades per a ${nomCurs(c)}</p>` + SESSIONS.filter(s => s.curs === c).map(s =>
+    `<button type="button" class="srow${s.id === sessio ? ' sel' : ''}" data-sessio="${s.id}"><span class="sid">${curt(s.id)}</span>
+      <span><b>${escHtml(s.titol)}</b><small>${idsCb(s).length} preguntes CB</small></span></button>`).join('')).join('');
 }
-function renderList(){
- if(mode==='repartiment'){renderArbre();return;}
- setLegend(false);
- const list=document.getElementById('list');
- if(!teSessions(alumnes)){list.innerHTML=`<p class="grpnote">${esc(avisSenseSessions())}</p>`;return;}
- let h='';
- ordreGrafs().forEach(g=>{
-  const d=PAYLOAD['d'+g];
-  h+=`<div class="grp${g===alumnes?'':' altre'}">Pensades per a ${esc(nomCurs(g))}<span class="n">${d.length} ${d.length===1?'sessió':'sessions'}</span></div>`;
-  d.forEach(n=>{
-   h+=`<button type="button" class="srow g${g}${n.id===selId?' sel':''}" data-id="${esc(n.id)}">`
-     +`<span class="sid">${esc(shortId(n.id))}</span>`
-     +`<span class="sbody"><span class="stit">${esc(n.titol)}</span>`
-     +`<span class="smeta">${n.cb.length} preguntes CB</span></span></button>`;
+function filaContingut(key, pos, text, extra = '') {
+  const te = filsDe(key, pos).length;
+  return `<li><button type="button" class="controw${te ? '' : ' buit'}${sel.key === key && sel.pos === pos ? ' sel' : ''}" data-key="${escHtml(key)}" data-pos="${pos}">
+    <span class="n">${pos}</span><span>${escHtml(text)}${extra}</span>${te ? '' : '<span class="mk" title="Encara sense tasca ni pràctica"></span>'}</button></li>`;
+}
+const LLEGENDA = '<p class="llegenda"><span class="mk"></span> Encara sense tasca ni pràctica</p>';
+function arbre() {
+  let buitsCurs = 0;
+  const h = REPARTIMENT[alumnes].blocs.map(b => `<p class="sentithd" style="color:var(--s-${b.sentit})">${escHtml(SENTITS[b.sentit].short)} <span>${b.hores} h</span></p>` + b.temes.map(t => {
+    const key = `${alumnes}|${b.sentit}/${t.id}`, obert = obertes.has(key) || sel.key === key;
+    const buits = t.continguts.filter((c, i) => !filsDe(key, i + 1).length).length;
+    buitsCurs += buits;
+    return `<div class="tema" style="--c:var(--s-${b.sentit})"><button type="button" class="temahd" data-tema="${escHtml(key)}" aria-expanded="${obert}"><span>${escHtml(t.label)}</span>
+      ${buits ? `<span class="buits" title="${buits} de ${t.continguts.length} continguts encara no tenen tasca ni pràctica"><span class="mk"></span>${buits}</span>` : ''}<span class="h">${t.hores} h</span></button>
+      <ul class="contlist"${obert ? '' : ' hidden'}>${t.continguts.map((c, i) => filaContingut(key, i + 1, c)).join('')}</ul></div>`;
+  }).join('')).join('');
+  return (buitsCurs ? LLEGENDA : '') + h;
+}
+/* La cerca travessa els quatre cursos: sovint el que busques és al curs del costat */
+function llistaCerca() {
+  const q = normalize(query), trobats = [];
+  for (const [curs, r] of Object.entries(REPARTIMENT)) for (const b of r.blocs) for (const t of b.temes) t.continguts.forEach((c, i) => {
+    if (normalize(t.label).includes(q) || normalize(c).includes(q)) trobats.push(filaContingut(`${curs}|${b.sentit}/${t.id}`, i + 1, c, `<small>${nomCurs(curs)} · ${escHtml(t.label)}</small>`));
   });
- });
- list.innerHTML=h;
-}
-/* L'arbre del currículum del curs actiu: sentit → tema → continguts.
-   Només es marquen els continguts SENSE tasca ni pràctica (anell buit), i
-   cada tema diu quants n'hi ha d'aquests. La norma no fa soroll. */
-function renderArbre(){
- const list=document.getElementById('list');
- if(normal(query).length>=2){renderCerca();return;}
- const curs=cursDeGraf(alumnes),blocs=(REPARTIMENT[curs]||{}).blocs||[];
- let h='',algunBuit=false;
- blocs.forEach(b=>{
-  const sm=SENTITS[b.sentit]||{label:b.sentit};
-  h+=`<div class="sentitgrp"><div class="sentithd" style="color:var(--s-${esc(b.sentit)})">`
-    +`${esc(sm.short||sm.label)} <span class="h">${b.hores}h</span></div>`;
-  b.temes.forEach(t=>{
-   const key=curs+'|'+b.sentit+'/'+t.id;
-   const obert=obertes.has(key)||sel.key===key;
-   const tot=t.continguts.length;
-   const buits=t.continguts.filter((c,i)=>!filsDe(key,i+1).length).length;
-   if(buits)algunBuit=true;
-   const rot=buits===tot?`Cap dels ${tot} continguts d'aquest tema no té encara tasca ni pràctica associades`
-                        :`${buits} dels ${tot} continguts d'aquest tema encara no tenen tasca ni pràctica associades`;
-   h+=`<div class="temabox" style="border-left-color:var(--s-${esc(b.sentit)})">`
-     +`<button type="button" class="temahd${obert?' open':''}" data-tema="${esc(key)}" aria-expanded="${obert}">`
-     +`<span class="caret" aria-hidden="true">▶</span><span class="tl">${esc(t.label)}</span>`
-     +(buits?`<span class="buits" title="${esc(rot)}"><span class="mk" aria-hidden="true"></span>${buits}</span>`:'')
-     +`<span class="h">${t.hores}h</span></button>`
-     +`<ul class="contlist"${obert?'':' hidden'}>`;
-   t.continguts.forEach((c,i)=>{
-    const pos=i+1,te=filsDe(key,pos).length>0;
-    h+=`<li>`+filaContingut(key,pos,c,te,'')+`</li>`;
-   });
-   h+='</ul></div>';
-  });
-  h+='</div>';
- });
- setLegend(algunBuit);
- list.innerHTML=h;
-}
-function filaContingut(key,pos,txt,te,meta){
- return `<button type="button" class="controw${te?'':' buit'}${sel.key===key&&sel.pos===pos?' sel':''}"`
-  +` data-cont="${esc(key)}" data-pos="${pos}"${te?'':' title="Encara sense tasca ni pràctica associades"'}>`
-  +`<span class="mkslot">${te?'':'<span class="mk" aria-hidden="true"></span>'}</span>`
-  +`<span class="n">${pos}</span><span class="t">${esc(txt)}${meta}</span></button>`;
-}
-/* La cerca travessa els quatre cursos: sovint el contingut que busques és
-   al curs del costat, i saber-ho també és informació útil. */
-function renderCerca(){
- const q=normal(query),hits=[];
- CURSOS.forEach(curs=>((REPARTIMENT[curs]||{}).blocs||[]).forEach(b=>b.temes.forEach(t=>{
-  const key=curs+'|'+b.sentit+'/'+t.id,enTema=normal(t.label).includes(q);
-  t.continguts.forEach((c,i)=>{
-   if(enTema||normal(c).includes(q))
-    hits.push({key,pos:i+1,txt:c,tema:t.label,curs,sentit:b.sentit});
-  });
- })));
- const list=document.getElementById('list');
- if(!hits.length){
-  setLegend(false);
-  list.innerHTML=`<p class="nores">Cap contingut del repartiment no encaixa amb «${esc(query)}». `
-   +`Prova amb una paraula més curta o amb el nom del tema.</p>`;
-  return;
- }
- const vis=hits.slice(0,60);let algunBuit=false;
- list.innerHTML=vis.map(x=>{
-  const te=filsDe(x.key,x.pos).length>0;if(!te)algunBuit=true;
-  const meta=`<span class="hitmeta" style="color:var(--s-${esc(x.sentit)})">${esc(etiquetaCurs(x.curs))} · ${esc(x.tema)}</span>`;
-  return filaContingut(x.key,x.pos,x.txt,te,meta);
- }).join('')+(hits.length>60?`<p class="nores">…i ${hits.length-60} més. Afina la cerca.</p>`:'');
- setLegend(algunBuit);
-}
-function marcaSeleccio(){
- const r=document.querySelector('.srow.sel, .controw.sel');
- if(r&&r.scrollIntoView)r.scrollIntoView({block:'nearest'});
+  if (!trobats.length) return `<p class="nores">Cap contingut no encaixa amb «${escHtml(query)}». Prova amb una paraula més curta.</p>`;
+  return `<ul class="contlist">${trobats.slice(0, 60).join('')}</ul>${trobats.length > 60 ? `<p class="nores">I ${trobats.length - 60} més. Afina la cerca.</p>` : ''}`;
 }
 
-/* ═══════════════════════════════════════════════════════════════════
-   PANELL DE DETALL
-   Les dues entrades mostren la mateixa seqüència numerada:
-   1 tasca Florence → 2 preguntes CB → 3 per on continuar.
-   A «Per contingut», si algun fil en porta, s'hi intercala una activitat
-   focus entre la tasca i les preguntes, i els passos es renumeren.
-   ═══════════════════════════════════════════════════════════════════ */
-function pas(n,titol,lede,cos,accio){
- return `<section class="step"><div class="stepn" aria-hidden="true">${n}</div><div class="stepb">`
-  +`<div class="stephd"><h3>${titol}</h3>${accio||''}</div>`
-  +(lede?`<p class="lede">${lede}</p>`:'')+cos+`</div></section>`;
+/* ═══ DETALL ══════════════════════════════════════════════════════════
+   Les dues entrades fan la mateixa seqüència: tasca, activitat focus (si n'hi
+   ha), preguntes CB i per on continuar. */
+function pas(n, titol, lede, cos, accio = '') {
+  return `<section class="step"><div class="stepn" aria-hidden="true">${n}</div><div><div class="stephd"><h3>${titol}</h3>${accio}</div>
+    ${lede ? `<p class="lede">${lede}</p>` : ''}${cos}</div></section>`;
 }
-function provaTag(src){
- const mine=src===provaDe(alumnes);
- const tip=mine?`La prova que faran els teus alumnes de ${ORDINAL[alumnes]}`
-               :`Pregunta de la ${nomProva(src).toLowerCase()} de competències bàsiques`;
- return `<span class="prova${mine?' mine':''}" title="${esc(tip)}">${nomProva(src)}</span>`;
+function filesCb(ids) {
+  const prova = provaDe(alumnes);
+  return `<ul class="files">${ids.map(id => { const q = cb.preg[id], meva = q.bloc.nivell === prova;
+    return `<li><button type="button" data-cb="${id}"><span>${escHtml(CB_DESC[id])}</span><span class="et${meva ? ' blau' : ''}">${PROVES[q.bloc.nivell]} · ${q.bloc.any} · núm. ${q.num}</span></button></li>`; }).join('')}</ul>`;
 }
-function filaCb(id,desc,src){
- id=Number(id);
- return `<li class="cbrow"><button type="button" class="cbmain" data-preview="${id}" title="Veure la pregunta en gran">`
-  +`<span class="cbid">CB ${id}</span><span class="cbdesc">${esc(majus(desc))}</span></button>`
-  +provaTag(src)
-  +`<button type="button" class="btn sm" data-preview="${id}" aria-label="Veure la pregunta CB ${id}">${ICONA_ULL} Veure</button>`
-  +`<a class="btn sm" href="cb-img/CB${id}.png" download="CB${id}.png" aria-label="Baixa la pregunta CB ${id} (PNG)">${ICONA_BAIXA} Baixa</a></li>`;
-}
-function botoBaixaTot(ids){
- return `<button type="button" class="btn" data-dlall="${esc(ids.join(','))}">${ICONA_BAIXA} Baixa-les totes (${ids.length})</button>`;
-}
-function acabaDetall(h,opts){
- document.getElementById('detail').innerHTML=h;
- document.getElementById('detailwrap').scrollTop=0;
- sincronitzaUrl(opts&&opts.push);
- marcaSeleccio();
- if(!(opts&&opts.keepDrawer)&&isMobile())closeDrawer();
+const accionsCb = ids => `<button type="button" class="btn sm" data-projecta="${ids.join('.')}">Projecta-les</button>
+  <button type="button" class="btn sm" data-pdf="${ids.join('.')}">Baixa-les en PDF</button>`;
+const peuCb = ids => `<p class="peu">Només en vols algunes? <a href="banc-cb.html?sel=${[...ids].sort((a, b) => a - b).join('.')}&amp;revisa=1">Tria-les al banc CB</a>.</p>`;
+const botoFitxa = (id, text) => cataleg.perId[id] ? `<button type="button" class="btn pri" data-mat="${escHtml(id)}">${text}</button>` : '';
+
+function mostraDetall(h, { push = false, llista = false } = {}) {
+  $('detail').innerHTML = `<button type="button" class="btn obrellista" id="obrellista">☰ ${mode === 'sessions' ? 'Totes les sessions' : 'Tots els continguts'}</button>` + h;
+  $('detailwrap').scrollTop = 0;
+  const p = new URLSearchParams();
+  if (mode === 'contingut') p.set('c', sel.key ? `${sel.key}|${sel.pos}` : alumnes);
+  else { p.set('s', sessio); if (SES[sessio].curs !== alumnes) p.set('a', alumnes[0]); }
+  try { history[push ? 'pushState' : 'replaceState'](push ? { salt: true } : history.state, '', location.pathname + '?' + p); } catch (e) { /* obert com a fitxer */ }
+  pintaLlista();
+  if (llista) return;
+  $('app').classList.remove('obert');
+  // La llista s'acaba de tornar a pintar: el focus passa al títol del que has triat
+  const h2 = $('detail').querySelector('h2');
+  h2.tabIndex = -1;
+  h2.focus({ preventScroll: true });
 }
 
-/* ─── Curs sense sessions: només l'avís ───────────────────────────── */
-function mostraSenseSessions(){
- selId=null;origen=null;
- document.getElementById('detail').innerHTML=`<p class="senseses">${esc(avisSenseSessions())}</p>`;
- document.getElementById('detailwrap').scrollTop=0;
- sincronitzaUrl();
+function mostraSessio(id, opcions) {
+  const s = SES[id], ids = idsCb(s), prova = provaDe(alumnes), meves = ids.filter(x => cb.preg[x].bloc.nivell === prova).length;
+  sessio = id;
+  let h = '';
+  if (origen && origen.sid === id) h += `<p><button type="button" class="btn net sm" data-torna>← Torna a «${escHtml(temaDe(origen.key).tema.continguts[origen.pos - 1])}»</button></p>`;
+  h += `<p class="crumb">Sessió de Florence <span class="sid">${CURSOS[s.curs]} · ${curt(id)}</span> ${pensada(s.curs)}</p>
+    <h2>${escHtml(s.titol)}</h2><p class="nucli">${escHtml(majuscula(s.nucli))}.</p>`;
+  h += pas(1, 'Fes la tasca a classe', "La fitxa de l'alumnat és el que reparteixes per fer la sessió.", botoFitxa(s.cataleg, "Obre la fitxa de l'alumnat"));
+  h += pas(2, 'Practica-ho amb preguntes CB', `Per a la classe següent, de més a menys relacionades. Els teus alumnes de ${CURSOS[alumnes]} faran la ${PROVES[prova].toLowerCase()}: `
+    + (meves === 1 ? "la que en surt duu l'etiqueta en blau." : meves ? `les ${meves} que en surten duen l'etiqueta en blau.` : "cap no en surt, però totes serveixen per practicar."),
+    [3, 2, 1].filter(p => s.cb[p].length).map(p => `<p class="cbgrp">${dots(p)} ${RELACIO_PL[p]}</p>${filesCb(s.cb[p])}`).join('') + peuCb(ids), accionsCb(ids));
+  const rels = relacions(id);
+  if (rels.length) h += pas(3, 'Continua amb una altra sessió', '', `<ul class="rellist">${rels.map(([r, text]) =>
+    `<li><button type="button" data-sessio="${r}"><span class="sid">${curt(r)}</span><span><b>${escHtml(SES[r].titol)}</b><small>${escHtml(majuscula(text))}</small></span></button></li>`).join('')}</ul>`);
+  mostraDetall(h, opcions);
 }
 
-/* ─── Fitxa d'una sessió Florence ─────────────────────────────────── */
-function show(id,opts){
- const n=SESS[id];if(!n)return;
- selId=id;
- document.querySelectorAll('.srow').forEach(r=>r.classList.toggle('sel',r.dataset.id===id));
- let h='';
- if(origen&&origen.sid===id){
-  const t=temaPerKey(origen.key),txt=t?t.tema.continguts[origen.pos-1]||'':'';
-  h+=`<button type="button" class="back" data-back>${ICONA_BACK} Torna a «${esc(txt)}»</button>`;
- }
- const altre=n.graf!==alumnes;
- h+=`<div class="crumb">Sessió Florence <span class="sep">›</span> <span class="sid g${n.graf}">${esc(idSessio(id))}</span>`
-   +(altre?` <span class="tag alt" title="Els teus alumnes són de ${esc(nomCurs(alumnes))}">Pensada per a ${esc(nomCurs(n.graf))}</span>`:'')
-   +`</div><h2>${esc(n.titol)}</h2><p class="nucli">${esc(n.nucli)}</p>`;
-
- const fpdf=pdfFor(n);
- h+=pas(1,'Fes la tasca a classe',
-  fpdf?'La fitxa de l\'alumnat és el material que reparteixes per fer la sessió.'
-      :'Aquesta sessió encara no té fitxa d\'alumnat enllaçada.',
-  fpdf?`<a class="btn pri" href="${esc(fpdf)}" target="_blank" rel="noopener">${ICONA_PDF} Obre la fitxa de l'alumnat</a>`:'');
-
- const prova=provaDe(alumnes);
- const nMeves=n.cb.filter(c=>c.src===prova).length;
- const lede2=`Per a la classe següent, agrupades segons com de relacionades estan amb la sessió. `
-  +`Els teus alumnes de ${ORDINAL[alumnes]} faran la ${nomProva(prova).toLowerCase()}: `
-  +(nMeves===1?`l'única pregunta que en surt duu l'etiqueta en blau.`
-  :nMeves?`les ${nMeves} preguntes que en surten duen l'etiqueta en blau.`
-          :`cap d'aquestes preguntes no en surt, però totes serveixen com a pràctica.`);
- const grups=[3,2,1].map(p=>{
-  const cbs=n.cb.filter(c=>c.pes===p);if(!cbs.length)return '';
-  return `<div class="cbgrp" title="${esc(RELACIO_TIP[p])}">${dots(p)} ${RELACIO_PL[p]} <span class="n">${cbs.length}</span></div>`
-   +`<ul class="cblist">${cbs.map(c=>filaCb(c.id,c.desc,c.src)).join('')}</ul>`;
- }).join('');
- h+=pas(2,'Practica-ho amb preguntes CB',lede2,grups,botoBaixaTot(n.cb.map(c=>c.id)));
-
- const rels=relFor(id);
- if(rels.length){
-  h+=pas(3,'Continua amb una altra sessió','Sessions del mateix grup que hi connecten, i per què.',
-   `<ul class="rellist">`+rels.map(([rid,txt])=>{
-    const r=SESS[rid];
-    return `<li><button type="button" data-goto="${esc(rid)}"><span class="sid g${r?r.graf:n.graf}">${esc(shortId(rid))}</span>`
-     +`<span><span class="rt">${esc(r?r.titol:rid)}</span><span class="rd">${esc(majus(txt))}</span></span></button></li>`;
-   }).join('')+`</ul>`);
- }
- acabaDetall(h,opts);
+function mostraIntro(opcions) {
+  sel = { key: null, pos: 0 };
+  const r = REPARTIMENT[alumnes], temes = r.blocs.flatMap(b => b.temes.map(t => [`${alumnes}|${b.sentit}/${t.id}`, t.continguts]));
+  const n = temes.reduce((a, [, c]) => a + c.length, 0), sense = temes.reduce((a, [k, c]) => a + c.filter((x, i) => !filsDe(k, i + 1).length).length, 0);
+  mostraDetall(`<h2>${escHtml(majuscula(nomCurs(alumnes)))}</h2><p class="nucli">${r.hores_any} hores, ${escHtml(r.hores_info)}.</p>
+    <div class="intro"><p>Tria un contingut de la llista. Per a cada un et proposo:</p>
+      <ol><li>una tasca de Florence que el presenta com un problema obert,</li><li>una activitat focus que ataca l'error més típic, si n'hi ha,</li>
+        <li>preguntes de les proves CB per practicar-lo,</li><li>més material del catàleg.</li></ol>
+      <p>Aquest curs té ${n} continguts. ${sense ? `${n - sense} tenen tasca o preguntes; els altres ${sense} duen un anell buit a la llista.` : 'Tots tenen tasca o preguntes.'}</p></div>`, opcions);
 }
 
-/* ─── Fitxa d'un contingut del repartiment ────────────────────────── */
-function introRepartiment(){
- const curs=cursDeGraf(alumnes),d=REPARTIMENT[curs]||{blocs:[]};
- let temes=0,conts=0,amb=0;
- d.blocs.forEach(b=>b.temes.forEach(t=>{
-  temes++;
-  t.continguts.forEach((c,i)=>{conts++;if(filsDe(curs+'|'+b.sentit+'/'+t.id,i+1).length)amb++;});
- }));
- const teGraf=(PAYLOAD['d'+alumnes]||[]).length>0;
- const sense=conts-amb;
- return `<h2>${esc(d.label||curs)}</h2>
-  <p class="nucli">${d.hores_any||''}h · ${esc(d.hores_info||'')}</p>
-  <div class="intro">
-   <p>Tria un contingut a l'esquerra. Per a cada contingut, la pàgina et proposa:</p>
-   <ol>
-    <li>la tasca de Florence que el planteja com un problema obert,</li>
-    <li>si n'hi ha, una activitat focus que fa aflorar l'error més típic,</li>
-    <li>les preguntes de les proves CB que el consoliden,</li>
-    <li>el material del catàleg etiquetat per a aquest contingut.</li>
-   </ol>
-   <p>Aquest curs té ${temes} temes i ${conts} continguts. ${sense
-     ?`${amb} tenen tasca i pràctica associades; els ${sense} que encara no en tenen duen un anell buit a la llista.`
-     :`Tots tenen tasca i pràctica associades.`}
-   ${teGraf?'':` Encara no hi ha sessions Florence pensades per a ${esc(nomCurs(alumnes))}, així que les que et proposi vindran de ${esc(cursosAmbGraf())}.`}</p>
-  </div>`;
-}
-function mostraIntro(){
- sel={key:null,pos:0};
- document.getElementById('detail').innerHTML=introRepartiment();
- document.getElementById('detailwrap').scrollTop=0;
- sincronitzaUrl();
-}
+function mostraContingut(key, pos, opcions) {
+  const { curs, sentit, tema } = temaDe(key);
+  if (curs !== alumnes) { alumnes = curs; recordaCurs(curs); pintaNav(); }
+  sel = { key, pos }; origen = null;
+  const { fils, sess, focus, cbs, temes, mats } = proposta(key, pos, curs), prova = provaDe(curs);
+  let n = 1, h = `<p class="crumb"><span style="color:var(--s-${sentit})">${escHtml(SENTITS[sentit].label)}</span> › ${escHtml(tema.label)}</p><h2>${escHtml(tema.continguts[pos - 1])}</h2>`;
+  if (fils.length) h += `<p class="idees">${fils.map(f => `<span class="et">${escHtml(f.label)}</span>`).join('')}</p>` + fils.filter(f => f.nota).map(f => `<p class="nucli">${escHtml(f.nota)}</p>`).join('');
 
-/* Targeta d'una activitat focus. No té fitxa pròpia a la pàgina: el títol
-   i el botó obren la fitxa docent de l'activitat, al Drive. */
-function targetaFocus(f,gCurs){
- const altre=f.graf!==gCurs,fpdf=pdfFor(f);
- const titol=fpdf?`<a class="ftit" href="${esc(fpdf)}" target="_blank" rel="noopener">${esc(f.titol)}</a>`
-                 :`<span class="ftit">${esc(f.titol)}</span>`;
- return `<article class="fcard"><div class="ftop">`
-  +`<span class="tag focus" title="Activitat focus${f.bloc?' del bloc '+esc(f.bloc):''} de Florence">Focus</span>`+titol
-  +(altre?`<span class="tag alt" title="Els teus alumnes són de ${esc(nomCurs(gCurs))}">Pensada per a ${esc(nomCurs(f.graf))}</span>`:'')
-  +`</div><p class="fnucli">Error que ataca: ${esc(f.conflicte)}</p><div class="fact">`
-  +(fpdf?`<a class="btn pri" href="${esc(fpdf)}" target="_blank" rel="noopener">${ICONA_PDF} Fitxa docent</a>`:'')
-  +`</div></article>`;
-}
-
-function showContingut(key,pos,opts){
- const t=temaPerKey(key);
- if(!t){mostraIntro();return;}
- pos=Number(pos)||1;
- sel={key,pos};
- const gCurs=grafDeCurs(t.curs);
- if(gCurs!==alumnes){alumnes=gCurs;renderNav();desaPrefs();}
- renderList();
-
- const sm=SENTITS[t.sentit]||{label:t.sentit};
- const nConts=t.tema.continguts.length;
- const txt=t.tema.continguts[pos-1]||'';
- const {fils,sess,cbs,focus}=proposta(key,pos);
- const prova=provaDe(gCurs);
-
- let h=`<div class="crumb"><span style="color:var(--s-${esc(t.sentit)})">${esc(sm.label)}</span>`
-  +`<span class="sep">›</span>${esc(t.tema.label)}<span class="sep">›</span>contingut ${pos} de ${nConts}</div>`
-  +`<h2>${esc(txt)}</h2>`;
- if(fils.length){
-  h+=`<div class="idees">${fils.length>1?'Idees clau':'Idea clau'}`
-    +fils.map(f=>`<span class="idea">${esc(f.label)}</span>`).join('')+`</div>`;
-  h+=fils.filter(f=>f.nota).map(f=>`<p class="nucli">${esc(f.nota)}</p>`).join('');
- }
-
- /* 1 — la tasca Florence */
- let cos1;
- if(sess.length){
-  cos1=sess.map(({sid,pes,node})=>{
-   const altre=node.graf!==gCurs,fpdf=pdfFor(node);
-   return `<article class="fcard"><div class="ftop">`
-    +`<span class="sid g${node.graf}">${esc(idSessio(sid))}</span>`
-    +`<button type="button" class="ftit" data-obre-sessio="${esc(sid)}">${esc(node.titol)}</button>`
-    +(altre?`<span class="tag alt" title="Els teus alumnes són de ${esc(nomCurs(gCurs))}">Pensada per a ${esc(nomCurs(node.graf))}</span>`:'')
-    +`<span class="relac" title="${esc(RELACIO_TIP[pes])}">${dots(pes)} ${RELACIO[pes]}</span></div>`
-    +`<p class="fnucli">${esc(node.nucli)}</p><div class="fact">`
-    +(fpdf?`<a class="btn pri" href="${esc(fpdf)}" target="_blank" rel="noopener">${ICONA_PDF} Fitxa de l'alumnat</a>`:'')
-    +`<button type="button" class="btn" data-obre-sessio="${esc(sid)}">Veure la sessió i les seves ${node.cb.length} preguntes CB</button>`
-    +`</div></article>`;
-  }).join('');
- }else{
-  const falten=grafsActius().length<GRAFS.length;
-  cos1=`<div class="emptystate"><p>Cap sessió de Florence no treballa aquest contingut.`
-   +(falten?` De moment només n'hi ha de pensades per a ${esc(cursosAmbGraf())} d'ESO.`:'')+`</p></div>`;
- }
- h+=pas(1,'Planteja-ho amb una tasca Florence',
-  sess.length?'Fes-la abans de la pràctica: presenta el contingut com un problema obert.':'',cos1);
- let n=2;
-
- /* L'activitat focus, només si algun fil en porta: primer les pensades per
-    al curs dels alumnes i després les dels cursos més propers. */
- if(focus.length){
-  const g=Number(gCurs);
-  const ordre=focus.slice().sort((a,b)=>Math.abs(a.graf-g)-Math.abs(b.graf-g));
-  h+=pas(n++,'Ataca l\'error típic amb una activitat focus',
-   'Activitat curta (10–20 min) que fa aflorar un error freqüent per discutir-lo a classe. Fes-la abans de la pràctica CB.',
-   ordre.map(f=>targetaFocus(f,gCurs)).join(''));
- }
-
- /* La pràctica CB, començant per la prova que farà aquest alumnat */
- let cos2,lede2='',accio2='';
- if(cbs.length){
-  const meves=cbs.filter(id=>CBINFO[id].src===prova);
-  const altres=cbs.filter(id=>CBINFO[id].src!==prova);
-  const altra=prova==='2ESO'?'4ESO':'2ESO';
-  lede2=`Ordenades de més a menys properes al contingut. `
-   +(meves.length
-     ?`Els teus alumnes de ${ORDINAL[gCurs]} faran la ${nomProva(prova).toLowerCase()}, així que les d'aquesta prova van primer.`
-     :`La ${nomProva(prova).toLowerCase()}, la que faran els teus alumnes, no avalua aquest contingut. Totes les que hi encaixen surten de la ${nomProva(altra).toLowerCase()} i serveixen igual com a pràctica.`);
-  accio2=botoBaixaTot(cbs);
-  const fila=id=>filaCb(id,CBINFO[id].desc,CBINFO[id].src);
-  cos2='';
-  if(meves.length&&altres.length){
-   cos2+=`<div class="cbgrp">De la ${nomProva(prova).toLowerCase()}, la que faran <span class="n">${meves.length}</span></div>`
-     +`<ul class="cblist">${meves.map(fila).join('')}</ul>`
-     +`<div class="cbgrp">També hi encaixen, de la ${nomProva(altra).toLowerCase()} <span class="n">${altres.length}</span></div>`
-     +`<ul class="cblist">${altres.map(fila).join('')}</ul>`;
-  }else{
-   cos2+=`<ul class="cblist">${cbs.map(fila).join('')}</ul>`;
+  if (!fils.length) h += `<p class="avis" style="margin-top:22px">Aquest contingut encara no té cap tasca de Florence ni cap pregunta CB. És normal: la prova no cobreix tot el currículum.</p>`;
+  if (sess.length) h += pas(n++, 'Presenta-ho amb una tasca de Florence', 'Fes-la abans de practicar: planteja el contingut com un problema obert.',
+    sess.map(({ s, p }) => `<article class="fcard"><div class="ftop"><span class="sid">${CURSOS[s.curs]} · ${curt(s.id)}</span>
+      <button type="button" class="ftit" data-obre-sessio="${s.id}">${escHtml(s.titol)}</button>${pensada(s.curs)}<span class="relac">${dots(p)} ${RELACIO[p]}</span></div>
+      <p>${escHtml(majuscula(s.nucli))}.</p><div class="fact">${botoFitxa(s.cataleg, "Fitxa de l'alumnat")}
+      <button type="button" class="btn" data-obre-sessio="${s.id}">La sessió i les seves ${idsCb(s).length} preguntes CB</button></div></article>`).join(''));
+  if (focus.length) h += pas(n++, "Ataca l'error típic amb una activitat focus", 'Entre 10 i 20 minuts per fer sortir un error freqüent i parlar-ne a classe.',
+    focus.map(f => `<article class="fcard"><div class="ftop"><span class="et verd">Focus</span><b class="ftit">${escHtml(f.titol)}</b>${pensada(f.curs)}</div>
+      <p>Error que ataca: ${escHtml(f.conflicte.charAt(0).toLowerCase() + f.conflicte.slice(1))}</p><div class="fact">${botoFitxa(f.cataleg, 'Fitxa docent')}</div></article>`).join(''));
+  if (cbs.length) {
+    const meves = cbs.filter(id => cb.preg[id].bloc.nivell === prova), altres = cbs.filter(id => cb.preg[id].bloc.nivell !== prova), altra = PROVES[prova === '2eso' ? '4eso' : '2eso'].toLowerCase();
+    h += pas(n++, 'Practica-ho amb preguntes CB', 'De més a menys properes al contingut.' + (meves.length ? '' : ` Cap no surt de la ${PROVES[prova].toLowerCase()}, la que faran els teus alumnes, però serveixen igual.`),
+      (meves.length && altres.length ? `<p class="cbgrp">De la ${PROVES[prova].toLowerCase()}, la que faran els teus alumnes</p>${filesCb(meves)}<p class="cbgrp">De la ${altra}</p>${filesCb(altres)}` : filesCb(cbs)) + peuCb(cbs), accionsCb(cbs));
   }
- }else{
-  cos2=`<div class="emptystate"><p>Cap pregunta de les proves CB publicades no avalua aquest contingut.</p>`
-   +`<p>És normal: la prova no cobreix tot el currículum. `+veins(key,pos)+`</p></div>`;
- }
- h+=pas(n++,'Practica-ho amb preguntes CB',lede2,cos2,accio2);
-
- /* El catàleg de material */
- const {acts,ambit}=activitatsDe(key,pos);
- if(acts.length){
-  const qs=new URLSearchParams({mode:'advanced',course:t.curs,activity:acts.join(',')});
-  h+=pas(n++,'Busca més material al catàleg',
-   `${ambit==='tema'?'Material etiquetat per al tema sencer':'Material etiquetat per a aquest contingut'}, filtrat per ${esc(etiquetaCurs(t.curs))}. S'obre en una pestanya nova.`,
-   `<a class="btn" href="index.html?${esc(qs.toString())}" target="_blank" rel="noopener">${ICONA_EXT} Obre el cercador filtrat</a>`);
- }
-
- /* La resta del tema, per continuar sense tornar a la llista */
- if(nConts>1){
-  const sense=t.tema.continguts.filter((c,i)=>!filsDe(key,i+1).length).length;
-  h+=`<section class="resta"><h3>La resta del tema «${esc(t.tema.label)}»</h3>`
-   +(sense?`<p class="lede">L'anell buit marca els continguts que encara no tenen tasca ni pràctica associades.</p>`:'')
-   +`<ul class="contsibs">`
-   +t.tema.continguts.map((c,i)=>{
-     const p=i+1,aqui=p===pos,te=filsDe(key,p).length>0;
-     return `<li class="${te?'te':'buit'}${aqui?' here':''}">`
-      +`<span class="mkslot">${te?'':'<span class="mk" aria-hidden="true"></span>'}</span>`
-      +`<span class="n">${p}</span>`
-      +`<button type="button" data-cont="${esc(key)}" data-pos="${p}"${aqui?' aria-current="true" disabled':''}>${esc(c)}</button></li>`;
-   }).join('')+`</ul></section>`;
- }
- acabaDetall(h,opts);
+  if (mats.length) h += pas(n++, 'Més material del catàleg', '', `<ul class="files">${mats.slice(0, 5).map(f =>
+    `<li><button type="button" data-mat="${escHtml(f.id)}"><span>${escHtml(f.title)}</span><small>${escHtml(queEs(f))}</small></button></li>`).join('')}</ul>
+    ${mats.length > 5 ? `<p class="peu"><a href="index.html?course=${curs}&amp;activity=${temes.join(',')}">Mira-ho tot al catàleg</a></p>` : ''}`);
+  if (tema.continguts.length > 1) h += `<section class="resta"><h3>La resta del tema «${escHtml(tema.label)}»</h3><ul class="contlist">${tema.continguts.map((c, i) => filaContingut(key, i + 1, c)).join('')}</ul></section>`;
+  mostraDetall(h, opcions);
 }
 
-/* Quan un contingut no té res, mirem si els seus veïns del mateix tema sí:
-   una pantalla buida ha de dir per on continuar. */
-function veins(key,pos){
- const t=temaPerKey(key);if(!t)return '';
- const amb=t.tema.continguts.map((c,i)=>i+1).filter(p=>p!==pos&&filsDe(key,p).length);
- if(!amb.length)return 'Dins d\'aquest tema no n\'hi ha cap altre amb pràctica associada.';
- return 'Dins del mateix tema en tenen '+amb.map(p=>'el '+p).join(', ')+'.';
+/* ═══ NAVEGACIÓ ═══════════════════════════════════════════════════════ */
+const primeraSessio = () => [...SESSIONS].sort((a, b) => distancia(a.curs) - distancia(b.curs))[0].id;
+function mostra(opcions) {
+  pintaNav();
+  if (mode === 'sessions') mostraSessio(SES[sessio] ? sessio : primeraSessio(), opcions);
+  else if (sel.key && temaDe(sel.key).curs === alumnes) mostraContingut(sel.key, sel.pos, opcions);
+  else mostraIntro(opcions);
 }
-
-/* ═══════════════════════════════════════════════════════════════════
-   CANVIS D'ESTAT
-   ═══════════════════════════════════════════════════════════════════ */
-function setMode(m){
- if(m==='repartiment'&&!REP_OK)return;
- mode=m;origen=null;
- document.getElementById('list').scrollTop=0;
- renderNav();renderList();
- if(m==='repartiment'){
-  const t=temaPerKey(sel.key);
-  if(t&&grafDeCurs(t.curs)===alumnes)showContingut(sel.key,sel.pos,{keepDrawer:true});
-  else mostraIntro();
- }else{
-  if(teSessions(alumnes))show(selId&&SESS[selId]?selId:primeraSessio(),{keepDrawer:true});
-  else mostraSenseSessions();
- }
- desaPrefs();
-}
-/* Canviar el curs dels alumnes. A «Per contingut» canvia l'arbre; a «Per
-   sessió Florence» reordena els grups i obre la primera sessió del curs. */
-function setAlumnes(g){
- if(g===alumnes)return;
- alumnes=g;origen=null;
- document.getElementById('list').scrollTop=0;
- renderNav();desaPrefs();
- if(mode==='repartiment'){sel={key:null,pos:0};renderList();mostraIntro();}
- else{renderList();teSessions(g)?show(primeraSessio(),{keepDrawer:true}):mostraSenseSessions();}
-}
-/* Des de la fitxa d'un contingut, obrir la sessió sencera. Es canvia a
-   «Per sessió Florence», però es manté el curs dels alumnes i apareix un
-   enllaç per tornar. També funciona el botó «enrere» del navegador. */
-function obreSessioDesDeContingut(sid){
- if(!SESS[sid])return;
- origen=sel.key?{key:sel.key,pos:sel.pos,sid}:null;
- mode='sessions';selId=sid;
- renderNav();renderList();desaPrefs();
- show(sid,{keepDrawer:true,push:true});
-}
-function tornaAlContingut(){
- if(!origen)return;
- try{if(history.state&&history.state.salt){history.back();return;}}catch(e){}
- const o=origen;origen=null;mode='repartiment';
- renderNav();desaPrefs();showContingut(o.key,o.pos,{keepDrawer:true});
-}
-
-/* ─── Estat a la URL ──────────────────────────────────────────────── */
-/* Enllaç compartible: ?c=<CURS|sentit/tema|posició> o ?s=<sessió>[&a=<curs>].
-   Serveix també per entrar-hi des de fora (per exemple des de
-   repartiment.html). `a` només hi és si el curs dels alumnes no coincideix
-   amb el de la sessió. */
-function sincronitzaUrl(push){
- const p=new URLSearchParams();
- if(mode==='repartiment')p.set('c',sel.key?sel.key+'|'+sel.pos:cursDeGraf(alumnes));
- else if(selId){p.set('s',selId);if(SESS[selId]&&SESS[selId].graf!==alumnes)p.set('a',alumnes);}
- const url=location.pathname+(p.toString()?'?'+p.toString():'');
- // Amb file:// alguns navegadors rebutgen pushState/replaceState. No és res
- // greu: només es perd l'enllaç compartible i l'«enrere» del navegador.
- try{
-  if(push)history.pushState({salt:true},'',url);
-  else history.replaceState(history.state,'',url);
- }catch(e){}
-}
-function llegeixUrl(){
- const p=new URLSearchParams(location.search);
- const c=p.get('c');
- if(c&&REP_OK){
-  const parts=c.split('|');
-  if(parts.length>=2&&temaPerKey(parts[0]+'|'+parts[1])){
-   mode='repartiment';alumnes=grafDeCurs(parts[0]);renderNav();
-   showContingut(parts[0]+'|'+parts[1],parts[2]||1,{keepDrawer:true});return true;
+/* Enllaços: ?c=<CURS>|<sentit>/<tema>|<posició>, o ?s=<sessió>&a=<xifra del curs> */
+function llegeixAdreca() {
+  const p = new URLSearchParams(location.search), [curs, tema, pos] = (p.get('c') || '').split('|'), s = (p.get('s') || '').replace('S010', 'S10');
+  sel = { key: null, pos: 0 };
+  if (CURSOS[curs]) {
+    mode = 'contingut'; alumnes = curs;
+    const t = temaDe(`${curs}|${tema}`);
+    if (t) sel = { key: `${curs}|${tema}`, pos: Math.min(Math.max(Number(pos) || 1, 1), t.tema.continguts.length) };
+  } else if (SES[s]) {
+    mode = 'sessions'; sessio = s;
+    alumnes = CURSOS[p.get('a') + 'ESO'] ? p.get('a') + 'ESO' : SES[s].curs;
+  } else {
+    alumnes = cursRecordat() || '1ESO';
+    mode = memoria.llegeix('m:florence') || ((memoria.llegeix('florence-cb.pref') || {}).mode === 'sessions' ? 'sessions' : 'contingut');
   }
-  if(REPARTIMENT[parts[0]]){
-   mode='repartiment';alumnes=grafDeCurs(parts[0]);renderNav();renderList();mostraIntro();return true;
+}
+$('modes').addEventListener('click', e => {
+  const m = e.target.dataset.mode;
+  if (!m || m === mode) return;
+  mode = m; origen = null; memoria.desa('m:florence', m);
+  mostra({ llista: true });
+});
+$('cursos').addEventListener('click', e => {
+  const c = e.target.dataset.curs;
+  if (!c || c === alumnes) return;
+  alumnes = c; recordaCurs(c); origen = null; sel = { key: null, pos: 0 }; sessio = null; $('list').scrollTop = 0;
+  mostra({ llista: true });
+  $('curs-' + c).focus();
+});
+let espera;
+$('find').addEventListener('input', () => { clearTimeout(espera); espera = setTimeout(() => { query = $('find').value; pintaLlista(); }, 120); });
+$('app').addEventListener('click', e => {
+  const b = e.target.closest('button');
+  if (!b) { if (e.target.classList.contains('main')) $('app').classList.remove('obert'); return; }
+  const d = b.dataset, ids = s => s.split('.').map(Number);
+  if (d.tema) {
+    const obert = b.getAttribute('aria-expanded') === 'true';
+    obert ? obertes.delete(d.tema) : obertes.add(d.tema);
+    b.setAttribute('aria-expanded', !obert); b.nextElementSibling.hidden = obert;
+  } else if (d.key) mostraContingut(d.key, Number(d.pos));
+  else if (d.sessio) { origen = null; mostraSessio(d.sessio); }
+  else if (d.obreSessio) { origen = { ...sel, sid: d.obreSessio }; mode = 'sessions'; pintaNav(); mostraSessio(d.obreSessio, { push: true }); }
+  else if (d.torna !== undefined) {
+    if (history.state && history.state.salt) return history.back();
+    mode = 'contingut'; pintaNav(); mostraContingut(origen.key, origen.pos);
   }
- }
- const s=p.get('s');
- if(s&&SESS[s]){
-  const a=p.get('a');
-  alumnes=(a&&ORDINAL[a])?a:SESS[s].graf;mode='sessions';selId=s;
-  renderNav();renderList();show(s,{keepDrawer:true});return true;
- }
- return false;
-}
-
-/* ─── Vista prèvia amb navegació ◀ ▶ dins la mateixa llista ──────── */
-let pv={ids:[],i:0};
-function previewPng(id,origenBtn){
- const scope=origenBtn&&origenBtn.closest('.step');
- let ids=scope?[...scope.querySelectorAll('.cbmain[data-preview]')].map(b=>Number(b.dataset.preview)):[];
- ids=[...new Set(ids)];
- if(!ids.includes(id))ids=[id];
- pv={ids,i:ids.indexOf(id)};
- pintaPreview();
- document.getElementById('pvOverlay').classList.add('show');
-}
-function pintaPreview(){
- const id=pv.ids[pv.i],src='cb-img/CB'+id+'.png',info=CBINFO[id]||{};
- document.getElementById('pvImg').src=src;
- document.getElementById('pvImg').alt='Pregunta CB '+id;
- document.getElementById('pvName').textContent='CB '+id;
- document.getElementById('pvDesc').textContent=info.desc?majus(info.desc)+' · '+nomProva(info.src):'';
- document.getElementById('pvCount').textContent=pv.ids.length>1?(pv.i+1)+' de '+pv.ids.length:'';
- document.getElementById('pvPrev').style.visibility=pv.ids.length>1?'visible':'hidden';
- document.getElementById('pvNext').style.visibility=pv.ids.length>1?'visible':'hidden';
- const dl=document.getElementById('pvDl');dl.href=src;dl.download='CB'+id+'.png';
-}
-function mouPreview(d){
- if(pv.ids.length<2)return;
- pv.i=(pv.i+d+pv.ids.length)%pv.ids.length;pintaPreview();
-}
-function closePreview(){document.getElementById('pvOverlay').classList.remove('show');}
-const previewObert=()=>document.getElementById('pvOverlay').classList.contains('show');
-
-/* Rep una llista d'ids CB. El navegador rebutja moltes descàrregues seguides,
-   d'aquí l'espaiat de 250 ms. */
-function downloadAll(ids){
- ids.forEach((id,i)=>setTimeout(()=>{
-  const a=document.createElement('a');
-  a.href='cb-img/CB'+id+'.png';a.download='CB'+id+'.png';
-  document.body.appendChild(a);a.click();a.remove();
- },i*250));
-}
-
-/* ═══════════════════════════════════════════════════════════════════
-   GESTORS D'ESDEVENIMENTS (delegats)
-   ═══════════════════════════════════════════════════════════════════ */
-document.getElementById('hambBtn').addEventListener('click',()=>{
- document.getElementById('sidebar').classList.contains('open')?closeDrawer():openDrawer();
+  else if (d.cb) obreCb([...b.closest('.step').querySelectorAll('[data-cb]')].map(x => Number(x.dataset.cb)), Number(d.cb));
+  else if (d.projecta) obreCb(ids(d.projecta), ids(d.projecta)[0]);
+  else if (d.pdf) pdfCb(ids(d.pdf), { titol: $('detail').querySelector('h2').textContent, nom: `CB-${slugify($('detail').querySelector('h2').textContent)}.pdf`, solucions: true }, b);
+  else if (d.mat) obreMaterial([d.mat], 0);
+  else if (b.id === 'obrellista') { $('app').classList.add('obert'); ($('list').querySelector('.sel') || $('modes').querySelector('button')).focus(); }
+  else if (b.id === 'comFunciona') obreAjuda();
 });
-document.getElementById('infoBtn').addEventListener('click',()=>toggleInfo(true));
-document.getElementById('backdrop').addEventListener('click',closeDrawer);
-document.getElementById('infoOverlay').addEventListener('click',e=>{if(e.target===e.currentTarget)toggleInfo(false);});
-document.getElementById('infoClose').addEventListener('click',()=>toggleInfo(false));
-document.getElementById('pvOverlay').addEventListener('click',e=>{if(e.target===e.currentTarget)closePreview();});
-document.getElementById('pvClose').addEventListener('click',closePreview);
-document.getElementById('pvPrev').addEventListener('click',()=>mouPreview(-1));
-document.getElementById('pvNext').addEventListener('click',()=>mouPreview(1));
-document.addEventListener('keydown',e=>{
- if(e.key==='Escape'){toggleInfo(false);closeDrawer();closePreview();return;}
- if(previewObert()&&e.key==='ArrowLeft'){e.preventDefault();mouPreview(-1);}
- if(previewObert()&&e.key==='ArrowRight'){e.preventDefault();mouPreview(1);}
-});
+$('sidebar').addEventListener('keydown', e => { if (e.key === 'Escape' && $('app').classList.contains('obert')) { $('app').classList.remove('obert'); $('obrellista').focus(); } });
+window.addEventListener('popstate', () => { llegeixAdreca(); mostra(); });
 
-document.getElementById('cursos').addEventListener('click',e=>{
- const b=e.target.closest('[data-curs]');
- if(b)setAlumnes(b.dataset.curs);
-});
-document.getElementById('list').addEventListener('click',e=>{
- const row=e.target.closest('.srow');
- if(row){origen=null;show(row.dataset.id);return;}
- const cont=e.target.closest('[data-cont]');
- if(cont){showContingut(cont.dataset.cont,cont.dataset.pos);return;}
- const tema=e.target.closest('[data-tema]');
- if(tema){
-  const k=tema.dataset.tema,obert=tema.classList.contains('open');
-  obert?obertes.delete(k):obertes.add(k);
-  tema.classList.toggle('open',!obert);
-  tema.setAttribute('aria-expanded',String(!obert));
-  const ul=tema.nextElementSibling;
-  if(ul)ul.hidden=obert;
- }
-});
-document.getElementById('detailwrap').addEventListener('click',e=>{
- const pvBtn=e.target.closest('[data-preview]');
- if(pvBtn){previewPng(Number(pvBtn.dataset.preview),pvBtn);return;}
- const dlAll=e.target.closest('[data-dlall]');
- if(dlAll){downloadAll(dlAll.dataset.dlall.split(',').filter(Boolean));return;}
- if(e.target.closest('[data-back]')){tornaAlContingut();return;}
- const goto=e.target.closest('[data-goto]');
- if(goto){origen=null;show(goto.dataset.goto,{keepDrawer:true});return;}
- const obreSes=e.target.closest('[data-obre-sessio]');
- if(obreSes){obreSessioDesDeContingut(obreSes.dataset.obreSessio);return;}
- const cont=e.target.closest('[data-cont]');
- if(cont)showContingut(cont.dataset.cont,cont.dataset.pos,{keepDrawer:true});
-});
-
-if(REP_OK){
- document.getElementById('modeSwitch').addEventListener('click',e=>{
-  const b=e.target.closest('[data-mode]');
-  if(b&&b.dataset.mode!==mode)setMode(b.dataset.mode);
- });
- // Cercar no és canviar de curs: mentre hi ha text, la llista travessa
- // els quatre cursos i el selector de curs queda com a simple indicador.
- let temporitzador;
- document.getElementById('find').addEventListener('input',e=>{
-  query=e.target.value;
-  clearTimeout(temporitzador);
-  temporitzador=setTimeout(()=>{if(mode==='repartiment')renderArbre();},120);
- });
-}else{
- // Sense les dades del repartiment només queda l'entrada per sessions.
- document.getElementById('modeSwitch').hidden=true;
+let ajuda = null;
+function obreAjuda() {
+  ajuda = ajuda || creaFinestra('ajuda', `<button type="button" class="btn quadrat net" data-tanca aria-label="Tanca">✕</button><h2>Com funciona</h2>
+    <p>La idea de classe és sempre la mateixa: primer una tasca de Florence, que planteja el contingut com un problema obert, i després preguntes de competències bàsiques (CB) per practicar-lo.</p>
+    <h3>Dues maneres de començar</h3>
+    <ul><li><b>Per contingut:</b> tries el curs i el contingut que toca, i la pàgina et diu amb què el pots treballar.</li>
+      <li><b>Per sessió:</b> si ja saps quina sessió de Florence faràs, la tries i en treus les preguntes.</li></ul>
+    <h3>Què vol dir cada etiqueta</h3>
+    <ul><li><b>Prova de 2n i prova de 4t:</b> d'on surt la pregunta, amb l'any i el número oficial. En blau, la prova que faran els teus alumnes.</li>
+      <li><b>Pensada per a 3r d'ESO:</b> la sessió es va dissenyar per a un altre curs. Serveix igual.</li>
+      <li><b>Focus:</b> activitat curta que fa sortir un error típic per parlar-ne a classe. <a href="index.html?type=focus">Mira-les totes</a>.</li>
+      <li><b>Els punts:</b> tres, molt relacionada; dos, relacionada; un, relació parcial.</li></ul>
+    <h3>Les preguntes</h3>
+    <ul><li>Clica'n una per veure-la en gran. Amb les fletxes passes a la següent i amb la tecla R surt la resposta.</li>
+      <li>El PDF porta totes les preguntes de la llista i, a les últimes pàgines, les solucions.</li></ul>`);
+  ajuda.showModal();
 }
-window.addEventListener('popstate',()=>{if(!llegeixUrl())arrencadaPerDefecte();});
 
-/* ─── Arrencada ───────────────────────────────────────────────────── */
-function arrencadaPerDefecte(){
- renderNav();renderList();
- if(mode==='repartiment')mostraIntro();
- else if(teSessions(alumnes))show(selId&&SESS[selId]?selId:primeraSessio(),{keepDrawer:true});
- else mostraSenseSessions();
-}
-/* Primer els enllaços del catàleg, perquè els botons de les fitxes surtin ja
-   a la primera pintada. Si manifest.json no es pot llegir (p. ex. amb file://),
-   la pàgina arrenca igual, sense aquests botons. */
-fetch('manifest.json').then(r=>r.ok?r.json():null).then(m=>{
- ((m&&m.files)||[]).forEach(f=>{const u=enllacDrive(f);if(u)ENLLACOS[f.id]=u;});
-}).catch(()=>{}).finally(()=>{if(!llegeixUrl()){llegeixPrefs();arrencadaPerDefecte();}});
+/* ═══ ARRENCADA ═══════════════════════════════════════════════════════
+   El catàleg i les preguntes es llegeixen abans de pintar res */
+Promise.all([carregaCb(), carregaCataleg()]).then(() => { llegeixAdreca(); mostra(); }).catch(err => {
+  console.error(err);
+  $('detail').innerHTML = `<p class="avis error">No s'han pogut carregar les dades. Torna-ho a provar d'aquí a una estona.</p>`;
+});
 </script>
 </body>
 </html>

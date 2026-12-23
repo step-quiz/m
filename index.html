@@ -3,1905 +3,314 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Material de matemàtiques — Cerca</title>
+<title>Material de matemàtiques per a l'ESO · Biblioteca digital</title>
+<meta name="description" content="Activitats, dossiers i proves de matemàtiques de l'ESO, per tema i per curs.">
+<link rel="stylesheet" href="common.css">
 <style>
-  /* ── Design tokens ──────────────────────────────────────────────── */
-  :root {
-    --bg:        #f5f5f7;
-    --surface:   #ffffff;
-    --surface-2: #fafafa;
-    --surface-3: #f0f0f3;
-    --text:      #1d1d1f;
-    --text-2:    #6e6e73;
-    --text-3:    #aeaeb2;
-    --accent:    #0071e3;
-    --accent-soft: rgba(0,113,227,.10);
-    --green:     #34c759;
-    --amber:     #ff9f0a;
-    --purple:    #bf5af2;
-    --red:       #ff3b30;
-    --divider:   rgba(0,0,0,.07);
-    --divider-2: rgba(0,0,0,.04);
-    --radius:    14px;
-    --radius-sm: 8px;
-    --radius-xs: 5px;
-    --sh:        0 1px 2px rgba(0,0,0,.04), 0 2px 8px rgba(0,0,0,.05);
-    --sh-md:     0 4px 16px rgba(0,0,0,.07), 0 2px 6px rgba(0,0,0,.04);
-    --sh-lg:     0 16px 48px rgba(0,0,0,.10), 0 4px 12px rgba(0,0,0,.06);
-    --ease:      cubic-bezier(.4,0,.2,1);
-    --spring:    cubic-bezier(.34,1.56,.64,1);
-    --mono:      ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace;
-  }
+/* ─── Cercador i curs: sempre a dalt ──────────────────────────────── */
+.dalt{display:flex;flex-wrap:wrap;align-items:center;gap:14px 24px;margin-bottom:26px}
+.dalt .q{flex:1 1 340px}
+.dalt .camp{min-height:50px;padding:0 18px;border-radius:12px}
+.curs{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;font-size:14px;font-weight:600;color:var(--muted)}
+h1{font-size:25px;line-height:1.25;color:var(--navy)}
+h1:focus{outline:none}
+.sub{margin-top:4px;color:var(--muted)}
 
-  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+/* ─── Temes ───────────────────────────────────────────────────────── */
+.blocs{columns:3 300px;column-gap:18px;margin-top:18px}
+.bloc{break-inside:avoid;margin-bottom:18px;padding:14px 8px 10px;border:1px solid var(--line);border-top:3px solid var(--c);border-radius:12px;background:var(--card)}
+.bloc h2{padding:0 10px 6px;font-size:16px;color:var(--c)}
+.bloc ul{list-style:none}
+.bloc a{display:flex;justify-content:space-between;gap:12px;padding:6px 10px;border-radius:8px;color:var(--ink);text-decoration:none}
+.bloc a:hover{background:var(--hover);color:var(--navy)}
+.bloc a span{color:var(--hint);font-variant-numeric:tabular-nums}
+.portes{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:18px;margin-top:8px}
+.portes a{padding:16px 18px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--muted);text-decoration:none}
+.portes a:hover{border-color:var(--blue);background:var(--hover)}
+.portes b{display:block;margin-bottom:2px;font-size:16px;color:var(--navy)}
+.peu{margin-top:26px;font-size:13.5px;color:var(--muted)}
 
-  html, body {
-    height: 100%;
-    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
-    background: var(--bg);
-    color: var(--text);
-    -webkit-font-smoothing: antialiased;
-    font-size: 16px;
-    line-height: 1.45;
-  }
-
-  button { font: inherit; color: inherit; background: none; border: none; cursor: pointer; }
-  input, select { font: inherit; color: inherit; }
-  ul { list-style: none; }
-  a { color: var(--accent); text-decoration: none; }
-  a:hover { text-decoration: underline; }
-
-  /* ── Topbar ─────────────────────────────────────────────────────── */
-  .topbar {
-    position: sticky; top: 0; z-index: 50;
-    display: grid;
-    grid-template-columns: 196px 1fr auto;  /* rail · search · recents */
-    align-items: center;
-    gap: 16px;
-    padding: 10px 20px;
-    background: rgba(255,255,255,.88);
-    backdrop-filter: saturate(180%) blur(20px);
-    -webkit-backdrop-filter: saturate(180%) blur(20px);
-    border-bottom: 1px solid var(--divider);
-  }
-  .search-wrap {
-    position: relative;
-    max-width: 560px;
-    width: 100%;
-    justify-self: start;
-  }
-  .search-wrap svg {
-    position: absolute; left: 12px; top: 50%; transform: translateY(-50%);
-    width: 14px; height: 14px; color: var(--text-3); pointer-events: none;
-  }
-  #search {
-    width: 100%;
-    padding: 8px 12px 8px 34px;
-    background: var(--surface-3);
-    border: 1px solid transparent;
-    border-radius: 980px;
-    transition: background .15s, border-color .15s, box-shadow .15s;
-  }
-  #search:focus {
-    outline: none;
-    background: var(--surface);
-    border-color: var(--accent);
-    box-shadow: 0 0 0 4px var(--accent-soft);
-  }
-
-  /* ── Recents ────────────────────────────────────────────────────── */
-  .recents-wrap { position: relative; justify-self: end; }
-  .recents-btn {
-    display: inline-flex; align-items: center; gap: 6px;
-    padding: 8px 14px;
-    border-radius: 980px;
-    font-size: 13px;
-    font-weight: 600;
-    color: var(--text-2);
-    background: var(--surface-3);
-    border: 1px solid transparent;
-    transition: background .12s, color .12s, border-color .12s;
-    white-space: nowrap;
-  }
-  .recents-btn svg { width: 15px; height: 15px; }
-  .recents-btn.icon-only { gap: 0; padding: 8px; width: 38px; height: 38px; justify-content: center; }
-  .recents-btn.icon-only svg { width: 17px; height: 17px; }
-  .recents-btn:hover { background: rgba(0,113,227,.18); color: var(--text); box-shadow: inset 0 0 0 2px #000; border-color: transparent; }
-  .recents-wrap.is-open .recents-btn {
-    background: var(--surface);
-    border-color: var(--accent);
-    color: var(--text);
-  }
-
-  .recents-menu {
-    position: absolute;
-    top: calc(100% + 8px);
-    right: 0;
-    width: 340px;
-    max-width: 90vw;
-    max-height: min(440px, 70vh);
-    overflow-y: auto;
-    background: var(--surface);
-    border: 1px solid var(--divider);
-    border-radius: var(--radius);
-    box-shadow: var(--sh-md);
-    padding: 6px;
-    z-index: 60;
-    animation: fade-up .18s var(--ease);
-  }
-  .recents-menu[hidden] { display: none; }
-  .recents-menu .rec-head {
-    display: flex; align-items: center; justify-content: space-between;
-    padding: 6px 8px 8px;
-    font-size: 10px; font-weight: 700;
-    letter-spacing: .06em; text-transform: uppercase;
-    color: var(--text-3);
-  }
-  .recents-menu .rec-clear {
-    font-size: 11px; font-weight: 600;
-    color: var(--text-3);
-    text-transform: none; letter-spacing: 0;
-    padding: 2px 6px; border-radius: 6px;
-  }
-  .recents-menu .rec-clear:hover { color: var(--red); background: var(--surface-2); }
-  .recents-menu .rec-item {
-    display: flex; align-items: center; gap: 10px;
-    width: 100%;
-    padding: 8px 8px;
-    border-radius: var(--radius-sm);
-    text-align: left;
-    transition: background .12s;
-    cursor: pointer;
-  }
-  .recents-menu .rec-item:hover { background: var(--surface-3); }
-  .recents-menu .rec-icon {
-    flex-shrink: 0;
-    width: 28px; height: 28px;
-    border-radius: 6px;
-    display: inline-flex; align-items: center; justify-content: center;
-    font-size: 9px; font-weight: 700;
-  }
-  .recents-menu .rec-icon[data-format=pdf] { color: #c0392b; background: rgba(192,57,43,.08); }
-  .recents-menu .rec-icon[data-format=doc] { color: #2563eb; background: rgba(37,99,235,.08); }
-  .recents-menu .rec-body { flex: 1; min-width: 0; }
-  .recents-menu .rec-title {
-    font-size: 12.5px; font-weight: 500; color: var(--text);
-    overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
-  }
-  .recents-menu .rec-when { font-size: 10.5px; color: var(--text-3); margin-top: 1px; }
-  .recents-menu .rec-empty {
-    padding: 18px 12px; text-align: center;
-    font-size: 12.5px; color: var(--text-3); line-height: 1.5;
-  }
-
-  /* ── Layout ─────────────────────────────────────────────────────── */
-  .layout {
-    display: grid;
-    grid-template-columns: 224px 1fr 0;
-    height: calc(100vh - 57px);
-    height: calc(100dvh - 57px);
-    transition: grid-template-columns .25s var(--ease);
-  }
-  .layout.has-preview {
-    grid-template-columns: 224px minmax(380px, 1fr) minmax(420px, 620px);
-  }
-
-  /* ── Filter rail ────────────────────────────────────────────────── */
-  .filter-rail {
-    border-right: 1px solid var(--divider);
-    overflow-y: auto;
-    padding: 10px 14px 80px;
-    background: var(--surface-2);
-  }
-  .filter-rail h3 {
-    font-size: 9.68px;
-    font-weight: 700;
-    letter-spacing: .06em;
-    text-transform: uppercase;
-    color: var(--text-3);
-    margin: 14px 4px 8px;
-  }
-  .filter-rail h3:first-child { margin-top: 4px; }
-
-  /* Mode toggle (Bàsic / Avançat) */
-  .mode-toggle {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    background: var(--surface-3);
-    border-radius: 980px;
-    padding: 3px;
-    margin-bottom: 4px;
-  }
-  .mode-toggle button {
-    padding: 6px 10px;
-    border-radius: 980px;
-    font-size: 13px;
-    font-weight: 600;
-    color: var(--text-2);
-    transition: background .15s, color .15s, box-shadow .15s;
-  }
-  .mode-toggle button.active {
-    background: var(--surface);
-    color: var(--text);
-    box-shadow: var(--sh);
-  }
-  .mode-toggle button:hover {
-    background: rgba(0,113,227,.18);
-    color: var(--text);
-    box-shadow: inset 0 0 0 2px #000;
-  }
-
-  .mode-hint {
-    margin: 8px 4px 0;
-    padding: 8px 10px;
-    background: var(--accent-soft);
-    color: var(--accent);
-    border-radius: var(--radius-sm);
-    font-size: 9.68px;
-    line-height: 1.4;
-  }
-
-  /* Activity blocks (advanced mode only) */
-  .filter-block {
-    padding: 4px 0 6px;
-  }
-  .filter-block + .filter-block {
-    border-top: 1px solid var(--divider-2);
-    margin-top: 4px;
-  }
-  .filter-block-label {
-    font-size: 8.8px;
-    font-weight: 700;
-    letter-spacing: .06em;
-    text-transform: uppercase;
-    color: var(--text-3);
-    padding: 6px 10px 4px;
-  }
-
-  .filter-group {
-    background: var(--surface);
-    border-radius: var(--radius);
-    padding: 3.2px 6px;
-    margin-bottom: 6.4px;
-    box-shadow: var(--sh);
-  }
-  .filter-group summary {
-    list-style: none;
-    cursor: pointer;
-    display: flex; align-items: center; gap: 6px;
-    padding: 4.8px 10px;
-    border-radius: var(--radius-sm);
-    font-weight: 600;
-    font-size: 13.2px;
-    user-select: none;
-    border: 1px solid transparent;
-  }
-  .filter-group summary::-webkit-details-marker { display: none; }
-  .filter-group summary:hover {
-    background: #e2e2e7;
-    border-color: #1d1d1f;
-  }
-  .filter-group .group-label { flex: 1; }
-  .filter-group .group-count {
-    font-size: 8.8px;
-    font-weight: 700;
-    color: var(--accent);
-    background: var(--accent-soft);
-    padding: 2px 7px;
-    border-radius: 980px;
-    min-width: 18px;
-    text-align: center;
-  }
-  .filter-group .group-count:empty { display: none; }
-  .filter-group .group-caret {
-    width: 10px; height: 10px;
-    color: var(--text-3);
-    transition: transform .15s;
-  }
-  .filter-group[open] .group-caret { transform: rotate(90deg); }
-
-  .filter-list { padding: 1.6px 4px 4.8px; }
-  .filter-item {
-    display: flex; align-items: center; gap: 8px;
-    padding: 3.2px 8px;
-    border-radius: var(--radius-xs);
-    cursor: pointer;
-    font-size: 13.2px;
-    transition: background .12s, border-color .12s;
-    border: 1px solid transparent;
-  }
-  .filter-item:hover {
-    background: #e2e2e7;
-    border-color: #1d1d1f;
-  }
-  .filter-item input[type=checkbox] {
-    width: 14px; height: 14px;
-    accent-color: var(--accent);
-    cursor: pointer;
-    flex-shrink: 0;
-  }
-  .filter-item .fi-label { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-  .filter-item .fi-count {
-    font-size: 9.68px;
-    color: var(--text-3);
-    font-variant-numeric: tabular-nums;
-  }
-  .filter-item.is-zero { opacity: .4; }
-  .filter-item.is-zero:hover { opacity: .7; }
-
-  .filter-rail .clear-all {
-    width: 100%;
-    margin-top: 10px;
-    padding: 9px;
-    border-radius: var(--radius-sm);
-    font-size: 10.56px; font-weight: 600;
-    color: var(--text-2);
-    background: var(--surface);
-    box-shadow: var(--sh);
-    transition: background .15s, color .15s;
-  }
-  .filter-rail .clear-all:hover { background: var(--red); color: #fff; }
-  .filter-rail .clear-all:disabled { opacity: .4; cursor: default; background: var(--surface); color: var(--text-3); }
-
-  /* ── Results ────────────────────────────────────────────────────── */
-  .results-wrap {
-    overflow-y: auto;
-    padding: 16px 22px 60px;
-  }
-  .chip-row {
-    display: flex; flex-wrap: wrap; gap: 6px;
-    margin-bottom: 10px;
-    min-height: 0;
-  }
-  .chip-row:empty { margin-bottom: 0; }
-  .chip {
-    display: inline-flex; align-items: center; gap: 5px;
-    padding: 4px 6px 4px 10px;
-    background: var(--surface);
-    border: 1px solid var(--divider);
-    border-radius: 980px;
-    font-size: 11px;
-    color: var(--text-2);
-    box-shadow: var(--sh);
-  }
-  .chip .chip-x {
-    width: 16px; height: 16px;
-    border-radius: 50%;
-    display: inline-flex; align-items: center; justify-content: center;
-    color: var(--text-3);
-    transition: background .12s, color .12s;
-  }
-  .chip .chip-x:hover { background: var(--red); color: #fff; }
-  .chip .chip-x svg { width: 8px; height: 8px; }
-  .chip.chip-query { color: var(--accent); }
-  /* E1: copiar l'enllaç de la cerca actual */
-  .chip-share {
-    display: inline-flex; align-items: center; gap: 5px;
-    padding: 4px 10px;
-    border: 1px dashed var(--accent);
-    border-radius: 980px;
-    font-size: 11px; font-weight: 600;
-    color: var(--accent);
-    background: transparent;
-    cursor: pointer;
-    transition: background .12s, color .12s;
-  }
-  .chip-share:hover, .chip-share:focus-visible { background: var(--accent); color: #fff; }
-  .chip-share svg { width: 11px; height: 11px; }
-
-  .results {
-    display: flex; flex-direction: column;
-    gap: 7px;
-    align-items: start;
-  }
-  /* When the preview drawer is open, cards fill the (now narrow) results column */
-  .layout.has-preview .results { align-items: stretch; }
-  .layout.has-preview .card { width: 100%; }
-  .layout.has-preview .card-title {
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-  }
-
-  /* ── Card ───────────────────────────────────────────────────────── */
-  .card {
-    display: grid;
-    grid-template-columns: 22px 32px 1fr auto;
-    align-items: center;
-    gap: 12px;
-    padding: 11px 14px;
-    width: max-content;
-    min-width: 320px;
-    background: var(--surface);
-    border: 1px solid var(--divider);
-    border-radius: var(--radius-sm);
-    box-shadow: inset 3px 0 0 transparent;
-    transition:
-      box-shadow .18s var(--ease),
-      transform  .18s var(--ease),
-      background .18s var(--ease),
-      border-color .18s var(--ease);
-    animation: fade-up .25s var(--ease) both;
-    cursor: pointer;
-  }
-  @keyframes fade-up {
-    from { opacity: 0; transform: translateY(6px); }
-    to   { opacity: 1; transform: translateY(0); }
-  }
-  /* Re-render sense animació d'entrada (p. ex. en re-ordenar per estrelles). */
-  .results.no-anim .card { animation: none; }
-  .card.is-open {
-    border-color: var(--accent);
-    background: var(--accent-soft);
-  }
-
-  .card:hover { box-shadow: inset 6px 0 0 #000; transform: translateX(2px); }
-
-  /* ── Estrelles de puntuació (columna esquerra de la targeta) ────── */
-  .card-stars {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 1px;
-    margin-right: -4px;
-  }
-  .star-btn {
-    display: inline-flex; align-items: center; justify-content: center;
-    width: 18px; height: 18px;
-    padding: 0;
-    border: none; background: none; cursor: pointer;
-    color: var(--text-3);
-    border-radius: 4px;
-    transition: color .12s, transform .1s;
-  }
-  .star-btn svg {
-    width: 15px; height: 15px;
-    fill: none;
-    stroke: currentColor; stroke-width: 1.6;
-    stroke-linejoin: round;
-  }
-  .star-btn.is-on { color: #f5a623; }
-  .star-btn.is-on svg { fill: #f5a623; stroke: #f5a623; }
-  .star-btn:hover { color: #f5a623; }
-  .star-btn:active { transform: scale(.85); }
-  .star-btn:focus-visible {
-    outline: none;
-    box-shadow: 0 0 0 2px var(--accent-soft);
-  }
-
-  .card .card-icon {
-    width: 30px; height: 36px;
-    border-radius: 4px;
-    background: linear-gradient(135deg, rgba(0,113,227,.10), transparent);
-    display: flex; align-items: center; justify-content: center;
-    font-family: var(--mono); font-size: 9px; font-weight: 700;
-    letter-spacing: .04em;
-    flex-shrink: 0;
-  }
-  .card[data-format=pdf]  .card-icon { color: #c0392b; background: rgba(192,57,43,.08); }
-  .card[data-format=doc]  .card-icon { color: #2563eb; background: rgba(37,99,235,.08); }
-
-  .card-main { min-width: 0; }
-  .card-title {
-    font-size: 15.5px;
-    font-weight: 600;
-    color: var(--text);
-    line-height: 1.35;
-    margin-bottom: 4px;
-  }
-  .card-meta {
-    display: flex; align-items: center; flex-wrap: wrap;
-    gap: 4px 6px;
-    font-size: 12.5px;
-    color: var(--text-2);
-  }
-
-  .pill {
-    display: inline-flex; align-items: center;
-    padding: 1px 7px;
-    border-radius: 980px;
-    font-size: 11.5px;
-    font-weight: 600;
-    letter-spacing: .01em;
-    line-height: 1.6;
-    white-space: nowrap;
-    background: var(--surface-3);
-    color: var(--text-2);
-  }
-
-  .card-actions {
-    display: none;
-    gap: 6px;
-  }
-  .card.is-open .card-actions { display: flex; }
-  .card-actions .btn-act {
-    padding: 7px 12px;
-    border-radius: 980px;
-    font-size: 12px;
-    font-weight: 600;
-    border: 1px solid var(--divider);
-    background: var(--surface);
-    color: var(--text);
-    transition: background .12s, border-color .12s, transform .12s;
-  }
-  .card-actions .btn-act:hover { background: var(--surface-3); }
-  .card-actions .btn-act.btn-prim {
-    background: var(--accent);
-    color: #fff;
-    border-color: var(--accent);
-  }
-  .card-actions .btn-act.btn-prim:hover { background: #0064cc; }
-  .card-actions .btn-act:active { transform: scale(.96); }
-
-  /* Empty / loading / error */
-  .state-empty, .state-loading, .state-error {
-    text-align: center;
-    padding: 60px 20px;
-    color: var(--text-2);
-  }
-  .state-empty .se-icon { font-size: 32px; margin-bottom: 12px; opacity: .5; }
-  .state-empty p { margin: 4px 0; }
-  .state-empty button { margin-top: 14px; padding: 8px 16px; border-radius: 980px; background: var(--accent); color: #fff; font-size: 13px; font-weight: 600; }
-  .state-error { color: var(--red); }
-  .state-error code { font-family: var(--mono); font-size: 12px; padding: 2px 6px; background: var(--surface-3); border-radius: 4px; color: var(--text); }
-
-  .skel {
-    height: 60px;
-    background: linear-gradient(90deg, var(--surface-2) 0%, var(--surface-3) 50%, var(--surface-2) 100%);
-    background-size: 200% 100%;
-    border-radius: var(--radius-sm);
-    animation: shimmer 1.4s ease-in-out infinite;
-    margin-bottom: 6px;
-  }
-  @keyframes shimmer {
-    0%   { background-position: 200% 0; }
-    100% { background-position: -200% 0; }
-  }
-
-  /* ── Preview drawer ─────────────────────────────────────────────── */
-  .preview-drawer {
-    border-left: 1px solid var(--divider);
-    background: var(--surface);
-    display: flex;
-    flex-direction: column;
-    overflow: hidden;
-  }
-  .preview-drawer[hidden] { display: none; }
-
-  .preview-head {
-    display: flex; align-items: center; gap: 8px;
-    padding: 10px 14px;
-    border-bottom: 1px solid var(--divider);
-    flex-shrink: 0;
-  }
-  .preview-head .pv-title {
-    flex: 1;
-    font-size: 13px;
-    font-weight: 600;
-    color: var(--text);
-    line-height: 1.3;
-    overflow: hidden;
-    display: -webkit-box;
-    -webkit-line-clamp: 2;
-    -webkit-box-orient: vertical;
-  }
-  .preview-head .pv-close {
-    width: 28px; height: 28px;
-    border-radius: 50%;
-    background: var(--surface-3);
-    display: inline-flex; align-items: center; justify-content: center;
-    color: var(--text-2);
-    transition: background .12s;
-    flex-shrink: 0;
-  }
-  .preview-head .pv-close:hover { background: var(--red); color: #fff; }
-  .preview-head .pv-close svg { width: 12px; height: 12px; }
-
-  .preview-body { flex: 1; overflow: hidden; min-height: 0; position: relative; }
-  .preview-body iframe { width: 100%; height: 100%; border: none; display: block; }
-
-  /* ── Footer ─────────────────────────────────────────────────────── */
-  .footer-note {
-    position: fixed; left: 0; bottom: 0;
-    padding: 6px 14px;
-    font-size: 10px; color: var(--text-3);
-    pointer-events: none;
-  }
-  .footer-note a { color: var(--text-3); pointer-events: auto; }
-
-  /* ── Top-right cluster (Configuració + Recents) ─────────────────── */
-  .topbar-right { justify-self: end; display: flex; align-items: center; gap: 10px; }
-
-  /* Standalone topbar links (Repositori, Filtrar CB) — same pill as the dropdowns */
-  .link-btn {
-    display: inline-flex; align-items: center; gap: 6px;
-    padding: 8px 14px;
-    border-radius: 980px;
-    font-size: 13px; font-weight: 600;
-    color: var(--text-2);
-    background: var(--surface-3);
-    border: 1px solid transparent;
-    text-decoration: none;
-    transition: background .12s, color .12s, box-shadow .12s;
-    white-space: nowrap;
-  }
-  .link-btn svg { width: 15px; height: 15px; }
-
-  .config-wrap { position: relative; }
-  .config-btn {
-    display: inline-flex; align-items: center; gap: 6px;
-    padding: 8px 14px;
-    border-radius: 980px;
-    font-size: 13px; font-weight: 600;
-    color: var(--text-2);
-    background: var(--surface-3);
-    border: 1px solid transparent;
-    transition: background .12s, color .12s, border-color .12s;
-    white-space: nowrap;
-  }
-  .config-btn svg { width: 15px; height: 15px; }
-  .config-btn:hover { background: rgba(0,113,227,.18); color: var(--text); box-shadow: inset 0 0 0 2px #000; border-color: transparent; }
-  .link-btn:hover   { background: rgba(0,113,227,.18); color: var(--text); box-shadow: inset 0 0 0 2px #000; text-decoration: none; }
-  .config-wrap.is-open .config-btn {
-    background: var(--surface);
-    border-color: var(--accent);
-    color: var(--text);
-  }
-
-  .config-menu {
-    position: absolute;
-    top: calc(100% + 8px);
-    left: 0;
-    width: 280px; max-width: 90vw;
-    background: var(--surface);
-    border: 1px solid var(--divider);
-    border-radius: var(--radius);
-    box-shadow: var(--sh-md);
-    padding: 6px;
-    z-index: 60;
-    animation: fade-up .18s var(--ease);
-  }
-  .config-menu[hidden] { display: none; }
-  .config-item {
-    display: flex; align-items: center; gap: 11px;
-    padding: 9px 10px;
-    border-radius: var(--radius-sm);
-    font-size: 13px; font-weight: 500;
-    color: var(--text);
-    text-decoration: none;
-  }
-  .config-item:hover { background: var(--surface-3); text-decoration: none; }
-  .config-item svg { width: 16px; height: 16px; color: var(--text-2); flex-shrink: 0; }
-  .config-item.cfg-ai { color: var(--accent); font-weight: 600; }
-  .config-item.cfg-ai svg { color: var(--accent); }
-  .cfg-sep { height: 1px; background: var(--divider); margin: 5px 8px; }
-
-  /* ── Site title (replaces the old Continguts menu) ──────────────── */
-  .site-title {
-    font-family: Georgia, 'Times New Roman', 'Iowan Old Style', serif;
-    font-size: 15.4px;          /* +10% respecte els 14px previs */
-    font-weight: 700;
-    line-height: 1.05;
-    color: var(--accent);
-    letter-spacing: -.005em;
-    white-space: nowrap;
-    user-select: none;
-  }
-
-  /* ── Pristine hint state (no filter, no search) ─────────────────── */
-  .results > .state-hint { align-self: stretch; width: 100%; }
-  .state-hint {
-    position: relative;
-    min-height: min(62vh, 480px);
-    padding: 6px 0;
-  }
-  .hint-bubble {
-    position: absolute;
-    display: inline-flex; align-items: flex-start;
-    gap: 11px;
-    max-width: 300px;
-    padding: 13px 17px;
-    background: var(--surface);
-    border: 1px solid var(--divider);
-    border-radius: var(--radius);
-    box-shadow: var(--sh-md);
-    font-size: 13.5px; font-weight: 500;
-    color: var(--text);
-    line-height: 1.4;
-  }
-  .hint-bubble .hint-arrow {
-    flex-shrink: 0;
-    width: 22px; height: 22px;
-    color: var(--accent);
-    margin-top: 1px;
-  }
-  .hint-bubble--search  { top: 6px;  left: 2px; }
-  .hint-bubble--filters { top: 104px; left: 2px; }
-  .hint-bubble--search  .hint-arrow { animation: nudge-up 1s var(--ease) infinite; }
-  .hint-bubble--filters .hint-arrow { animation: nudge-left 1s var(--ease) infinite; }
-  @keyframes nudge-up   { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-5px); } }
-  @keyframes nudge-left { 0%,100% { transform: translateX(0); } 50% { transform: translateX(-5px); } }
-  @media (prefers-reduced-motion: reduce) {
-    .hint-bubble .hint-arrow { animation: none; }
-  }
-
-  /* ── Small screens (best-effort, not optimized) ─────────────────── */
-  @media (max-width: 900px) {
-    .topbar { grid-template-columns: 1fr auto; }
-    .layout, .layout.has-preview {
-      grid-template-columns: 1fr;
-      height: auto;
-    }
-    .filter-rail { display: none; }
-    .preview-drawer { display: none !important; }
-  }
-
-  /* A2 — Anell de focus coherent (:focus-visible) */
-  button:focus-visible,
-  a:focus-visible,
-  input:focus-visible,
-  summary:focus-visible,
-  [role="button"]:focus-visible {
-    outline: none;
-    box-shadow: 0 0 0 4px var(--accent-soft);
-  }
-  /* A1: les targetes reutilitzen l'efecte d'hover + anell */
-  .card:focus-visible {
-    outline: none;
-    box-shadow: inset 6px 0 0 #000, 0 0 0 3px var(--accent-soft);
-  }
+/* ─── Llista ──────────────────────────────────────────────────────── */
+.torna{display:inline-block;margin-bottom:8px;font-weight:600;text-decoration:none}
+.torna:hover{text-decoration:underline}
+.capllista{display:flex;flex-wrap:wrap;align-items:flex-end;gap:10px 24px;margin-bottom:16px}
+.capllista>div:first-child{flex:1 1 300px}
+.capllista .accions{display:flex;flex-wrap:wrap;gap:8px}
+.filtres{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;align-items:end;margin-bottom:18px;padding:14px 16px;border:1px solid var(--line);border-radius:12px;background:var(--card)}
+.llista{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:14px;list-style:none}
+.fitxa{position:relative;display:flex}
+.fitxa .obre{flex:1;display:flex;flex-direction:column;gap:5px;min-width:0;padding:14px 16px 12px;border:1px solid var(--line);border-radius:12px;background:var(--card);text-align:left}
+.fitxa .obre:hover{border-color:var(--blue);background:var(--hover)}
+.fitxa b{padding-right:32px;font-size:16px;line-height:1.3;color:var(--navy);overflow-wrap:anywhere}
+.fitxa .que{font-size:13.5px;font-weight:600;color:var(--muted)}
+.fitxa .nota{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden;font-size:14px;color:var(--ink)}
+.fitxa .peuet{margin-top:auto;padding-top:4px;font-size:13.5px;color:var(--hint)}
+.fitxa .estrella{position:absolute;top:6px;right:6px}
+.altres{margin-top:28px}
+.altres summary{margin-bottom:14px;font-weight:600;color:var(--blue);cursor:pointer}
+@media(max-width:700px){.dalt .q{flex-basis:100%}.seg button{padding:0 10px}h1{font-size:22px}}
 </style>
 </head>
 <body>
+<header id="cap" data-pagina="materials"></header>
+<script src="common.js"></script>
 
-<header class="topbar">
-  <div class="mode-toggle" id="mode-toggle" aria-label="Mode de filtres">
-    <button id="mode-basic"    aria-pressed="true">Bàsic</button>
-    <button id="mode-advanced" aria-pressed="false">Avançat</button>
+<main class="full">
+  <div class="dalt">
+    <div class="q"><label class="sr" for="q">Cerca material</label>
+      <input class="camp" type="search" id="q" placeholder="Què busques? Equacions, Pitàgores…" autocomplete="off" spellcheck="false"></div>
+    <div class="curs"><span id="cursLab">Els meus alumnes fan</span>
+      <div class="seg" id="curs" role="group" aria-labelledby="cursLab"></div></div>
   </div>
-  <div class="search-wrap">
-    <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
-      <circle cx="7" cy="7" r="5"/><path d="M11 11l3 3"/>
-    </svg>
-    <input id="search" type="search" placeholder="Cerca…" autocomplete="off" spellcheck="false">
-  </div>
-  <div class="topbar-right">
-    <div class="site-title" aria-label="Biblioteca digital">Biblioteca<br>digital</div>
-    <a class="link-btn" id="florence-cb-btn" target="_blank" rel="noopener" href="florence-cb.html" title="Mapa Florence → Competències Bàsiques">
-      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="4" cy="4" r="2"/><circle cx="12" cy="5.5" r="1.6"/><circle cx="6.5" cy="12.5" r="1.6"/><path d="M5.7 5.4l5 0.6M5.3 5.9l1 5"/></svg>
-      <span>Florence CB</span>
-    </a>
-    <a class="link-btn" id="cb-btn" target="_blank" rel="noopener" href="https://m.step-quiz.net/banc-cb" title="Filtra les proves CB i exporta'n un PDF">
-      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="2.5" width="11" height="11" rx="1.5"/><path d="M2.5 6h11M6 6v7.5"/></svg>
-      <span>CB</span>
-    </a>
-    <div class="config-wrap" id="config-wrap">
-      <button class="config-btn" id="config-btn" aria-haspopup="true" aria-expanded="false" title="Edició del catàleg">
-        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M10.6 2.6l2.8 2.8M11.8 1.4a1.4 1.4 0 0 1 2 2L5 12.2 1.6 13l.8-3.4z"/></svg>
-        <span>Edició</span>
-      </button>
-      <div class="config-menu" id="config-menu" role="menu" hidden>
-        <a class="config-item" role="menuitem" target="_blank" rel="noopener" href="afegir-material.html">
-          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M8 3.5v9M3.5 8h9"/></svg>
-          <span>Afegir i catalogar material</span>
-        </a>
-        <a class="config-item cfg-ai" role="menuitem" target="_blank" rel="noopener" href="extreu-json.html">
-          <svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 1.5l1.4 3.4 3.6.3-2.7 2.3.8 3.5L8 12.9l-3.1 1.8.8-3.5L3 8.9l3.6-.3z"/></svg>
-          <span>Catalogar material amb IA</span>
-        </a>
-        <a class="config-item" role="menuitem" target="_blank" rel="noopener" href="eliminar-curs.html">
-          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3.5l3.5 3.5-5.5 5.5H3.5v-3.5z"/><path d="M7.5 5l3.5 3.5"/></svg>
-          <span>Eliminar text d'un curs concret</span>
-        </a>
-      </div>
-    </div>
-    <a class="link-btn" id="repo-btn" target="_blank" rel="noopener" href="https://drive.google.com/drive/folders/1jTYNRPJrR9ToTuDkYNahEtZaOrUp-wQg?usp=drive_link" title="Obre el repositori">
-      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M1.8 4.2A1.2 1.2 0 0 1 3 3h3l1.5 1.6H13a1.2 1.2 0 0 1 1.2 1.2v6A1.2 1.2 0 0 1 13 13H3a1.2 1.2 0 0 1-1.2-1.2z"/></svg>
-      <span>Drive ↗</span>
-    </a>
-    <div class="recents-wrap" id="recents-wrap">
-      <button class="recents-btn icon-only" id="recents-btn" aria-haspopup="true" aria-expanded="false" aria-label="Recents" title="Documents oberts recentment">
-        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-          <circle cx="8" cy="8" r="6.5"/><path d="M8 4.5V8l2.5 1.5"/>
-        </svg>
-      </button>
-      <div class="recents-menu" id="recents-menu" hidden></div>
-    </div>
-  </div>
-</header>
-
-<main class="layout" id="layout">
-  <aside class="filter-rail" id="filter-rail" aria-label="Filtres"></aside>
-
-  <section class="results-wrap">
-    <div class="chip-row" id="chip-row" aria-live="polite"></div>
-    <ul class="results" id="results"></ul>
-  </section>
-
-  <aside class="preview-drawer" id="preview-drawer" hidden></aside>
+  <div id="vista"><p class="sub">Carregant el catàleg…</p></div>
 </main>
 
-<script src="common.js"></script>
+<script src="materials.js"></script>
 <script>
-/* ═══════════════════════════════════════════════════════════════════
-   Material finder — vanilla JS, no dependencies.
-   ═══════════════════════════════════════════════════════════════════ */
-
-/* ─── CONFIG ────────────────────────────────────────────────────── */
-const MANIFEST_URL = 'manifest.json';
-
-/* ─── STATE ─────────────────────────────────────────────────────── */
-const state = {
-  manifest: null,
-  vocabLabels: {},
-  query: '',
-  filters: {},                  // { groupKey: Set([values]) }
-  openId: null,                 // card actualment expandida amb les dues accions
-  previewing: false,            // si el panell lateral està obert mostrant l'iframe
-  filterCollapsed: { format: true, type: true },
-  uiMode: 'basic',              // 'basic' | 'advanced' — persistit a localStorage
-};
-FILTER_GROUPS.forEach(g => state.filters[g.key] = new Set());
-
-/* ─── DOM REFS ──────────────────────────────────────────────────── */
 const $ = id => document.getElementById(id);
-const els = {
-  layout:        $('layout'),
-  filterRail:    $('filter-rail'),
-  chipRow:       $('chip-row'),
-  results:       $('results'),
-  preview:       $('preview-drawer'),
-  search:        $('search'),
-  recentsWrap:   $('recents-wrap'),
-  recentsBtn:    $('recents-btn'),
-  recentsMenu:   $('recents-menu'),
-  configWrap:    $('config-wrap'),
-  configBtn:     $('config-btn'),
-  configMenu:    $('config-menu'),
-};
 
-/* ─── RATINGS / ESTRELLES (localStorage) ────────────────────────────
-   Cada document desa una puntuació 0–2 al navegador d'aquest usuari.
-   { id: 1 } o { id: 2 }. Sense entrada = 0 punts.                    */
-const RATINGS_KEY = 'material:ratings';
+/* ═══ ESTAT ═══════════════════════════════════════════════════════════
+   Tot el que es veu surt de l'adreça: ?q=&course=&activity=&type=&origin=
+   &format=&math_sense= (llistes separades per comes), &preferits=1, &tot=1
+   i &open=<id de la fitxa oberta>. Sense res, es veuen els temes. */
+const CAMPS = { activity: 'activities', type: 'type', origin: 'origin', format: 'format', math_sense: 'math_sense' };
+let est = {};
+let mesFiltres = false;
 
-function getRatings() {
-  try {
-    const raw = localStorage.getItem(RATINGS_KEY);
-    if (!raw) return {};
-    const obj = JSON.parse(raw);
-    return (obj && typeof obj === 'object') ? obj : {};
-  } catch (e) { return {}; }
+function estatDe(cerca) {
+  const p = new URLSearchParams(cerca), e = { q: p.get('q') || '', preferits: p.has('preferits'), tot: p.has('tot') };
+  for (const k in CAMPS) e[k] = (p.get(k) || '').split(',').filter(Boolean);
+  const deLAdreca = (p.get('course') || '').split(',').filter(c => CURSOS[c]);
+  e.course = p.has('course') ? deLAdreca : [cursRecordat()].filter(Boolean);
+  return e;
+}
+function adreca(e, open) {
+  const p = new URLSearchParams();
+  if (e.q) p.set('q', e.q);
+  for (const k of ['course', ...Object.keys(CAMPS)]) if (e[k].length) p.set(k, e[k].join(','));
+  if (e.preferits) p.set('preferits', 1);
+  if (e.tot) p.set('tot', 1);
+  if (open) p.set('open', open);
+  const s = p.toString().replace(/%2C/g, ',');
+  return location.pathname + (s ? '?' + s : '');
+}
+const esPortada = e => !e.q && !e.preferits && !e.tot && !Object.keys(CAMPS).some(k => e[k].length);
+function ves(e, { push = false } = {}) {
+  est = e;
+  history[push ? 'pushState' : 'replaceState'](null, '', adreca(est));
+  pinta();
 }
 
-function getRating(id) {
-  const r = getRatings()[id];
-  return (r === 1 || r === 2) ? r : 0;
+/* ═══ CERCA ═══════════════════════════════════════════════════════════
+   Paraules senceres, en singular o en plural; mentre escrius, l'última pot
+   estar a mitges. Una lletra de diferència només s'accepta si no surt res. */
+const BUIDES = new Set('de d del dels la les el els l i a amb per en un una s'.split(' '));
+const EQUIVALENTS = { primer: ['1r'], segon: ['2n'], tercer: ['3r'], quart: ['4t'], mcm: ['divisibilitat'], mcd: ['divisibilitat'], minim: ['divisibilitat'],
+  maxim: ['divisibilitat'], comu: ['divisibilitat'], multiple: ['divisibilitat'] };
+const formes = w => w.length < 4 ? [w]
+  : [w, w.replace(/ions$/, 'io'), w.replace(/es$/, 'a'), w.replace(/es$/, 'e'), w.replace(/s$/, '')];
+
+function indexa() {
+  for (const f of cataleg.files) {
+    const parts = [f.title, [...(f.activities || []), f.type, f.origin, f.format, ...f.courses].map(etiqueta).join(' '), f.notes];
+    f._index = parts.map(t => {
+      const w = normalize(t).split(' ').filter(Boolean);
+      return { w, formes: new Set(w.flatMap(formes)) };
+    });
+  }
+}
+function aUnaLletra(a, b) {
+  if (Math.abs(a.length - b.length) > 1) return false;
+  let i = 0, j = a.length, k = b.length;
+  while (i < j && i < k && a[i] === b[i]) i++;
+  while (j > i && k > i && a[j - 1] === b[k - 1]) { j--; k--; }
+  return (j - i <= 1 && k - i <= 1) || (j - i === 2 && k - i === 2 && a[i] === b[i + 1] && a[i + 1] === b[i]);   // o dues de girades
+}
+/* Punts d'una paraula en una fitxa: 3 al títol (4 si hi comença), 2 a tema, tipus, curs o origen, 1 a la nota */
+function punts(f, paraula, ultima, aproximat) {
+  const buscades = [...formes(paraula), ...(EQUIVALENTS[paraula] || [])];
+  const i = f._index.findIndex(({ w, formes }) => buscades.some(x => formes.has(x))
+    || (ultima && paraula.length >= 3 && w.some(x => x.startsWith(paraula)))
+    || (aproximat && paraula.length >= 5 && w.some(x => aUnaLletra(paraula, x))));
+  return i < 0 ? 0 : i === 0 && formes(f._index[0].w[0]).includes(buscades[0]) ? 4 : 3 - i;
+}
+function cerca(files, q) {
+  const T = normalize(q).split(' ').filter(t => t && !BUIDES.has(t));
+  if (!T.length) return { files, aproximat: false };
+  for (const aproximat of [false, true]) {
+    const r = [];
+    for (const f of files) {
+      const p = T.map((t, k) => punts(f, t, k === T.length - 1, aproximat));
+      if (p.every(Boolean)) r.push([p.reduce((a, b) => a + b), f]);
+    }
+    if (r.length) return { files: r.sort((a, b) => b[0] - a[0]).map(x => x[1]), aproximat };
+  }
+  return { files: [], aproximat: false };
 }
 
-function setRating(id, value) {
-  if (!id) return;
-  const ratings = getRatings();
-  if (value === 1 || value === 2) ratings[id] = value;
-  else delete ratings[id];                              // 0 punts → treu l'entrada
-  try { localStorage.setItem(RATINGS_KEY, JSON.stringify(ratings)); } catch (e) {}
+/* ═══ FILTRE ══════════════════════════════════════════════════════════ */
+const compleix = (f, k) => !est[k].length || est[k].some(v => [].concat(f[CAMPS[k]] || []).includes(v));
+const delCurs = f => !est.course.length || est.course.some(c => esDelCurs(f, c));
+/* Els materials de tots els cursos que compleixen el que s'ha demanat. Si es cerca,
+   primer els que més s'hi assemblen. */
+function demanats() {
+  const pref = preferits.llegeix(), camps = Object.keys(CAMPS);
+  const base = cataleg.files.filter(f => camps.every(k => compleix(f, k)) && (!est.preferits || pref.has(f.id)));
+  return cerca(ordenaMaterials(base, est.activity), est.q);
 }
 
-/* Clic sobre una estrella: si ja és el valor actual, el desfà (torna a 0). */
-function toggleRating(id, starValue) {
-  const current = getRating(id);
-  setRating(id, current === starValue ? 0 : starValue);
+/* ═══ VISTES ══════════════════════════════════════════════════════════ */
+function pinta() {
+  const focus = document.activeElement && document.activeElement.id;
+  if ($('q').value.trim() !== est.q) $('q').value = est.q;
+  $('curs').innerHTML = [['', 'Tots'], ...Object.entries(CURSOS)].map(([c, nom]) =>
+    `<button type="button" id="curs-${c}" data-curs="${c}" aria-pressed="${c ? est.course.includes(c) : !est.course.length}">${nom}</button>`).join('');
+  $('vista').innerHTML = esPortada(est) ? vistaTemes() : vistaLlista();
+  if (focus && $(focus)) $(focus).focus();
+}
+const perA = () => est.course.length ? 'per a ' + enumera(est.course.map(c => CURSOS[c])) + " d'ESO" : "per a l'ESO";
+
+const COLORS = { aritmetica: 'numeric', algebra: 'algebraic', funcions: 'mesura', geometria: 'espacial', 'estadistica-probabilitat': 'estocastic' };
+function vistaTemes() {
+  const files = cataleg.files.filter(delCurs);
+  const fila = (nom, canvi, n) => n ? `<li><a href="${escHtml(adreca({ ...est, ...canvi }))}" data-ves>${nom} <span>${n}</span></a></li>` : '';
+  const bloc = (nom, color, files) => files ? `<section class="bloc" style="--c:var(--${color})"><h2>${nom}</h2><ul>${files}</ul></section>` : '';
+  const pref = preferits.llegeix();
+  return `<h1 tabindex="-1">Material de matemàtiques ${perA()}</h1>
+    <p class="sub">Tria un tema o escriu què busques.</p>
+    <div class="blocs">
+      ${cataleg.blocs.map(b => bloc(b.label, 's-' + COLORS[b.key], b.items.map(a =>
+        fila(etiqueta(a), { activity: [a] }, files.filter(f => (f.activities || []).includes(a)).length)).join(''))).join('')}
+      ${bloc('També hi trobaràs', 'navy', fila('Proves CB per practicar', { type: ['prova-cb'] }, files.filter(f => f.type === 'prova-cb').length)
+        + fila('Activitats focus: errors típics', { type: ['focus'] }, files.filter(f => f.type === 'focus').length)
+        + fila('Els meus preferits', { preferits: true }, files.filter(f => pref.has(f.id)).length)
+        + fila('Tot el material', { tot: true }, files.length))}
+    </div>
+    <div class="portes">
+      <a href="florence-cb.html"><b>Florence i CB</b>Tria un contingut del curs i tindràs una tasca per presentar-lo i preguntes CB per practicar-lo.</a>
+      <a href="banc-cb.html"><b>Banc CB</b>Les preguntes de les proves de competències bàsiques, per projectar-les o fer-ne un PDF.</a>
+    </div>
+    <p class="peu">Un web del departament de Matemàtiques. Els fitxers són al Drive: per obrir-los cal el compte del centre.</p>`;
 }
 
-/* Actualitza in situ les estrelles de la targeta amb aquest id, sense
-   reconstruir ni reordenar la llista. Reflecteix la puntuació desada. */
-function paintStars(id) {
-  const rating = getRating(id);
-  const stars = els.results.querySelectorAll(
-    `.star-btn[data-star-id="${CSS.escape(id)}"]`
-  );
-  stars.forEach(btn => {
-    const val = Number(btn.dataset.starVal);
-    const on = rating >= val;
-    btn.classList.toggle('is-on', on);
-    btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+function targeta(f, pref) {
+  const temes = (f.activities || []).map(etiqueta).join(' · ');
+  const nota = f.notes && normalize(f.notes) !== normalize(f.title) ? f.notes : temes;
+  return `<li class="fitxa"><button type="button" class="obre" data-obre="${escHtml(f.id)}">
+      <b>${escHtml(f.title)}</b><span class="que">${escHtml(queEs(f))}</span>
+      ${nota ? `<span class="nota">${escHtml(nota)}</span>` : ''}
+      <span class="peuet">${escHtml(majuscula(cursosDe(f)))} · ${escHtml(etiqueta(f.origin))}</span></button>
+    ${botoEstrella(f.id, pref.has(f.id))}</li>`;
+}
+function titolLlista() {
+  const e = est;
+  if (e.q) return `Resultats de «${escHtml(e.q)}»`;
+  if (e.activity.length) return escHtml(enumera(e.activity.map(etiqueta)));
+  if (e.preferits) return 'Els meus preferits';
+  if (e.type.length) return escHtml(enumera(e.type.map(etiqueta)));
+  return 'Tot el material';
+}
+function vistaLlista() {
+  const { files: tots, aproximat } = demanats(), pref = preferits.llegeix();
+  const meus = tots.filter(delCurs), altres = tots.filter(f => !delCurs(f));
+  const llista = l => `<ul class="llista">${l.map(f => targeta(f, pref)).join('')}</ul>`;
+  const filtrat = ['type', 'origin', 'format'].some(k => est[k].length && !(k === 'type' && !est.q && !est.activity.length));
+  let cos;
+  if (meus.length) cos = llista(meus);
+  else if (altres.length) cos = `<p class="avis">No n'hi ha cap ${perA()}, però sí per a altres cursos.</p>`;
+  else cos = `<p class="avis">${est.preferits ? "Encara no tens cap preferit. Toca l'estrella d'un material i el trobaràs aquí."
+    : 'No he trobat res. Prova amb una paraula més curta o tria un tema.'}</p>`;
+  return `<a class="torna" href="${escHtml(adreca({ ...estatDe(''), course: est.course }))}" data-ves>← Tots els temes</a>
+    <div class="capllista"><div><h1 tabindex="-1">${titolLlista()}</h1>
+        <p class="sub">${quants(meus.length, 'material', 'materials')} ${perA()}${aproximat ? ". No he trobat la paraula exacta: són els que més s'hi assemblen." : est.preferits ? '. Es desen en aquest navegador.' : ''}</p></div>
+      <div class="accions"><button type="button" class="btn" id="copia">Copia l'enllaç</button>
+        ${filtrat ? '' : `<button type="button" class="btn" id="mes" aria-expanded="${mesFiltres}">Més filtres</button>`}</div></div>
+    ${mesFiltres || filtrat ? filtres() : ''}
+    ${cos}
+    ${altres.length ? `<details class="altres"${meus.length ? '' : ' open'}><summary>${quants(altres.length, 'material', 'materials')} d'altres cursos</summary>${llista(altres)}</details>` : ''}`;
+}
+function filtres() {
+  const tria = (k, nom) => {
+    const n = {};
+    cataleg.files.filter(f => delCurs(f) && Object.keys(CAMPS).every(x => x === k || compleix(f, x))).forEach(f => { n[f[CAMPS[k]]] = (n[f[CAMPS[k]]] || 0) + 1; });
+    return `<label class="tria">${nom}<select id="f-${k}" data-filtre="${k}"><option value="">Tots</option>${
+      Object.keys(n).sort((a, b) => etiqueta(a).localeCompare(etiqueta(b), 'ca')).map(v =>
+        `<option value="${escHtml(v)}"${est[k].includes(v) ? ' selected' : ''}>${escHtml(etiqueta(v))}</option>`).join('')}</select></label>`;
+  };
+  return `<div class="filtres">${tria('type', 'Tipus')}${tria('origin', 'Origen')}${tria('format', 'Format')}
+    <button type="button" class="btn net" id="esborra">Esborra els filtres</button></div>`;
+}
+
+/* ═══ VISOR ═══════════════════════════════════════════════════════════
+   Obrir una fitxa deixa un pas a l'historial: «enrere» la tanca. */
+function obre(id) {
+  const ids = [...document.querySelectorAll('[data-obre]')].filter(b => b.offsetParent).map(b => b.dataset.obre);
+  history.pushState({ visor: true }, '', adreca(est, id));
+  obreVisor(ids.includes(id) ? ids : [id], id);
+}
+function obreVisor(ids, id) {
+  obreMaterial(ids, ids.indexOf(id), {
+    canvi: x => history.replaceState(history.state, '', adreca(est, x)),
+    tanca: () => {
+      if (!new URLSearchParams(location.search).has('open')) return;   // ja l'ha tancat «enrere»
+      if (history.state && history.state.visor) history.back(); else history.replaceState(null, '', adreca(est));
+    },
   });
 }
 
-/* ─── RECENTS (localStorage) ────────────────────────────────────── */
-const RECENTS_KEY = 'material:recents';
-const RECENTS_MAX = 10;
-
-function getRecents() {
-  try {
-    const raw = localStorage.getItem(RECENTS_KEY);
-    if (!raw) return [];
-    const arr = JSON.parse(raw);
-    return Array.isArray(arr) ? arr : [];
-  } catch (e) { return []; }
-}
-
-function pushRecent(id) {
-  if (!id) return;
-  let list = getRecents().filter(r => r.id !== id);   // dedup: remove existing
-  list.unshift({ id, ts: Date.now() });               // newest first
-  list = list.slice(0, RECENTS_MAX);                   // cap at 10
-  try { localStorage.setItem(RECENTS_KEY, JSON.stringify(list)); } catch (e) {}
-}
-
-function clearRecents() {
-  try { localStorage.removeItem(RECENTS_KEY); } catch (e) {}
-  renderRecentsMenu();
-}
-
-function relativeTime(ts) {
-  const diff = Date.now() - ts;
-  const min = Math.floor(diff / 60000);
-  if (min < 1)  return 'ara mateix';
-  if (min < 60) return `fa ${min} min`;
-  const h = Math.floor(min / 60);
-  if (h < 24)   return `fa ${h} h`;
-  const d = Math.floor(h / 24);
-  if (d === 1)  return 'ahir';
-  if (d < 7)    return `fa ${d} dies`;
-  const w = Math.floor(d / 7);
-  if (w < 5)    return `fa ${w} setmana${w === 1 ? '' : 'nes'}`;
-  const mo = Math.floor(d / 30);
-  return `fa ${mo} mes${mo === 1 ? '' : 'os'}`;
-}
-
-function renderRecentsMenu() {
-  const list = getRecents();
-  const byId = new Map((state.manifest?.files || []).map(f => [f.id, f]));
-  // Keep only recents that still exist in the manifest.
-  const items = list.map(r => ({ rec: r, file: byId.get(r.id) })).filter(x => x.file);
-
-  if (!items.length) {
-    els.recentsMenu.innerHTML = `
-      <div class="rec-head"><span>Recents</span></div>
-      <div class="rec-empty">Encara no has obert cap document al Drive.<br>Els que obris apareixeran aquí.</div>`;
-    return;
-  }
-
-  els.recentsMenu.innerHTML = `
-    <div class="rec-head">
-      <span>Oberts recentment</span>
-      <button class="rec-clear" id="rec-clear">Esborra</button>
-    </div>
-    ${items.map(({ rec, file }) => `
-      <button class="rec-item" data-id="${escHtml(file.id)}">
-        <span class="rec-icon" data-format="${escHtml(file.format || '')}">${escHtml((file.format || '?').toUpperCase())}</span>
-        <span class="rec-body">
-          <span class="rec-title">${escHtml(file.title)}</span>
-          <span class="rec-when">${escHtml(relativeTime(rec.ts))}</span>
-        </span>
-      </button>`).join('')}
-  `;
-
-  const clr = $('rec-clear');
-  if (clr) clr.onclick = (e) => { e.stopPropagation(); clearRecents(); };
-}
-
-function toggleRecentsMenu(force) {
-  const open = force !== undefined ? force : els.recentsMenu.hidden;
-  if (open) {
-    toggleConfigMenu(false);
-    renderRecentsMenu();
-    els.recentsMenu.hidden = false;
-    els.recentsWrap.classList.add('is-open');
-    els.recentsBtn.setAttribute('aria-expanded', 'true');
-  } else {
-    els.recentsMenu.hidden = true;
-    els.recentsWrap.classList.remove('is-open');
-    els.recentsBtn.setAttribute('aria-expanded', 'false');
-  }
-}
-
-function toggleConfigMenu(force) {
-  const open = force !== undefined ? force : els.configMenu.hidden;
-  if (open) {
-    toggleRecentsMenu(false);
-    els.configMenu.hidden = false;
-    els.configWrap.classList.add('is-open');
-    els.configBtn.setAttribute('aria-expanded', 'true');
-  } else {
-    els.configMenu.hidden = true;
-    els.configWrap.classList.remove('is-open');
-    els.configBtn.setAttribute('aria-expanded', 'false');
-  }
-}
-
-/* ═══════════════════════════════════════════════════════════════════
-   UTIL — normalize, fuzzy match, labels
-   ═══════════════════════════════════════════════════════════════════ */
-
-
-/* Distància d'edició ≤ 1 (Damerau-Levenshtein amb transposició d'adjacents).
- *
- * Abans això era una matriu de programació dinàmica completa que calculava la
- * distància exacta, O(L²) per finestra. Però l'únic consumidor, scoreToken(),
- * només pregunta «és ≤ 1?», i aquesta pregunta es respon en O(L) amb sortida
- * anticipada: si hi ha més d'una diferència, es veu de seguida. Sobre un blob
- * de ~200 caràcters i un token de 16 això és unes 16 vegades més ràpid, i el
- * resultat és idèntic (verificat exhaustivament sobre tots els parells de
- * paraules de fins a 6 lletres més 350.000 parells aleatoris).
- *
- * Casos: cadenes iguals; una substitució; una transposició d'adjacents;
- * una inserció o una supressió. Qualsevol altra cosa és distància ≥ 2. */
-function withinEditDistance1(a, b) {
-  const la = a.length, lb = b.length;
-  if (Math.abs(la - lb) > 1) return false;
-  let i = 0;
-  while (i < la && i < lb && a[i] === b[i]) i++;
-  if (i === la && i === lb) return true;                 // idèntiques
-  if (la === lb) {
-    let j = i + 1;                                       // substitució d'un caràcter
-    while (j < la && a[j] === b[j]) j++;
-    if (j === la) return true;
-    if (a[i] === b[i + 1] && a[i + 1] === b[i]) {        // transposició d'adjacents
-      let k = i + 2;
-      while (k < la && a[k] === b[k]) k++;
-      if (k === la) return true;
-    }
-    return false;
-  }
-  // Longituds diferents: ha de ser exactament una inserció o una supressió.
-  const lng = la > lb ? a : b, shrt = la > lb ? b : a;
-  let p = i + 1, q = i;                                  // salta el caràcter sobrer
-  while (p < lng.length && q < shrt.length && lng[p] === shrt[q]) { p++; q++; }
-  return p === lng.length && q === shrt.length;
-}
-
-/* Returns score per token: 100 exact, 60 distance-1, 0 no match */
-function scoreToken(blob, token) {
-  if (!token) return 0;
-  if (blob.indexOf(token) >= 0) return 100;
-  if (token.length < 4) return 0;
-  // Scan windows of length L-1, L, L+1 in the blob
-  const L = token.length;
-  for (const wl of [L, L - 1, L + 1]) {
-    if (wl < 2 || wl > blob.length) continue;
-    for (let i = 0; i + wl <= blob.length; i++) {
-      if (withinEditDistance1(token, blob.substring(i, i + wl))) return 60;
-    }
-  }
-  return 0;
-}
-
-function matchesQuery(file, queryTokens) {
-  if (!queryTokens.length) return { ok: true, score: 0 };
-  let total = 0;
-  for (const t of queryTokens) {
-    const sBlob  = scoreToken(file._blob, t);
-    if (sBlob === 0) return { ok: false, score: 0 };
-    // E2: ponderar per camp — títol (×3) > camps principals (×2) > notes/altres (×1)
-    const sTitle = scoreToken(file._blobTitle, t);
-    const sMain  = scoreToken(file._blobMain, t);
-    total += Math.max(sTitle * 3, sMain * 2, sBlob);
-  }
-  return { ok: true, score: total };
-}
-
-function label(value) {
-  if (!value && value !== 0) return '';
-  if (state.vocabLabels[value]) return state.vocabLabels[value];
-  return String(value).replace(/-/g, ' ').replace(/\b\w/g, c => c.toUpperCase());
-}
-
-/* El camp `url` del manifest és l'únic valor que acaba dins d'un href i d'un
-   src d'iframe. Es filtra per esquema (només http i https) perquè un
-   "javascript:" o un "data:" s'executaria en clicar l'enllaç, i després
-   s'escapa com qualsevol altre atribut — era l'única interpolació de la
-   pàgina que no passava per escHtml(). Retorna '' si la URL no és vàlida. */
-function safeUrl(u) {
-  const s = String(u ?? '').trim();
-  if (!s) return '';
-  try {
-    const parsed = new URL(s, location.href);
-    if (parsed.protocol === 'http:' || parsed.protocol === 'https:') return parsed.href;
-  } catch (e) { /* URL mal formada → tractada com a buida */ }
-  console.warn('manifest.json: URL descartada per esquema no permès:', s);
-  return '';
-}
-
-
-/* Course umbrella matching: a filter on '3ESO' matches files tagged
-   ['3ESO'] or ['ESO']. A file with NO course tags matches every course
-   filter (it is considered universally relevant). */
-function fileMatchesCourse(file, requested) {
-  const tags = file.courses || [];
-  if (tags.length === 0) return true;
-  if (tags.includes(requested)) return true;
-  if (tags.includes('ESO')  && ESO_COURSES.includes(requested))  return true;
-  if (tags.includes('Bat')  && BATX_COURSES.includes(requested)) return true;
-  return false;
-}
-
-/* For a given filter group, does the file pass the group's selection? */
-function fileMatchesGroup(file, group, selectedSet) {
-  if (!selectedSet || !selectedSet.size) return true;
-  if (group.key === 'course') {
-    for (const req of selectedSet) if (fileMatchesCourse(file, req)) return true;
-    return false;
-  }
-  const v = file[group.field];
-  if (Array.isArray(v)) {
-    for (const x of v) if (selectedSet.has(x)) return true;
-    return false;
-  }
-  return selectedSet.has(v);
-}
-
-function fileMatchesAllFilters(file) {
-  for (const g of FILTER_GROUPS) {
-    if (!fileMatchesGroup(file, g, state.filters[g.key])) return false;
-  }
-  return true;
-}
-
-/* ═══════════════════════════════════════════════════════════════════
-   FILTER ENGINE — main compute
-   ═══════════════════════════════════════════════════════════════════ */
-
-/* ─── CACHE DE LA COINCIDÈNCIA DE CONSULTA ───────────────────────────
-   matchesQuery() és la part caríssima del filtratge: quan un token no hi és
-   com a subcadena, recorre totes les finestres del blob. Abans es recalculava
-   SET vegades per cada pulsació de tecla — un cop a computeFiltered() i un cop
-   per cadascun dels sis grups a computeCounts() — perquè cada grup refeia el
-   seu propi .filter() sobre tot el manifest. Amb una consulta llarga això
-   bloquejava el fil principal uns quants segons.
-
-   La coincidència amb la consulta NO depèn de cap filtre, així que es calcula
-   un sol cop per consulta i es reparteix. La clau inclou el manifest per si
-   algun dia es recarrega en calent. */
-let _queryCache = { key: null, manifest: null, tokens: null, map: null };
-
-function queryIndex() {
-  if (_queryCache.map
-      && _queryCache.key === state.query
-      && _queryCache.manifest === state.manifest) {
-    return _queryCache;
-  }
-  const tokens = normalize(state.query).split(' ').filter(Boolean);
-  const map = new Map();
-  for (const f of (state.manifest?.files || [])) map.set(f, matchesQuery(f, tokens));
-  _queryCache = { key: state.query, manifest: state.manifest, tokens, map };
-  return _queryCache;
-}
-
-function computeFiltered() {
-  if (!state.manifest) return [];
-  const { tokens: queryTokens, map: qm } = queryIndex();
-  const out = [];
-  for (const f of state.manifest.files) {
-    if (!fileMatchesAllFilters(f)) continue;
-    const m = qm.get(f);
-    if (!m || !m.ok) continue;
-    out.push({ file: f, score: m.score });
-  }
-  // Criteri principal d'ordenació: la puntuació d'estrelles (de més a menys).
-  // Després, en cas d'empat, s'aplica el criteri previ (rellevància o títol).
-  if (queryTokens.length) {
-    out.sort((a, b) =>
-      getRating(b.file.id) - getRating(a.file.id) ||
-      b.score - a.score ||
-      a.file.title.localeCompare(b.file.title));
-  } else {
-    out.sort((a, b) =>
-      getRating(b.file.id) - getRating(a.file.id) ||
-      a.file.title.localeCompare(b.file.title));
-  }
-  return out.map(x => x.file);
-}
-
-/* "Net": cap filtre seleccionat i cap cerca escrita. */
-function isPristine() {
-  return !state.query && !FILTER_GROUPS.some(G => state.filters[G.key].size > 0);
-}
-
-/* Per-checkbox counts: for each group G and each value V,
-   count files matching all filters EXCEPT G, AND value V is set/has V. */
-function computeCounts() {
-  const counts = {};
-  if (!state.manifest) return counts;
-  const { map: qm } = queryIndex();
-  // La consulta ja està resolta per a totes les fitxes: aquí només queda
-  // filtrar-les pels altres grups, que és barat.
-  const passQuery = state.manifest.files.filter(f => qm.get(f)?.ok);
-
-  // Pre-filter: files that match query and ALL filters except for G
-  for (const G of FILTER_GROUPS) {
-    counts[G.key] = {};
-    const passQueryAndOthers = passQuery.filter(f => {
-      for (const H of FILTER_GROUPS) {
-        if (H.key === G.key) continue;
-        if (!fileMatchesGroup(f, H, state.filters[H.key])) return false;
-      }
-      return true;
-    });
-    const values = state.manifest.vocabulary[G.key] || [];
-    for (const v of values) {
-      let c = 0;
-      for (const f of passQueryAndOthers) {
-        if (G.key === 'course' ? fileMatchesCourse(f, v)
-            : (Array.isArray(f[G.field]) ? f[G.field].includes(v) : f[G.field] === v)) {
-          c++;
-        }
-      }
-      counts[G.key][v] = c;
-    }
-  }
-  return counts;
-}
-
-/* ═══════════════════════════════════════════════════════════════════
-   RENDER — filters, chips, results, preview
-   ═══════════════════════════════════════════════════════════════════ */
-
-function renderFilters() {
-  if (!state.manifest) return;
-  const counts = computeCounts();
-  const mode = state.uiMode;
-  const basic = state.manifest.basic || {};
-  const blocks = state.manifest.activity_blocks || [];
-
-  // For each group, decide which values to show.
-  // - basic: only the slugs whitelisted in manifest.basic[G.key]; if the group
-  //   has no entry in manifest.basic, the whole group is hidden.
-  // - advanced: all values from vocabulary[G.key].
-  function valuesFor(G) {
-    const all = state.manifest.vocabulary[G.key] || [];
-    if (mode === 'advanced') return all;
-    const allow = basic[G.key];
-    if (!allow) return null;                     // group hidden in basic
-    const allowSet = new Set(allow);
-    return all.filter(v => allowSet.has(v));     // preserve manifest order
-  }
-
-  function renderItem(G, v) {
-    const c = counts[G.key]?.[v] ?? 0;
-    const checked = state.filters[G.key].has(v);
-    const zero = !checked && c === 0;
-    return `
-      <label class="filter-item ${zero ? 'is-zero' : ''}">
-        <input type="checkbox" data-group="${G.key}" data-value="${escHtml(v)}" ${checked ? 'checked' : ''}>
-        <span class="fi-label">${escHtml(label(v))}</span>
-      </label>`;
-  }
-
-  const html = FILTER_GROUPS.map(G => {
-    const values = valuesFor(G);
-    if (values === null) return '';              // group hidden
-    const sel = state.filters[G.key];
-    const open = state.filterCollapsed[G.key] !== true;
-    const selSize = sel.size;
-
-    // Special case: in advanced mode, render Activity grouped by blocks.
-    let body;
-    if (G.key === 'activity' && mode === 'advanced' && blocks.length) {
-      body = blocks.map(b => `
-        <div class="filter-block">
-          <div class="filter-block-label">${escHtml(b.label)}</div>
-          <div class="filter-list">
-            ${b.items.map(v => renderItem(G, v)).join('')}
-          </div>
-        </div>`).join('');
-    } else {
-      body = `<div class="filter-list">${values.map(v => renderItem(G, v)).join('')}</div>`;
-    }
-
-    return `
-      <details class="filter-group" ${open ? 'open' : ''} data-group="${G.key}">
-        <summary>
-          <svg class="group-caret" viewBox="0 0 10 10" fill="currentColor" aria-hidden="true">
-            <path d="M3 1l4 4-4 4z"/>
-          </svg>
-          <span class="group-label">${escHtml(G.label)}</span>
-          <span class="group-count">${selSize ? selSize : ''}</span>
-        </summary>
-        ${body}
-      </details>`;
-  }).join('');
-
-  const hasAny = FILTER_GROUPS.some(G => state.filters[G.key].size > 0) || state.query;
-  // Count active filters from groups hidden in basic — useful so the user
-  // knows why some chips are showing without a matching rail entry.
-  let hiddenActive = 0;
-  if (mode === 'basic') {
-    for (const G of FILTER_GROUPS) {
-      const values = valuesFor(G);
-      const allow = values ? new Set(values) : new Set();
-      for (const v of state.filters[G.key]) if (!allow.has(v)) hiddenActive++;
-    }
-  }
-
-  els.filterRail.innerHTML = `
-    ${hiddenActive ? `<div class="mode-hint">Tens ${hiddenActive} filtre${hiddenActive===1?'':'s'} actiu${hiddenActive===1?'':'s'} només visible${hiddenActive===1?'':'s'} a Avançat.</div>` : ''}
-    ${html}
-  `;
-
-  updateModeToggle();
-}
-
-function updateModeToggle() {
-  const b = $('mode-basic'), a = $('mode-advanced');
-  if (b) { b.classList.toggle('active', state.uiMode === 'basic');    b.setAttribute('aria-pressed', state.uiMode === 'basic'     ? 'true' : 'false'); }
-  if (a) { a.classList.toggle('active', state.uiMode === 'advanced'); a.setAttribute('aria-pressed', state.uiMode === 'advanced'  ? 'true' : 'false'); }
-}
-
-function setMode(m) {
-  if (state.uiMode === m) return;
-  state.uiMode = m;
-  try { localStorage.setItem('material:uiMode', m); } catch (e) {}
-  renderAll();
-}
-
-function renderChips() {
-  const chips = [];
-  if (state.query) {
-    chips.push(`<span class="chip chip-query">
-      <span>Cerca: "${escHtml(state.query)}"</span>
-      <button class="chip-x" data-chip-clear="query" title="Esborra cerca">
-        <svg viewBox="0 0 8 8" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M1 1l6 6M7 1l-6 6"/></svg>
-      </button>
-    </span>`);
-  }
-  for (const G of FILTER_GROUPS) {
-    for (const v of state.filters[G.key]) {
-      chips.push(`<span class="chip">
-        <span>${escHtml(G.label)}: ${escHtml(label(v))}</span>
-        <button class="chip-x" data-chip-group="${G.key}" data-chip-value="${escHtml(v)}" title="Treu filtre">
-          <svg viewBox="0 0 8 8" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M1 1l6 6M7 1l-6 6"/></svg>
-        </button>
-      </span>`);
-    }
-  }
-  if (chips.length) {
-    chips.push(`<button type="button" class="chip-share" id="chip-share"
-      title="Copia l'enllaç d'aquesta cerca (paraula clau i filtres) per passar-lo a un company">
-      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 9.5l3-3"/><path d="M7 4.5l1.2-1.2a2.6 2.6 0 0 1 3.7 3.7L10.7 8.2"/><path d="M9 11.5l-1.2 1.2a2.6 2.6 0 0 1-3.7-3.7L5.3 7.8"/></svg>
-      <span>Copia l'enllaç d'aquesta cerca</span>
-    </button>`);
-  }
-  els.chipRow.innerHTML = chips.join('');
-}
-
-/* E1 — Comparteix la cerca: copia l'adreça amb la paraula clau i els filtres
-   (sense el document obert, que no forma part de la llista). Qui obre
-   l'enllaç veu la mateixa llista: syncFromUrl() en restaura l'estat. */
-async function copiaEnllacCerca(btn) {
-  const p = new URLSearchParams(buildUrlParams());
-  p.delete('open');
-  const url = location.origin + location.pathname + (p.toString() ? '?' + p : '');
-  const text = btn.querySelector('span');
-  try {
-    await navigator.clipboard.writeText(url);
-    text.textContent = 'Enllaç copiat';
-  } catch (e) {
-    // Sense porta-retalls (p. ex. obert amb file://): es mostra perquè es copiï a mà.
-    window.prompt("Copia aquest enllaç (Ctrl+C) i enganxa'l on vulguis:", url);
-    return;
-  }
-  clearTimeout(btn._t);
-  btn._t = setTimeout(() => { text.textContent = "Copia l'enllaç d'aquesta cerca"; }, 2200);
-}
-
-function renderResults(filtered, opts = {}) {
-  const animate = opts.animate !== false;   // per defecte sí; false en clicar estrelles
-  // L'animació d'entrada de targetes només s'aplica quan animate === true.
-  // En re-ordenar per estrelles la desactivem per evitar un "blink" molest.
-  els.results.classList.toggle('no-anim', !animate);
-  // Estat inicial "net": sense cap filtre ni cerca → no mostrem tots els
-  // resultats (introdueix soroll), sinó dues bombolles d'orientació.
-  if (isPristine()) {
-    els.results.innerHTML = `
-      <li class="state-hint">
-        <div class="hint-bubble hint-bubble--search">
-          <svg class="hint-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
-          <span>Podeu fer una cerca per paraula clau</span>
-        </div>
-        <div class="hint-bubble hint-bubble--filters">
-          <svg class="hint-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M12 5l-7 7 7 7"/></svg>
-          <span>Podeu escollir els filtres que convenen</span>
-        </div>
-      </li>`;
-    return;
-  }
-  if (!filtered.length) {
-    els.results.innerHTML = `
-      <li class="state-empty">
-        <div class="se-icon">∅</div>
-        <p><strong>No s'ha trobat cap material.</strong></p>
-        <p>Prova a treure algun filtre o revisa la cerca.</p>
-        <button id="empty-reset">Restableix filtres</button>
-      </li>`;
-    const btn = $('empty-reset');
-    if (btn) btn.onclick = clearAll;
-    return;
-  }
-
-  els.results.innerHTML = filtered.map((f, idx) => {
-    const isOpen = state.openId === f.id;
-    const origin = f.origin || '';
-    const fmtIcon = (f.format || '?').toUpperCase();
-
-    const courseChips = (f.courses || []).map(c =>
-      `<span class="pill pill-course">${escHtml(label(c))}</span>`).join('');
-
-    const isLink = !!f.url;
-    // Un PDF amb URL pròpia (un PDF servit pel mateix web) es
-    // previsualitza com els del Drive; les altres URL són les proves CB.
-    const isPdfUrl = isLink && f.format === 'pdf';
-    const openHref = isLink
-      ? (safeUrl(f.url) || '#')
-      : (f.format === 'doc'
-          ? `https://docs.google.com/document/d/${encodeURIComponent(f.drive_id)}/edit`
-          : `https://drive.google.com/file/d/${encodeURIComponent(f.drive_id)}/view`);
-    const openLabel = isPdfUrl ? 'Obre el PDF ↗' : (isLink ? 'Obre la prova ↗' : 'Obre al Drive ↗');
-
-    const rating = getRating(f.id);
-    const star = (val) => {
-      const on = rating >= val;
-      return `<button type="button" class="star-btn${on ? ' is-on' : ''}" `
-        + `data-star-id="${escHtml(f.id)}" data-star-val="${val}" `
-        + `aria-label="${val} ${val === 1 ? 'punt' : 'punts'}" `
-        + `aria-pressed="${on ? 'true' : 'false'}" `
-        + `title="Dona-li ${val} ${val === 1 ? 'punt' : 'punts'}">`
-        + `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.95 5.98 6.6.96-4.77 4.65 1.13 6.57L12 17.55 6.09 20.63l1.13-6.57L2.45 9.44l6.6-.96z"/></svg>`
-        + `</button>`;
-    };
-    // Estrella de sobre = 2 punts; estrella de sota = 1 punt.
-    const starsCol = `<div class="card-stars" data-no-card>${star(2)}${star(1)}</div>`;
-
-    return `
-      <li>
-        <div class="card ${isOpen ? 'is-open' : ''}"
-             data-id="${escHtml(f.id)}" data-idx="${idx}"
-             data-format="${escHtml(f.format || '')}"
-             data-origin="${escHtml(origin)}"
-             tabindex="0" role="button" aria-expanded="${isOpen}">
-          ${starsCol}
-          <div class="card-icon">${escHtml(fmtIcon)}</div>
-          <div class="card-main">
-            <div class="card-title">${escHtml(f.title)}</div>
-            <div class="card-meta">
-              ${courseChips}
-              ${origin ? `<span class="pill pill-origin" data-origin="${escHtml(origin)}">${escHtml(label(origin))}</span>` : ''}
-            </div>
-          </div>
-          <div class="card-actions">
-            ${isLink && !isPdfUrl ? '' : `<button class="btn-act btn-prim act-preview" data-id="${escHtml(f.id)}">Previsualitza</button>`}
-            <a class="btn-act ${isLink && !isPdfUrl ? 'btn-prim ' : ''}act-drive" href="${escHtml(openHref)}" target="_blank" rel="noopener">${openLabel}</a>
-          </div>
-        </div>
-      </li>`;
-  }).join('');
-}
-
-function renderPreview() {
-  if (!state.previewing || !state.openId) {
-    els.preview.hidden = true;
-    els.layout.classList.remove('has-preview');
-    return;
-  }
-  const f = state.manifest.files.find(x => x.id === state.openId);
-  if (!f) {
-    closePreview();
-    return;
-  }
-  els.preview.hidden = false;
-  els.layout.classList.add('has-preview');
-
-  const previewSrc = f.url
-    ? safeUrl(f.url)
-    : `https://drive.google.com/file/d/${encodeURIComponent(f.drive_id)}/preview`;
-
-  els.preview.innerHTML = `
-    <div class="preview-head">
-      <div class="pv-title">${escHtml(f.title)}</div>
-      <button class="pv-close" id="pv-close" title="Tanca (Esc)">
-        <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M2 2l8 8M10 2l-8 8"/></svg>
-      </button>
-    </div>
-    <div class="preview-body" id="pv-body">
-      <iframe src="${escHtml(previewSrc)}" title="Visor de ${escHtml(f.title)}" allow="autoplay"></iframe>
-    </div>
-  `;
-
-  $('pv-close').onclick = closePreview;
-}
-
-/* ═══════════════════════════════════════════════════════════════════
-   ACTIONS — toggle card open, preview drawer
-   ═══════════════════════════════════════════════════════════════════ */
-
-/* Swap is-open class without touching the rest of the DOM */
-function applyOpenState(prevId, newId) {
-  if (prevId) {
-    const el = els.results.querySelector(`.card[data-id="${CSS.escape(prevId)}"]`);
-    if (el) { el.classList.remove('is-open'); el.setAttribute('aria-expanded', 'false'); }
-  }
-  if (newId) {
-    const el = els.results.querySelector(`.card[data-id="${CSS.escape(newId)}"]`);
-    if (el) { el.classList.add('is-open'); el.setAttribute('aria-expanded', 'true'); }
-  }
-}
-
-function toggleOpen(id) {
-  if (state.openId === id) { closeCard(); return; }
-  const prevId = state.openId;
-  state.openId = id;
-  state.previewing = false;
-  applyOpenState(prevId, id);
-  renderPreview();
-  syncToUrl(false);
-}
-
-function closeCard() {
-  const prevId = state.openId;
-  state.openId = null;
-  state.previewing = false;
-  applyOpenState(prevId, null);
-  renderPreview();
-  syncToUrl(false);
-  // Retorna el focus a la targeta si l'usuari navega amb teclat.
-  if (prevId) {
-    const el = els.results.querySelector(`.card[data-id="${CSS.escape(prevId)}"]`);
-    if (el && el.contains(document.activeElement)) el.focus();
-  }
-}
-
-function openPreview(id) {
-  // Web resources (proves CB, etc.) have no Drive preview — open externally.
-  // Els PDF amb URL pròpia sí que es previsualitzen (renderPreview usa f.url).
-  const wf = state.manifest?.files.find(x => x.id === id);
-  if (wf && wf.url && wf.format !== 'pdf') {
-    const target = safeUrl(wf.url);   // no obrim mai una URL d'esquema no permès
-    if (!target) return;
-    pushRecent(id);
-    window.open(target, '_blank', 'noopener');
-    return;
-  }
-  const prevId = state.openId;
-  state.openId = id;
-  state.previewing = true;
-  applyOpenState(prevId, id);
-  renderPreview();
-  syncToUrl(false);
-}
-
-function closePreview() {
-  state.previewing = false;
-  renderPreview();
-  syncToUrl(false);
-}
-
-function clearAll() {
-  state.query = '';
-  els.search.value = '';
-  FILTER_GROUPS.forEach(g => state.filters[g.key].clear());
-  syncToUrl();
-  renderAll();
-}
-
-/* ═══════════════════════════════════════════════════════════════════
-   URL STATE
-   ═══════════════════════════════════════════════════════════════════ */
-
-function buildUrlParams({ openOnly } = {}) {
-  const p = new URLSearchParams();
-  if (state.query) p.set('q', state.query);
-  for (const G of FILTER_GROUPS) {
-    if (state.filters[G.key].size) {
-      p.set(G.key, [...state.filters[G.key]].join(','));
-    }
-  }
-  if (state.openId) p.set('open', state.openId);
-  if (openOnly) {
-    const o = new URLSearchParams();
-    if (state.openId) o.set('open', state.openId);
-    return o.toString();
-  }
-  return p.toString();
-}
-
-function syncToUrl(replace = true) {
-  const qs = buildUrlParams();
-  const url = location.pathname + (qs ? '?' + qs : '');
-  if (replace) history.replaceState(null, '', url);
-  else         history.pushState(null, '', url);
-}
-
-function syncFromUrl() {
-  const p = new URLSearchParams(location.search);
-  state.query = p.get('q') || '';
-  els.search.value = state.query;
-  for (const G of FILTER_GROUPS) {
-    state.filters[G.key].clear();
-    // Només s'accepten valors que siguin al vocabulari del manifest. Un enllaç
-    // vell —compartit, desat als preferits o al fons de l'historial— pot dur un
-    // slug que ja s'ha retirat del vocabulari. Si l'acceptéssim, passarien dues
-    // coses: el xip el mostraria igualment, perquè label() cau al fallback
-    // «slug → Text Capitalitzat» i el reviuria a la pantalla; i el filtre no
-    // casaria amb cap fitxa, així que la llista sortiria buida sense explicació.
-    // syncFromUrl() sempre s'executa amb el manifest carregat (init() i
-    // popstate); si per algun motiu no ho estigués, no filtrem res.
-    const permesos = state.manifest?.vocabulary?.[G.key] || null;
-    const v = p.get(G.key);
-    if (v) v.split(',').forEach(x => {
-      if (x && (!permesos || permesos.includes(x))) state.filters[G.key].add(x);
-    });
-  }
-  state.openId = p.get('open') || null;
-  // Deep links (p. ex. des de repartiment.html) poden forçar el mode amb ?mode=advanced.
-  // Només per a aquesta càrrega; no es desa a localStorage, així no canvia la preferència.
-  const mode = p.get('mode');
-  if (mode === 'basic' || mode === 'advanced') state.uiMode = mode;
-}
-
-/* ═══════════════════════════════════════════════════════════════════
-   GLUE — render everything
-   ═══════════════════════════════════════════════════════════════════ */
-
-function renderAll() {
-  renderFilters();
-  renderChips();
-  renderResults(computeFiltered());
-  renderPreview();
-}
-
-/* ═══════════════════════════════════════════════════════════════════
-   EVENT WIRING
-   ═══════════════════════════════════════════════════════════════════ */
-
-let searchTimer = 0;
-els.search.addEventListener('input', e => {
-  clearTimeout(searchTimer);
-  searchTimer = setTimeout(() => {
-    state.query = e.target.value.trim();
-    syncToUrl();
-    renderAll();
-  }, 120);
+/* ═══ ESDEVENIMENTS ═══════════════════════════════════════════════════ */
+$('curs').addEventListener('click', e => {
+  const b = e.target.closest('[data-curs]');
+  if (!b) return;
+  recordaCurs(b.dataset.curs);
+  ves({ ...est, course: b.dataset.curs ? [b.dataset.curs] : [] });
 });
-
-els.filterRail.addEventListener('change', e => {
-  const cb = e.target.closest('input[type=checkbox][data-group]');
-  if (!cb) return;
-  const g = cb.dataset.group, v = cb.dataset.value;
-  if (cb.checked) state.filters[g].add(v);
-  else            state.filters[g].delete(v);
-  syncToUrl();
-  renderAll();
+let espera;
+$('q').addEventListener('input', () => {
+  clearTimeout(espera);
+  espera = setTimeout(() => {
+    const q = $('q').value.trim(), nova = { ...estatDe(''), course: est.course, q };
+    if (q !== est.q) ves(nova, { push: esPortada(est) });
+  }, 150);
 });
-
-els.filterRail.addEventListener('click', e => {
-  if (e.target.closest('.clear-all')) {
-    clearAll();
-    return;
-  }
-  // Track collapse/expand of filter groups
-  const summary = e.target.closest('summary');
-  if (summary) {
-    const det = summary.parentElement;
-    // <details> toggles AFTER the event; defer
-    setTimeout(() => {
-      const g = det.dataset.group;
-      state.filterCollapsed[g] = !det.open;
-    }, 0);
-  }
+$('vista').addEventListener('click', e => {
+  const a = e.target.closest('a[data-ves]'), o = e.target.closest('[data-obre]');
+  if (a && !e.ctrlKey && !e.metaKey && !e.shiftKey) {
+    e.preventDefault();
+    const nova = estatDe(a.search);
+    ves({ ...nova, course: est.course }, { push: true });
+    window.scrollTo(0, 0);
+    $('vista').querySelector('h1').focus();
+  } else if (o) obre(o.dataset.obre);
+  else if (e.target.id === 'copia') copiaEnllac(location.origin + adreca(est));
+  else if (e.target.id === 'mes') { mesFiltres = !mesFiltres; pinta(); }
+  else if (e.target.id === 'esborra') { mesFiltres = false; ves({ ...est, type: est.q || est.activity.length ? [] : est.type, origin: [], format: [] }); $('mes').focus(); }
 });
-
-els.chipRow.addEventListener('click', e => {
-  const share = e.target.closest('#chip-share');
-  if (share) { copiaEnllacCerca(share); return; }
-  const btn = e.target.closest('button.chip-x');
-  if (!btn) return;
-  if (btn.dataset.chipClear === 'query') {
-    state.query = '';
-    els.search.value = '';
-  } else if (btn.dataset.chipGroup) {
-    state.filters[btn.dataset.chipGroup].delete(btn.dataset.chipValue);
-  }
-  syncToUrl();
-  renderAll();
+$('vista').addEventListener('change', e => {
+  const k = e.target.dataset.filtre;
+  if (!k) return;
+  const nou = { ...est, [k]: e.target.value ? [e.target.value] : [] };
+  ves({ ...nou, tot: nou.tot || esPortada(nou) });   // treure l'últim filtre no torna als temes
 });
-
-els.results.addEventListener('click', e => {
-  // Clic sobre una estrella de puntuació → desa la nota i actualitza NOMÉS
-  // les estrelles d'aquesta targeta, in situ. NO re-ordenem ni re-renderitzem
-  // la llista, perquè la targeta no ha de saltar de posició (es perdria de
-  // vista). La reordenació per estrelles s'aplica només quan es fa una nova
-  // cerca o es canvia un filtre (via computeFiltered() dins renderAll()).
-  const starBtn = e.target.closest('.star-btn');
-  if (starBtn) {
-    e.stopPropagation();
-    const id = starBtn.dataset.starId;
-    toggleRating(id, Number(starBtn.dataset.starVal));
-    paintStars(id);
-    return;
-  }
-  // "Previsualitza" button → open side drawer with iframe.
-  const pv = e.target.closest('button.act-preview');
-  if (pv) {
-    e.stopPropagation();
-    openPreview(pv.dataset.id);
-    return;
-  }
-  // "Obre al Drive" link → record as recent, then let the browser open it.
-  const drive = e.target.closest('a.act-drive');
-  if (drive) {
-    e.stopPropagation();
-    const card = drive.closest('.card');
-    if (card) pushRecent(card.dataset.id);
-    return;
-  }
-  // Click on the card body → toggle action buttons.
-  const card = e.target.closest('.card');
-  if (card) toggleOpen(card.dataset.id);
-});
-
-// A1 — Operació amb teclat: Enter/Espai obren la targeta enfocada.
-els.results.addEventListener('keydown', e => {
-  if (e.key !== 'Enter' && e.key !== ' ') return;
-  // Les estrelles són botons propis: deixa que gestionin la seva pulsació.
-  if (e.target.closest('.star-btn')) return;
-  const card = e.target.closest('.card[role="button"]');
-  if (!card) return;
-  if (e.key === ' ') e.preventDefault(); // evita scroll de pàgina
-  const id = card.dataset.id;
-  toggleOpen(id);
-  // En obrir, mou el focus al primer botó d'acció.
-  if (state.openId === id) {
-    const firstBtn = card.querySelector('.card-actions .btn-act');
-    if (firstBtn) firstBtn.focus();
-  }
-});
-
-document.addEventListener('keydown', e => {
-  // Escape closes the side preview first; on a second press, collapses the card.
-  if (e.key === 'Escape') {
-    if (!els.configMenu.hidden)   { toggleConfigMenu(false); return; }
-    if (!els.recentsMenu.hidden)  { toggleRecentsMenu(false); return; }
-    if (state.previewing) closePreview();
-    else if (state.openId) closeCard();
-  }
-});
-
-/* Configuració button + dropdown */
-els.configBtn.addEventListener('click', e => {
-  e.stopPropagation();
-  toggleConfigMenu();
-});
-
-/* Recents button + dropdown */
-els.recentsBtn.addEventListener('click', e => {
-  e.stopPropagation();
-  toggleRecentsMenu();
-});
-els.recentsMenu.addEventListener('click', e => {
-  const item = e.target.closest('.rec-item');
-  if (!item) return;
-  const id = item.dataset.id;
-  toggleRecentsMenu(false);
-  // Selecting a recent re-opens it in the preview drawer.
-  openPreview(id);
-  const card = document.querySelector(`.card[data-id="${CSS.escape(id)}"]`);
-  if (card) card.scrollIntoView({ behavior: 'smooth', block: 'center' });
-});
-// Clicking a menu item (now opens in a new tab) closes the Edició menu.
-els.configMenu.addEventListener('click', e => {
-  if (e.target.closest('.config-item')) toggleConfigMenu(false);
-});
-// Click outside closes the dropdowns.
-document.addEventListener('click', e => {
-  if (!els.recentsMenu.hidden && !els.recentsWrap.contains(e.target)) {
-    toggleRecentsMenu(false);
-  }
-  if (!els.configMenu.hidden && !els.configWrap.contains(e.target)) {
-    toggleConfigMenu(false);
-  }
-});
-
 window.addEventListener('popstate', () => {
-  syncFromUrl();
-  renderAll();
+  const id = new URLSearchParams(location.search).get('open');
+  if (!id && visorMat && visorMat.dlg.open) visorMat.dlg.close();
+  const nou = estatDe(location.search);
+  if (adreca(nou) !== adreca(est)) { est = nou; pinta(); }
+  if (cataleg.perId[id]) obreVisor([id], id);
 });
 
-/* ═══════════════════════════════════════════════════════════════════
-   INIT
-   ═══════════════════════════════════════════════════════════════════ */
-
-async function loadManifest() {
-  const res = await fetch(MANIFEST_URL, { cache: 'no-cache' });
-  if (!res.ok) throw new Error(`HTTP ${res.status} en carregar ${MANIFEST_URL}`);
-  const data = await res.json();
-  // Validate basics
-  if (!data.vocabulary || !Array.isArray(data.files)) {
-    throw new Error('Manifest invàlid: falta "vocabulary" o "files".');
-  }
-  // IMPORTANT: les etiquetes s'han d'assignar ABANS de construir els blobs.
-  // label() llegeix state.vocabLabels; si encara és buit, cau al fallback
-  // (slug → "Text Capitalitzat") i les etiquetes reals del vocabulari mai
-  // entren a l'índex de cerca. Amb 167 fitxes això deixava fora paraules com
-  // "teorema", "1r", "2n", "3r", "4t", "resolució" o "socioemocional":
-  // cercar "1r ESO" retornava 11 resultats en comptes de 51.
-  state.vocabLabels = data.vocabulary_labels || {};
-  // Build search blob per file
-  for (const f of data.files) {
-    const parts = [
-      f.title || '', f.notes || '',
-      ...(f.courses || []).map(label),
-      label(f.origin || ''),
-      label(f.math_sense || ''),
-      ...(f.activities || []).map(label),
-      label(f.type || ''),
-      // Also include raw values so people can search "1ESO" literally
-      ...(f.courses || []),
-      f.origin || '', f.math_sense || '',
-      ...(f.activities || []),
-      f.type || '', f.format || ''
-    ];
-    f._blob = normalize(parts.join(' '));
-    // Blobs parcials per ponderar el rànquing (E2): títol × 3, camps principals × 2, notes × 1
-    f._blobTitle = normalize(f.title || '');
-    f._blobMain  = normalize([
-      ...(f.courses || []).map(label),
-      label(f.origin || ''),
-      label(f.math_sense || ''),
-      ...(f.activities || []).map(label),
-      label(f.type || ''),
-      ...(f.courses || []),
-      f.origin || '', f.math_sense || '',
-      ...(f.activities || []),
-      f.type || '', f.format || ''
-    ].join(' '));
-  }
-  return data;
-}
-
-function showLoading() {
-  els.results.innerHTML = Array.from({length: 5}).map(() => `<li class="skel"></li>`).join('');
-}
-
-function showError(err) {
-  els.results.innerHTML = `
-    <li class="state-error">
-      <p><strong>No s'ha pogut carregar el manifest.</strong></p>
-      <p>${escHtml(err.message)}</p>
-      <p>Comprova que <code>${escHtml(MANIFEST_URL)}</code> existeixi i sigui accessible.</p>
-    </li>`;
-}
-
-async function init() {
-  showLoading();
-  // Wire the static mode toggle (it lives in the topbar, not in the rail).
-  $('mode-basic').onclick    = () => setMode('basic');
-  $('mode-advanced').onclick = () => setMode('advanced');
-  try {
-    // Restaure ui mode from localStorage (default: basic).
-    try {
-      const saved = localStorage.getItem('material:uiMode');
-      if (saved === 'basic' || saved === 'advanced') state.uiMode = saved;
-    } catch (e) {}
-    // loadManifest() ja ha assignat state.vocabLabels (cal per als blobs).
-    state.manifest = await loadManifest();
-    syncFromUrl();
-    renderAll();
-    // Scroll-to-open if preview was deep-linked
-    if (state.openId) {
-      setTimeout(() => {
-        const card = document.querySelector(`.card[data-id="${CSS.escape(state.openId)}"]`);
-        if (card) card.scrollIntoView({ behavior: 'smooth', block: 'center' });
-      }, 100);
-    }
-  } catch (err) {
-    console.error(err);
-    showError(err);
-  }
-}
-
-init();
+/* ═══ ARRENCADA ═══════════════════════════════════════════════════════ */
+est = estatDe(location.search);
+carregaCataleg().then(() => {
+  indexa();
+  pinta();
+  const id = new URLSearchParams(location.search).get('open');
+  if (cataleg.perId[id]) obreVisor([id], id);
+}).catch(err => {
+  console.error(err);
+  $('vista').innerHTML = `<p class="avis error">No s'ha pogut carregar el catàleg. Torna-ho a provar d'aquí a una estona.</p>`;
+});
 </script>
 </body>
 </html>

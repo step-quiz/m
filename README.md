@@ -1,79 +1,63 @@
-# Material de Matemàtiques — INS Miquel Tarradell
+# m — Mathematics material library (INS Miquel Tarradell)
 
-Catàleg web del material de matemàtiques del departament: un cercador del material
-(allotjat majoritàriament a Google Drive) més un conjunt d'eines per catalogar-lo,
-editar el catàleg i treballar amb les proves de Competències Bàsiques (CB).
+Static web app at <https://m.step-quiz.net/> for the Mathematics department of a Catalan
+secondary school. It indexes the department's ESO material (files live in Google Drive; this
+repo only stores references), and connects the syllabus with Florence tasks and with the
+official Catalan basic-competence tests (*proves CB*).
 
-Tot és **HTML + CSS + JavaScript pur (vanilla)**, sense framework, sense `npm` i
-**sense pas de compilació**. Cada pàgina és un fitxer `.html` autocontingut.
+Audience: the department's own teachers. Drive files require the school account, by design.
+Scope: ESO only (12–16). Batxillerat entries were retired in Dec 2026 (`arxiu/batxillerat.json`).
 
-> Per a la referència tècnica detallada (esquemes de dades, dependències, particularitats),
-> vegeu [`ARQUITECTURA.md`](ARQUITECTURA.md).
-> Per a les tasques de manteniment del dia a dia (editar el catàleg, afegir material,
-> publicar canvis), vegeu [`MANTENIMENT.md`](MANTENIMENT.md).
+Stack: HTML + CSS + vanilla JS, no framework, no build, no backend. Hosted on Cloudflare
+Pages, which publishes every commit on `main`. UI and code comments are in Catalan; Markdown is
+in English.
 
----
+## Pages
 
-## Les pàgines
-
-| Fitxer | Què és | Per a qui |
-|---|---|---|
-| `index.html` | **Cercador**. Cerca per paraula clau + filtres (curs, origen, sentit, format, tipus, activitat). Previsualització lateral del Drive i enllaços per obrir. El botó «Copia l'enllaç d'aquesta cerca» dona una adreça que obre la mateixa llista (per passar-la a un company). | Tot el professorat |
-| `repartiment.html` | **Repartiment de continguts**. Consulta els continguts matemàtics assignats a cada curs de l'ESO (1r–4t), organitzats per sentit matemàtic. Cada contingut pot dur dues icones: a l'esquerra, el material del catàleg; a la dreta, la seqüència de pràctica a `florence-cb.html`. | Tot el professorat |
-| `afegir-material.html` | **Editor del manifest**. Afegeix, edita i elimina entrades del catàleg, gestiona el vocabulari, valida i descarrega el `manifest.json`. | Qui manté el catàleg |
-| `extreu-json.html` | **Catalogador amb IA**. Puja un PDF/DOCX i Gemini en proposa l'entrada de manifest (títol, curs, activitats…). Cal una clau de Gemini. | Qui manté el catàleg |
-| `banc-cb.html` | **Banc d'ítems CB**. Filtra blocs de preguntes de proves CB i exporta un PDF per a l'alumnat (sense respostes). | Tot el professorat |
-| `eliminar-curs.html` | **Eliminador de curs**. Treu la referència a un curs acadèmic (p. ex. `2024-25`) d'un PDF o DOCX, tot client-side. | Tot el professorat |
-| `florence-cb.html` | **Florence i proves CB**, amb dues entrades i el curs dels alumnes com a filtre comú. *Per contingut:* tries un contingut del repartiment (p. ex. el teorema de Pitàgores de 2n) i et proposa la tasca Florence que el treballa, l'activitat focus que ataca l'error típic (si n'hi ha), les preguntes CB que el consoliden i el material del catàleg. *Per sessió Florence:* per a cada sessió, la fitxa de l'alumnat, les preguntes CB recomanades (PNG) i les sessions relacionades. Hi ha sessions pensades per als quatre cursos: 11 de 2n, 11 de 3r i, des de l'octubre del 2026, la primera de 1r («Sanefes») i la primera de 4t («Qui té la raó?»). | Tot el professorat |
-| `examen-recuperacio.html` | **Generador d'exàmens de recuperació** del curs anterior (1r/2n/3r ESO). Filtra el banc de recuperació per curs, sentit/tema i dificultat, el professor marca les preguntes i descarrega un `.docx` amb una imatge per pregunta (numeració nativa de Word + espai de resposta configurable). | Tot el professorat |
-| `alimentar-banc.html` | **Crear preguntes a partir d'imatges** (amb IA). Puja fotos d'exercicis; Gemini en transcriu el text i n'aïlla les figures. Cada pregunta es **re-renderitza** en tipografia uniforme (text + figura). Permet editar, agrupar diverses en una, i exportar: o bé un fragment (`Exporta .zip`), o bé el banc sencer amb la versió incrementada (`Actualitza JSON`). Cal una clau de Gemini. | Qui manté el banc de recuperació |
-
-## Els fitxers de dades i utilitats compartides
-
-| Fitxer / carpeta | Contingut |
+| File | Role |
 |---|---|
-| `manifest.json` | El catàleg: vocabulari, etiquetes, configuració dels filtres i la llista de materials. **Font de veritat del cercador.** |
-| `repartiment-data.js` | Dades del repartiment de continguts (estructura per curs, sentit, tema i ítems). **Font de veritat** de `repartiment.html`; també la llegeix `florence-cb.html`. |
-| `pipeline-data.js` | Pont entre el repartiment, Florence i les CB: els «fils didàctics» (`PIPELINES`) i quins toca cada contingut (`CONTINGUT_PIPELINE`). El fan servir `florence-cb.html` i `repartiment.html`. |
-| `common.js` | Utilitats compartides (escapament d'HTML, normalització de text, `FILTER_GROUPS`, vocabulari de reserva…). El carreguen totes les pàgines que les fan servir, i cap no en té còpies pròpies (`valida-dades.js` ho comprova). |
-| `cb-items.json` | El banc de proves CB que consumeix `banc-cb.html`. Es genera amb `genera_cb_items.py`. |
-| `cb/data/` | Còpia local (palatitzada) de les 302 imatges del banc CB, perquè `banc-cb.html` funcioni sense connexió. La fa `genera_cb_items.py --imatges`. |
-| `cb-img/` | 169 imatges PNG (`CB1.png … CB218.png`) que fa servir `florence-cb.html`. |
-| `recuperacio-items.json` | El banc de preguntes de recuperació que consumeixen `examen-recuperacio.html` i `alimentar-banc.html`. Cada pregunta és **una imatge**. Té un camp `versio` (`"1.x"`) que `alimentar-banc.html` incrementa en actualitzar el banc. |
-| `recuperacio-img/` | Els PNG de les preguntes de recuperació (un per pregunta), referenciats pel camp `figura` de cada ítem. |
-| `lib/jszip.min.js` | Llibreria `jszip` servida en local; la fan servir `examen-recuperacio.html`, `alimentar-banc.html` i `eliminar-curs.html`. |
-| `lib/pdf-lib.min.js` | Llibreria `pdf-lib` servida en local; la fan servir `banc-cb.html` i `eliminar-curs.html`. |
-| `lib/pdf.min.js`, `lib/pdf.worker.min.js` | `pdf.js` servit en local; el fa servir `eliminar-curs.html`. |
-| `lib/mammoth.browser.min.js` | `mammoth` 1.8.0, que fa servir `extreu-json.html` per llegir els DOCX. |
-| `retalla_cb.py` | Retalla els enunciats i les preguntes dels PDF oficials d'una prova CB. |
-| `genera_cb_items.py` | Refà `cb-items.json` a partir del `preguntes.json` del projecte CB. |
-| `make_cb_card.py` | Compon les targetes `cb-img/CB<id>.png` que mostra `florence-cb.html`. |
-| `divideix_focus.py` | Divideix el DOCX d'«Activitats focus» d'un bloc de Florence en un DOCX i un PDF per activitat i en proposa les entrades del `PAYLOAD`. |
-| `valida-dades.js` | `node valida-dades.js` — comprova que totes les dades lliguen entre elles i imprimeix les xifres que apareixen escrites als `.md`. Executa'l abans de qualsevol commit que toqui dades. |
-| `ACTUALITZACIO-ANUAL.md` | Com incorporar les proves CB de l'any i les sessions Florence noves. |
+| `index.html` | **Materials** (home). Course → topic → list, or free search. |
+| `florence-cb.html` | **Florence i CB**. Pick a syllabus item (or a Florence session) → task, focus activity, CB questions, catalogue material. |
+| `banc-cb.html` | **Banc CB**. Filter the CB questions by topic; select, project, export to PDF. |
+| `classe.html` | **La meva classe**. The teacher's ordered list of materials; printable and shareable by URL. |
+| `404.html` | Served by Cloudflare for unknown paths. Without it, Pages answers `index.html` with status 200. |
+| `afegir-material.html` | Catalogue editor. Edits `manifest.json` in memory and downloads it. |
+| `extreu-json.html` | Proposes a catalogue entry for a PDF/DOCX with Gemini (the user's own API key). |
+| `eliminar-curs.html` | Removes text such as «2025-26» from a PDF or DOCX, client-side. |
 
-## Contrasenya (desactivada)
+## Shared code and data
 
-`repartiment.html` estava protegit amb contrasenya (`auth.js`), però ara és públic: `auth.js`
-ja no és al repositori i a la pàgina només en queda la línia comentada. Vegeu
-[`ARQUITECTURA.md`](ARQUITECTURA.md) §4c per reactivar-la.
+| File | Role |
+|---|---|
+| `common.css`, `common.js` | Design tokens and components; header, helpers, browser storage. Loaded by every page. |
+| `materials.js` | Catalogue loading, material viewer, favourites. |
+| `cb.js` | CB questions: loading, full-screen viewer, class tally, PNG and PDF export. |
+| `eines.css` | Styles shared by the three editing tools only. |
+| `manifest.json` | **Source of truth** of the catalogue: vocabulary, labels, topic blocks, entries. |
+| `repartiment-data.js` | Syllabus: course → sense → topic → items. |
+| `pipeline-data.js` | Didactic threads linking syllabus items, sessions, CB questions and catalogue topics. |
+| `florence-data.js` | Florence sessions, relations between them, focus activities. |
+| `cb-items.json` | CB questions. **Generated** by `genera_cb_items.py`; never edit by hand. |
+| `cb-textos.js` | Hand-written CB texts: activity titles and one description per question. |
+| `cb/data/` | Statement and question images. |
+| `lib/` | Vendored libraries: pdf-lib, pdf.js, jszip, mammoth. No CDN is used. |
+| `arxiu/` | Retired data. No page reads it. |
+| `valida-dades.js` | Consistency checks. Run it after any change. |
+| `genera_cb_items.py`, `divideix_focus.py` | Offline scripts for the yearly update. The one that cuts the test PDFs, `retalla_cb.py`, lives in the `cb` repo. |
 
-## Stack i desplegament
+## Run and check
 
-- **Sense build.** Fitxers estàtics; s'obren directament al navegador, però **cal servir-los per HTTP(S)** (no per `file://`), perquè el cercador i el banc CB llegeixen els seus JSON amb `fetch()`.
-- **Allotjament:** repositori a **GitHub** → desplegament automàtic a **Cloudflare Pages**.
-  Publicar un canvi = fer *commit* del fitxer modificat (normalment `manifest.json`); Cloudflare redesplega sol.
-- **Idioma:** tota la interfície i els comentaris del codi són en català.
+```
+node valida-dades.js          # exit code 1 on any error
+python3 -m http.server 8000   # pages use fetch(): file:// does not work
+```
 
-## Dependències externes (resum)
+## Documentation
 
-L'aplicació depèn d'internet per a les seves funcions principals:
-
-- **Google Drive / Docs** — previsualització i obertura del material.
-- **`cb.step-quiz.net`** — enllaços a les proves CB. Les imatges del banc ja són al repositori (`cb/data/`).
-- **`generativelanguage.googleapis.com`** (Gemini) — la catalogació amb IA.
-
-Vegeu el mapa complet de dependències a [`ARQUITECTURA.md`](ARQUITECTURA.md#dependències-per-pàgina).
+- [`ARCHITECTURE.md`](ARCHITECTURE.md): data contracts, URL contracts, invariants, traps.
+- [`MAINTENANCE.md`](MAINTENANCE.md): recipes for everyday changes and for delivering a ZIP.
+- [`ANNUAL-UPDATE.md`](ANNUAL-UPDATE.md): new CB tests and new Florence sessions.
+- [`BACKLOG.md`](BACKLOG.md): pending ideas and decisions that must not be reopened.
 
 <!-- atribucio-centre:inici -->
 

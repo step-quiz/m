@@ -1,6 +1,6 @@
 {
-  "version": 4,
-  "generated": "2026-10-05",
+  "version": 5,
+  "generated": "2026-12-23",
   "folder_url": "https://drive.google.com/drive/folders/1WjqddjN3uQhO7zUXzRKwDmBia6jqCUdy",
   "vocabulary": {
     "origin": [
@@ -27,10 +27,7 @@
       "2ESO",
       "3ESO",
       "4ESO",
-      "1Bat",
-      "2Bat",
       "ESO",
-      "Bat",
       "primaria",
       "SIEI",
       "aula-acollida"
@@ -41,7 +38,6 @@
       "espacial",
       "estocastic",
       "numeric",
-      "analitic",
       "socio-emocional"
     ],
     "activity": [
@@ -89,51 +85,15 @@
       "probabilitat-basica",
       "combinatoria",
       "nombres-reals",
-      "nombres-complexos",
       "logaritmes-exponencials",
       "successions",
       "progressions",
       "identitats-trigonometriques",
-      "equacions-trigonometriques",
       "sinus-cosinus",
-      "funcions-trigonometriques",
       "vectors-pla",
-      "geometria-analitica-pla",
       "rectes-pla",
-      "coniques",
       "funcio-exponencial-logaritmica",
-      "funcions-racionals",
-      "funcio-valor-absolut",
-      "funcions-trossos",
-      "limits",
-      "continuitat",
-      "asimptotes",
-      "estudi-funcio",
-      "derivades",
-      "regla-cadena",
-      "derivades-successives",
-      "aplicacions-derivada",
-      "optimitzacio",
-      "integrals",
-      "metodes-integracio",
-      "integral-definida",
-      "calcul-arees",
-      "matrius",
-      "determinants",
-      "sistemes-lineals-gauss",
-      "rouche-frobenius",
-      "vectors-espai",
-      "producte-escalar",
-      "producte-vectorial-mixt",
-      "rectes-plans-espai",
-      "distancies-angles",
       "probabilitat-condicionada",
-      "teorema-bayes",
-      "variables-aleatories",
-      "distribucio-binomial",
-      "distribucio-normal",
-      "inferencia-estadistica",
-      "contrast-hipotesis",
       "circumferencia-cercle",
       "angles"
     ],
@@ -156,11 +116,11 @@
     "miquel-tarradell": "Miquel Tarradell",
     "florence": "Florence",
     "nrich": "NRICH",
-    "geogebra": "Geogebra",
+    "geogebra": "GeoGebra",
     "bogdan": "Bogdan",
     "fem-matematiques": "Fem Mates",
     "mmaca": "MMACA",
-    "g-morales": "G.Morales",
+    "g-morales": "G. Morales",
     "ins-gelida": "INS Gelida",
     "reptes-mates": "Reptes wsp",
     "pdf": "PDF",
@@ -169,10 +129,7 @@
     "2ESO": "2n ESO",
     "3ESO": "3r ESO",
     "4ESO": "4t ESO",
-    "1Bat": "1r Bat",
-    "2Bat": "2n Bat",
     "ESO": "ESO",
-    "Bat": "Bat",
     "primaria": "Primària",
     "SIEI": "SIEI",
     "aula-acollida": "Aula d'acollida",
@@ -181,7 +138,6 @@
     "espacial": "Espacial",
     "estocastic": "Estocàstic",
     "numeric": "Numèric",
-    "analitic": "Analític",
     "socio-emocional": "Socioemocional",
     "nombres-naturals": "Nombres naturals",
     "nombres-enters": "Nombres enters",
@@ -227,51 +183,15 @@
     "probabilitat-basica": "Probabilitat bàsica",
     "combinatoria": "Combinatòria",
     "nombres-reals": "Nombres reals",
-    "nombres-complexos": "Nombres complexos",
     "logaritmes-exponencials": "Logaritmes i exponencials",
     "successions": "Successions",
     "progressions": "Progressions aritmètiques i geomètriques",
     "identitats-trigonometriques": "Identitats trigonomètriques",
-    "equacions-trigonometriques": "Equacions trigonomètriques",
     "sinus-cosinus": "Teorema del sinus i del cosinus",
-    "funcions-trigonometriques": "Funcions trigonomètriques",
     "vectors-pla": "Vectors al pla",
-    "geometria-analitica-pla": "Geometria analítica al pla",
     "rectes-pla": "Rectes al pla",
-    "coniques": "Còniques",
     "funcio-exponencial-logaritmica": "Funció exponencial i logarítmica",
-    "funcions-racionals": "Funcions racionals",
-    "funcio-valor-absolut": "Funció valor absolut",
-    "funcions-trossos": "Funcions a trossos",
-    "limits": "Límits de funcions",
-    "continuitat": "Continuïtat",
-    "asimptotes": "Asímptotes",
-    "estudi-funcio": "Estudi de funció",
-    "derivades": "Derivades",
-    "regla-cadena": "Regla de la cadena",
-    "derivades-successives": "Derivades successives",
-    "aplicacions-derivada": "Aplicacions de la derivada",
-    "optimitzacio": "Optimització",
-    "integrals": "Integrals",
-    "metodes-integracio": "Mètodes d'integració",
-    "integral-definida": "Integral definida",
-    "calcul-arees": "Càlcul d'àrees",
-    "matrius": "Matrius",
-    "determinants": "Determinants",
-    "sistemes-lineals-gauss": "Sistemes lineals (Gauss)",
-    "rouche-frobenius": "Teorema de Rouché-Frobenius",
-    "vectors-espai": "Vectors a l'espai",
-    "producte-escalar": "Producte escalar",
-    "producte-vectorial-mixt": "Producte vectorial i mixt",
-    "rectes-plans-espai": "Rectes i plans a l'espai",
-    "distancies-angles": "Distàncies i angles",
     "probabilitat-condicionada": "Probabilitat condicionada",
-    "teorema-bayes": "Teorema de Bayes",
-    "variables-aleatories": "Variables aleatòries",
-    "distribucio-binomial": "Distribució binomial",
-    "distribucio-normal": "Distribució normal",
-    "inferencia-estadistica": "Inferència estadística",
-    "contrast-hipotesis": "Contrast d'hipòtesis",
     "exercici": "Exercici",
     "exercici-solucions": "Exercici amb solucions",
     "dossier": "Dossier",
@@ -281,7 +201,7 @@
     "teoria": "Teoria",
     "examen-estructura": "Estructura d'examen",
     "examen-correccio": "Correcció d'examen",
-    "circumferencia-cercle": "Circumferència i/o cercle",
+    "circumferencia-cercle": "Circumferència i cercle",
     "web": "Prova competencial",
     "proves-cb": "Proves CB",
     "prova-cb": "Prova CB",
@@ -291,41 +211,6 @@
     "focus": "Activitat focus"
   },
   "files": [
-    {
-      "title": "Eixos de coordenades",
-      "id": "eixos-1",
-      "drive_id": "1-SkPJcxjULavYU8wayt_uri4hkMary6476BI-EZ_aFI",
-      "format": "doc",
-      "origin": "miquel-tarradell",
-      "courses": [
-        "ESO",
-        "Bat"
-      ],
-      "math_sense": "espacial",
-      "activities": [
-        "geometria-pla-cartesia"
-      ],
-      "type": "dossier",
-      "year": 2026,
-      "notes": "Eixos de coordenades"
-    },
-    {
-      "title": "Teorema de Pitàgores",
-      "id": "teorema-de-pitagores-1",
-      "drive_id": "1BLWEO4wgCSTUOcMJ40a5SOpEmhJbx5TvtenNe9yX8QY",
-      "format": "pdf",
-      "origin": "miquel-tarradell",
-      "courses": [
-        "2ESO"
-      ],
-      "math_sense": "mesura",
-      "activities": [
-        "arees-perimetres",
-        "pitagores"
-      ],
-      "type": "exercici",
-      "year": 2026
-    },
     {
       "title": "Àrea i perímetre",
       "id": "area-i-perimetre-1",
@@ -344,7 +229,7 @@
       "type": "dossier"
     },
     {
-      "title": "Potencies i arrels",
+      "title": "Potències i arrels",
       "id": "potencies-i-arrels",
       "drive_id": "1hp1bEIbNMURb7-cjseXfz1CN-rieMu-y",
       "format": "pdf",
@@ -454,55 +339,6 @@
       "type": "dossier"
     },
     {
-      "title": "Perímetre de circumferència i àrea de cercle",
-      "id": "perimetre-de-circumferencia-i-area-de-cercle",
-      "drive_id": "1xBq1mfl_DuvI6UKbNS7xcY8mr0Cphf55byZZ87bFgFk",
-      "format": "doc",
-      "origin": "miquel-tarradell",
-      "courses": [
-        "2ESO"
-      ],
-      "math_sense": "mesura",
-      "activities": [
-        "figures-planes",
-        "arees-perimetres",
-        "circumferencia-cercle"
-      ],
-      "type": "dossier"
-    },
-    {
-      "title": "Distància entre 2 rectes que es creuen",
-      "id": "distancia-entre-2-rectes-que-es-creuen",
-      "drive_id": "1lFO8DqN1tzXbOMyEAS5xJWI2jhljqeLJ",
-      "format": "pdf",
-      "origin": "ins-gelida",
-      "courses": [
-        "2Bat"
-      ],
-      "math_sense": "mesura",
-      "activities": [
-        "rectes-plans-espai",
-        "distancies-angles"
-      ],
-      "type": "teoria"
-    },
-    {
-      "title": "Polinomis",
-      "id": "polinomis",
-      "drive_id": "1gvQTBZuP7Z0kDrehdjg2NoJ8EY47fb3S",
-      "format": "pdf",
-      "origin": "bogdan",
-      "courses": [
-        "1Bat"
-      ],
-      "math_sense": "algebraic",
-      "activities": [
-        "monomis-polinomis",
-        "factoritzacio"
-      ],
-      "type": "dossier"
-    },
-    {
       "title": "Trigonometria",
       "id": "trigonometria",
       "drive_id": "1ksIBtQ1uSvOEPoIUdMwnZKlTgiEihjWW",
@@ -517,22 +353,6 @@
         "triangles-rectangles",
         "identitats-trigonometriques",
         "sinus-cosinus"
-      ],
-      "type": "dossier"
-    },
-    {
-      "title": "Derivades",
-      "id": "derivades",
-      "drive_id": "1QfYuW6MIlisY6uzamACYfpX7ju6e-ZGx",
-      "format": "pdf",
-      "origin": "bogdan",
-      "courses": [
-        "2Bat"
-      ],
-      "math_sense": "algebraic",
-      "activities": [
-        "derivades",
-        "regla-cadena"
       ],
       "type": "dossier"
     },
@@ -559,8 +379,7 @@
       "format": "pdf",
       "origin": "fem-matematiques",
       "courses": [
-        "ESO",
-        "Bat"
+        "ESO"
       ],
       "math_sense": "estocastic",
       "activities": [
@@ -602,7 +421,7 @@
       ],
       "type": "exercici",
       "year": 2026,
-      "notes": "NRICH: Painted Cube"
+      "notes": "A NRICH: Painted Cube."
     },
     {
       "title": "Equacions amb símbols",
@@ -622,7 +441,7 @@
       ],
       "type": "exercici",
       "year": 2026,
-      "notes": "NRICH: What's it Worth?"
+      "notes": "A NRICH: What's it Worth?"
     },
     {
       "title": "Múltiples i divisors (joc en parella)",
@@ -641,7 +460,7 @@
       ],
       "type": "exercici",
       "year": 2026,
-      "notes": "NRICH: Factors and Multiples Game (parella)"
+      "notes": "A NRICH: Factors and Multiples Game (parella)."
     },
     {
       "title": "Múltiples i divisors (joc individual)",
@@ -660,7 +479,7 @@
       ],
       "type": "exercici",
       "year": 2026,
-      "notes": "NRICH: Factors and Multiples Game (individual)"
+      "notes": "A NRICH: Factors and Multiples Game (individual)."
     },
     {
       "title": "Trencaclosques de múltiples i divisors",
@@ -678,7 +497,7 @@
       ],
       "type": "exercici",
       "year": 2026,
-      "notes": "NRICH: Factors and Multiples Puzzle"
+      "notes": "A NRICH: Factors and Multiples Puzzle."
     },
     {
       "title": "Sumes de nombres consecutius",
@@ -697,7 +516,7 @@
       ],
       "type": "exercici",
       "year": 2026,
-      "notes": "NRICH: Summing Consecutive Numbers"
+      "notes": "A NRICH: Summing Consecutive Numbers."
     },
     {
       "title": "Àrea de quadrats inclinats i teorema de Pitàgores",
@@ -717,7 +536,7 @@
       ],
       "type": "exercici",
       "year": 2026,
-      "notes": "NRICH: Tilted Squares"
+      "notes": "A NRICH: Tilted Squares."
     },
     {
       "title": "Vèrtexs en quadrats",
@@ -736,7 +555,7 @@
       ],
       "type": "exercici",
       "year": 2026,
-      "notes": "NRICH: Opposite Vertices - Squares"
+      "notes": "A NRICH: Opposite Vertices - Squares."
     },
     {
       "title": "Vèrtexs en rombes",
@@ -755,7 +574,7 @@
       ],
       "type": "exercici",
       "year": 2026,
-      "notes": "NRICH: Opposite Vertices - Rhombuses"
+      "notes": "A NRICH: Opposite Vertices - Rhombuses."
     },
     {
       "title": "Parells, senars, probabilitat i joc just",
@@ -773,7 +592,7 @@
       ],
       "type": "exercici",
       "year": 2026,
-      "notes": "NRICH: Odds and Evens"
+      "notes": "A NRICH: Odds and Evens."
     },
     {
       "title": "Endevinar edat i equacions de 2n grau",
@@ -791,7 +610,7 @@
       ],
       "type": "exercici",
       "year": 2026,
-      "notes": "NRICH: How Old Am I?"
+      "notes": "A NRICH: How Old Am I?"
     },
     {
       "title": "Patrons de llumins",
@@ -810,7 +629,7 @@
       ],
       "type": "exercici",
       "year": 2026,
-      "notes": "NRICH: Seven Squares"
+      "notes": "A NRICH: Seven Squares."
     },
     {
       "title": "Patrons de llumins (fórmula general)",
@@ -829,7 +648,7 @@
       ],
       "type": "exercici",
       "year": 2026,
-      "notes": "NRICH: Seven Squares - More Patterns"
+      "notes": "A NRICH: Seven Squares - More Patterns."
     },
     {
       "title": "Successions hexagonals",
@@ -848,7 +667,7 @@
       ],
       "type": "exercici",
       "year": 2026,
-      "notes": "NRICH: Steel Cables"
+      "notes": "A NRICH: Steel Cables."
     },
     {
       "title": "Simetria i recompte",
@@ -867,7 +686,7 @@
       ],
       "type": "exercici",
       "year": 2026,
-      "notes": "NRICH: Attractive Tablecloths"
+      "notes": "A NRICH: Attractive Tablecloths."
     },
     {
       "title": "Simetria i recompte (plantilles)",
@@ -885,7 +704,7 @@
       ],
       "type": "exercici",
       "year": 2026,
-      "notes": "NRICH: Attractive Tablecloths - templates"
+      "notes": "A NRICH: Attractive Tablecloths - templates."
     },
     {
       "title": "Perímetre amb llenguatge algebraic",
@@ -904,7 +723,7 @@
       ],
       "type": "exercici",
       "year": 2026,
-      "notes": "NRICH: Perimeter Expressions"
+      "notes": "A NRICH: Perimeter Expressions."
     },
     {
       "title": "Vectors i quadrats",
@@ -913,8 +732,7 @@
       "format": "pdf",
       "origin": "nrich",
       "courses": [
-        "4ESO",
-        "1Bat"
+        "4ESO"
       ],
       "math_sense": "espacial",
       "activities": [
@@ -922,7 +740,7 @@
       ],
       "type": "exercici",
       "year": 2026,
-      "notes": "NRICH: Vector Journeys"
+      "notes": "A NRICH: Vector Journeys."
     },
     {
       "title": "Operacions amb daus",
@@ -940,7 +758,7 @@
       ],
       "type": "exercici",
       "year": 2026,
-      "notes": "NRICH: Dicey Operations"
+      "notes": "A NRICH: Dicey Operations."
     },
     {
       "title": "Operacions amb daus (full de joc)",
@@ -958,7 +776,7 @@
       ],
       "type": "exercici",
       "year": 2026,
-      "notes": "NRICH: Dicey Operations - scoring sheet"
+      "notes": "A NRICH: Dicey Operations - scoring sheet."
     },
     {
       "title": "Àrea de triangles isòsceles",
@@ -977,7 +795,7 @@
       ],
       "type": "exercici",
       "year": 2026,
-      "notes": "NRICH: Isosceles Triangles"
+      "notes": "A NRICH: Isosceles Triangles."
     },
     {
       "title": "Mitjana, mediana i moda",
@@ -995,7 +813,7 @@
       ],
       "type": "exercici",
       "year": 2026,
-      "notes": "NRICH: M, M and M"
+      "notes": "A NRICH: M, M and M."
     },
     {
       "title": "Producte de nombres consecutius",
@@ -1014,7 +832,7 @@
       ],
       "type": "exercici",
       "year": 2026,
-      "notes": "NRICH: Pair Products"
+      "notes": "A NRICH: Pair Products."
     },
     {
       "title": "Taules de multiplicar desplaçades",
@@ -1033,7 +851,7 @@
       ],
       "type": "exercici",
       "year": 2026,
-      "notes": "NRICH: Shifting Times Tables"
+      "notes": "A NRICH: Shifting Times Tables."
     },
     {
       "title": "Prova CB 2n ESO 2024 (pràctica)",
@@ -1108,6 +926,30 @@
       "notes": "Prova de competències bàsiques de Catalunya · mode pràctica (amb pistes)"
     },
     {
+      "title": "Prova CB 2n ESO 2026 (pràctica)",
+      "id": "prova-cb-2eso-2026",
+      "format": "web",
+      "origin": "proves-cb",
+      "url": "https://cb.step-quiz.net/test.html?p=1&nivell=2eso&any=2026",
+      "courses": [
+        "2ESO"
+      ],
+      "type": "prova-cb",
+      "notes": "Prova de competències bàsiques de Catalunya · mode pràctica (amb pistes)"
+    },
+    {
+      "title": "Prova CB 4t ESO 2026 (pràctica)",
+      "id": "prova-cb-4eso-2026",
+      "format": "web",
+      "origin": "proves-cb",
+      "url": "https://cb.step-quiz.net/test.html?p=1&nivell=4eso&any=2026",
+      "courses": [
+        "4ESO"
+      ],
+      "type": "prova-cb",
+      "notes": "Prova de competències bàsiques de Catalunya · mode pràctica (amb pistes)"
+    },
+    {
       "title": "Semblança de figures",
       "id": "semblanca-de-figures",
       "drive_id": "1hUZn-c8qpzsrge8yJ6vYpulzF5HTKJ4HfOKDGAXjDas",
@@ -1142,7 +984,7 @@
       "type": "exercici"
     },
     {
-      "title": "Podem construir-ho",
+      "title": "Podem construir-ho?",
       "id": "fl-2eso-s02-podem-construir-ho",
       "drive_id": "1CUd5CKph1V1A156qR2RVUGmaZ2iomowI",
       "format": "pdf",
@@ -1174,7 +1016,7 @@
       "type": "exercici"
     },
     {
-      "title": "Fem matemàtiques (2ESO)",
+      "title": "Fem matemàtiques (tauler i fitxes)",
       "id": "fl-2eso-s04-fem-matematiques",
       "drive_id": "1ctBhFdoSI-ArPZVr_lY7_nHppK_Lkl1k",
       "format": "pdf",
@@ -1184,9 +1026,7 @@
       ],
       "math_sense": "numeric",
       "activities": [
-        "fraccions",
-        "percentatges",
-        "proporcionalitat"
+        "combinatoria"
       ],
       "type": "exercici"
     },
@@ -1240,7 +1080,7 @@
       "type": "exercici"
     },
     {
-      "title": "Ruta a l'infinit",
+      "title": "Ruta a l'infinit!",
       "id": "fl-2eso-s07-ruta-a-linfinit",
       "drive_id": "1Y8tb6UA-Ai1D_YGDuyXveIEuuIzPOBw4",
       "format": "pdf",
@@ -1266,13 +1106,14 @@
       ],
       "math_sense": "algebraic",
       "activities": [
-        "concepte-funcio",
-        "funcio-lineal"
+        "fraccions",
+        "potencies",
+        "llenguatge-algebraic"
       ],
       "type": "exercici"
     },
     {
-      "title": "Fent el prèssec",
+      "title": "Fent el préssec",
       "id": "fl-2eso-s09-fent-el-pressec",
       "drive_id": "1aHmJDZ8fR95Pv4e2d6YHuNEqEhr4KxPk",
       "format": "pdf",
@@ -1280,10 +1121,10 @@
       "courses": [
         "2ESO"
       ],
-      "math_sense": "espacial",
+      "math_sense": "numeric",
       "activities": [
-        "figures-planes",
-        "arees-perimetres"
+        "fraccions",
+        "divisibilitat"
       ],
       "type": "exercici"
     },
@@ -1380,14 +1221,13 @@
       ],
       "math_sense": "algebraic",
       "activities": [
-        "funcio-lineal",
         "successions",
-        "progressions"
+        "combinatoria"
       ],
       "type": "exercici"
     },
     {
-      "title": "Fem matemàtiques (3ESO)",
+      "title": "Fem matemàtiques (taules i fitxes)",
       "id": "fl-3eso-s04-fem-matematiques",
       "drive_id": "1GL3X1-SParvTBr9NWsou4nN1mQdwPAFr",
       "format": "pdf",
@@ -1397,9 +1237,7 @@
       ],
       "math_sense": "algebraic",
       "activities": [
-        "equacions",
-        "sistemes-equacions",
-        "funcio-lineal"
+        "combinatoria"
       ],
       "type": "exercici"
     },
@@ -1446,11 +1284,9 @@
       "courses": [
         "3ESO"
       ],
-      "math_sense": "algebraic",
+      "math_sense": "numeric",
       "activities": [
-        "funcio-lineal",
-        "funcio-quadratica",
-        "creixement-decreixement"
+        "percentatges"
       ],
       "type": "exercici"
     },
@@ -1463,11 +1299,9 @@
       "courses": [
         "3ESO"
       ],
-      "math_sense": "algebraic",
+      "math_sense": "numeric",
       "activities": [
-        "funcio-lineal",
-        "funcio-quadratica",
-        "creixement-decreixement"
+        "percentatges"
       ],
       "type": "exercici"
     },
@@ -1585,7 +1419,7 @@
       "type": "exercici"
     },
     {
-      "title": "La motxilla (activitat focus)",
+      "title": "La motxilla",
       "id": "fl-focus-1eso-01-la-motxilla",
       "drive_id": "1VmLmqH9H6euRLR5AtG2ZNYbAlcdy7fwN",
       "format": "pdf",
@@ -1598,10 +1432,10 @@
         "percentatges"
       ],
       "type": "focus",
-      "notes": "Bloc I1 de Florence (raonament proporcional). Error que ataca: Interpretar el percentatge com un increment additiu absolut, no relatiu."
+      "notes": "Error que ataca: interpretar el percentatge com un increment additiu absolut, no relatiu. Bloc I1 de Florence (raonament proporcional)."
     },
     {
-      "title": "Una classe molt esportiva (activitat focus)",
+      "title": "Una classe molt esportiva",
       "id": "fl-focus-1eso-02-classe-esportiva",
       "drive_id": "1OYipfZmJhBmaQEn7kJOO3hIL4jo2HNg9",
       "format": "pdf",
@@ -1614,10 +1448,10 @@
         "percentatges"
       ],
       "type": "focus",
-      "notes": "Bloc I1 de Florence (raonament proporcional). Error que ataca: Pensar els percentatges com a parts que sempre es poden sumar sense tenir en compte la base, total o quantitat de referència."
+      "notes": "Error que ataca: pensar els percentatges com a parts que sempre es poden sumar sense tenir en compte la base, total o quantitat de referència. Bloc I1 de Florence (raonament proporcional)."
     },
     {
-      "title": "Els preus varien (activitat focus)",
+      "title": "Els preus varien",
       "id": "fl-focus-1eso-03-els-preus-varien",
       "drive_id": "1UYX3tuk1WyWo3MfNdaVSiae2_a-uoe91",
       "format": "pdf",
@@ -1630,10 +1464,10 @@
         "percentatges"
       ],
       "type": "focus",
-      "notes": "Bloc I1 de Florence (raonament proporcional). Error que ataca: Creure que increments i decrements percentuals oposats es compensen."
+      "notes": "Error que ataca: creure que increments i decrements percentuals oposats es compensen. Bloc I1 de Florence (raonament proporcional)."
     },
     {
-      "title": "La sabateria (activitat focus)",
+      "title": "La sabateria",
       "id": "fl-focus-1eso-04-la-sabateria",
       "drive_id": "1dBt7Rz3kg4QK1AYQ_NLTu2eYjGfaRvzW",
       "format": "pdf",
@@ -1647,10 +1481,10 @@
         "proporcionalitat"
       ],
       "type": "focus",
-      "notes": "Bloc I1 de Florence (raonament proporcional). Error que ataca: Interpretar les relacions d'una taula de percentatges de forma additiva en lloc de multiplicativa."
+      "notes": "Error que ataca: interpretar les relacions d'una taula de percentatges de forma additiva en lloc de multiplicativa. Bloc I1 de Florence (raonament proporcional)."
     },
     {
-      "title": "El suc de taronja (activitat focus)",
+      "title": "El suc de taronja",
       "id": "fl-focus-1eso-05-el-suc-de-taronja",
       "drive_id": "1gyHPqv3Z4IhszMkbyyBWmW-5bFyieYu0",
       "format": "pdf",
@@ -1663,10 +1497,10 @@
         "proporcionalitat"
       ],
       "type": "focus",
-      "notes": "Bloc I1 de Florence (raonament proporcional). Error que ataca: Pensar que, per mantenir la mateixa proporció entre dues quantitats, n'hi ha prou a sumar el mateix valor a totes dues."
+      "notes": "Error que ataca: pensar que, per mantenir la mateixa proporció entre dues quantitats, n'hi ha prou a sumar el mateix valor a totes dues. Bloc I1 de Florence (raonament proporcional)."
     },
     {
-      "title": "La cinta elàstica (activitat focus)",
+      "title": "La cinta elàstica",
       "id": "fl-focus-1eso-06-la-cinta-elastica",
       "drive_id": "1xpruVpwR1lEkFBPOvuUB-mGN-vfwzn-5",
       "format": "pdf",
@@ -1679,10 +1513,10 @@
         "proporcionalitat"
       ],
       "type": "focus",
-      "notes": "Bloc I1 de Florence (raonament proporcional). Error que ataca: Pensar que, quan la longitud d'un segment augmenta una determinada quantitat, la distància de qualsevol punt del segment a un dels seus extrems augmenta aquesta mateixa quantitat."
+      "notes": "Error que ataca: pensar que, quan la longitud d'un segment augmenta una determinada quantitat, la distància de qualsevol punt del segment a un dels seus extrems augmenta aquesta mateixa quantitat. Bloc I1 de Florence (raonament proporcional)."
     },
     {
-      "title": "La foto (activitat focus)",
+      "title": "La foto",
       "id": "fl-focus-2eso-01-la-foto",
       "drive_id": "1g4JU022hsLszAOCi_Uco5s25dcNO4k5n",
       "format": "pdf",
@@ -1696,10 +1530,10 @@
         "arees-perimetres"
       ],
       "type": "focus",
-      "notes": "Bloc I1 de Florence (raonament proporcional). Error que ataca: Pensar que, quan les longituds d'una figura s'amplien segons una determinada raó, l'àrea augmenta segons aquesta mateixa raó."
+      "notes": "Error que ataca: pensar que, quan les longituds d'una figura s'amplien segons una determinada raó, l'àrea augmenta segons aquesta mateixa raó. Bloc I1 de Florence (raonament proporcional)."
     },
     {
-      "title": "L'edifici (activitat focus)",
+      "title": "L'edifici",
       "id": "fl-focus-2eso-02-l-edifici",
       "drive_id": "1v6Zn6A8QDrgBnllb-daKnYXw0ftgUVWt",
       "format": "pdf",
@@ -1713,10 +1547,10 @@
         "arees-perimetres"
       ],
       "type": "focus",
-      "notes": "Bloc I1 de Florence (raonament proporcional). Error que ataca: Pensar que la relació k² entre àrees es pot aplicar encara que les diferents dimensions no hagin variat segons la mateixa raó."
+      "notes": "Error que ataca: pensar que la relació k² entre àrees es pot aplicar encara que les diferents dimensions no hagin variat segons la mateixa raó. Bloc I1 de Florence (raonament proporcional)."
     },
     {
-      "title": "El logo (activitat focus)",
+      "title": "El logo",
       "id": "fl-focus-2eso-03-el-logo",
       "drive_id": "1h82WKkwZLQuwBZ32oxoOM3k7FnGxVdiU",
       "format": "pdf",
@@ -1730,10 +1564,10 @@
         "arees-perimetres"
       ],
       "type": "focus",
-      "notes": "Bloc I1 de Florence (raonament proporcional). Error que ataca: Pensar que la mateixa raó que relaciona les àrees de dues figures també relaciona les seves longituds."
+      "notes": "Error que ataca: pensar que la mateixa raó que relaciona les àrees de dues figures també relaciona les seves longituds. Bloc I1 de Florence (raonament proporcional)."
     },
     {
-      "title": "Comparem triangles I (activitat focus)",
+      "title": "Comparem triangles (I)",
       "id": "fl-focus-3eso-01-comparem-triangles-1",
       "drive_id": "1rrMD73KrSWnu3F4ZukIa-sPSHMtQTOBU",
       "format": "pdf",
@@ -1746,10 +1580,10 @@
         "semblanca"
       ],
       "type": "focus",
-      "notes": "Bloc I1 de Florence (raonament proporcional). Error que ataca: Pensar que dos triangles deixen de ser semblants quan un d'ells està girat o capgirat."
+      "notes": "Error que ataca: pensar que dos triangles deixen de ser semblants quan un d'ells està girat o capgirat. Bloc I1 de Florence (raonament proporcional)."
     },
     {
-      "title": "Comparem triangles II (activitat focus)",
+      "title": "Comparem triangles (II)",
       "id": "fl-focus-3eso-02-comparem-triangles-2",
       "drive_id": "1ijCLC6dfegdwxt6mxl9YtDTl-NMJZqYn",
       "format": "pdf",
@@ -1762,10 +1596,10 @@
         "semblanca"
       ],
       "type": "focus",
-      "notes": "Bloc I1 de Florence (raonament proporcional). Error que ataca: Pensar que n'hi ha prou que alguns costats tinguin la mateixa proporció perquè dos triangles siguin semblants."
+      "notes": "Error que ataca: pensar que n'hi ha prou que alguns costats tinguin la mateixa proporció perquè dos triangles siguin semblants. Bloc I1 de Florence (raonament proporcional)."
     },
     {
-      "title": "El dia sense IVA (activitat focus)",
+      "title": "El dia sense IVA",
       "id": "fl-focus-4eso-01-el-dia-sense-iva",
       "drive_id": "1VlcEmKd8deGohn7KEuGq7PjeQqhP9nlQ",
       "format": "pdf",
@@ -1778,7 +1612,7 @@
         "percentatges"
       ],
       "type": "focus",
-      "notes": "Bloc I1 de Florence (raonament proporcional). Error que ataca: Pensar que una reducció d'un determinat percentatge aplicada al valor final desfà un augment previ del mateix percentatge."
+      "notes": "Error que ataca: pensar que una reducció d'un determinat percentatge aplicada al valor final desfà un augment previ del mateix percentatge. Bloc I1 de Florence (raonament proporcional)."
     },
     {
       "title": "Àlgebra",
@@ -1844,7 +1678,7 @@
       "courses": [
         "ESO"
       ],
-      "math_sense": "analitic",
+      "math_sense": "algebraic",
       "activities": [
         "concepte-funcio",
         "funcio-lineal",
@@ -1883,8 +1717,7 @@
       "format": "pdf",
       "origin": "bogdan",
       "courses": [
-        "4ESO",
-        "1Bat"
+        "4ESO"
       ],
       "math_sense": "numeric",
       "activities": [
@@ -1963,8 +1796,7 @@
       "format": "pdf",
       "origin": "bogdan",
       "courses": [
-        "4ESO",
-        "1Bat"
+        "4ESO"
       ],
       "math_sense": "algebraic",
       "activities": [
@@ -2011,252 +1843,7 @@
       "notes": "Tema 4. Vectors al pla, coordenades d'un vector, mòdul i argument, i operacions amb vectors. Amb exercicis i problemes resolts en vídeo."
     },
     {
-      "title": "Recull de problemes de selectivitat sobre geometria afi i mètrica (BLOC II 2016-2024)",
-      "id": "gelida-geometria-afimetrica-pau",
-      "drive_id": "1pC52f_LMRW4BiTBRV4L4jft_ZpXd6xt4",
-      "format": "pdf",
-      "origin": "ins-gelida",
-      "courses": [
-        "2Bat"
-      ],
-      "math_sense": "espacial",
-      "activities": [
-        "vectors-espai",
-        "producte-escalar",
-        "producte-vectorial-mixt",
-        "rectes-plans-espai",
-        "distancies-angles"
-      ],
-      "type": "exercici-solucions",
-      "notes": "Problemes PAU (BLOC II, 2016-2024) amb solució. Institut Gelida."
-    },
-    {
-      "title": "Recull de problemes de selectivitat sobre integrals (BLOC II 2016-)",
-      "id": "gelida-integrals-pau",
-      "drive_id": "1zOxTZ2Exvl19Kt6SUy85nE0aGIqHRtDN",
-      "format": "pdf",
-      "origin": "ins-gelida",
-      "courses": [
-        "2Bat"
-      ],
-      "math_sense": "analitic",
-      "activities": [
-        "integrals",
-        "metodes-integracio",
-        "integral-definida",
-        "calcul-arees"
-      ],
-      "type": "exercici-solucions",
-      "notes": "Problemes PAU (BLOC II, des de 2016) amb solució. Institut Gelida."
-    },
-    {
-      "title": "Recull de problemes de vectors en els exàmens de selectiu PAU",
-      "id": "gelida-vectors-pau",
-      "drive_id": "18NoZdz2uMuLOjSGrLzBRNh2BYn1umFEC",
-      "format": "pdf",
-      "origin": "ins-gelida",
-      "courses": [
-        "2Bat"
-      ],
-      "math_sense": "espacial",
-      "activities": [
-        "vectors-espai",
-        "producte-escalar",
-        "producte-vectorial-mixt"
-      ],
-      "type": "exercici-solucions",
-      "notes": "Problemes PAU sobre vectors, amb solució. Institut Gelida."
-    },
-    {
-      "title": "Recull de problemes i qüestions de selectivitat sobre derivades (BLOC II 2016-2024)",
-      "id": "gelida-derivades-pau",
-      "drive_id": "1Wj4GpHjU5U6oIMuVxoig_GLmz_UB-te3",
-      "format": "pdf",
-      "origin": "ins-gelida",
-      "courses": [
-        "2Bat"
-      ],
-      "math_sense": "analitic",
-      "activities": [
-        "derivades",
-        "regla-cadena",
-        "aplicacions-derivada",
-        "optimitzacio"
-      ],
-      "type": "exercici-solucions",
-      "notes": "Problemes PAU (BLOC II, 2016-2024) amb solució. Institut Gelida."
-    },
-    {
-      "title": "Recull de problemes i qüestions de selectivitat sobre límits i continuïtat",
-      "id": "gelida-limits-continuitat-pau",
-      "drive_id": "1cY_uevuydDe2pQ1gzv1H38FI5U7GHOYW",
-      "format": "pdf",
-      "origin": "ins-gelida",
-      "courses": [
-        "2Bat"
-      ],
-      "math_sense": "analitic",
-      "activities": [
-        "limits",
-        "continuitat",
-        "asimptotes"
-      ],
-      "type": "exercici-solucions",
-      "notes": "Problemes PAU sobre límits i continuïtat, amb solució. Institut Gelida."
-    },
-    {
-      "title": "Recull de problemes sobre matrius en els exàmens de selectivitat PAU",
-      "id": "gelida-matrius-pau",
-      "drive_id": "1TpRu6XIPoPC2FwL-8oyX4LbmnbH1r7me",
-      "format": "pdf",
-      "origin": "ins-gelida",
-      "courses": [
-        "2Bat"
-      ],
-      "math_sense": "algebraic",
-      "activities": [
-        "matrius",
-        "determinants",
-        "sistemes-lineals-gauss",
-        "rouche-frobenius"
-      ],
-      "type": "exercici-solucions",
-      "notes": "Problemes PAU sobre matrius, amb solució. Institut Gelida."
-    },
-    {
-      "title": "Recull de problemes sobre sistemes d'equacions a les PAU",
-      "id": "gelida-sistemes-equacions-pau",
-      "drive_id": "1SiiSTZCWyxatAnWnBtlafnZGrRxO_A-B",
-      "format": "pdf",
-      "origin": "ins-gelida",
-      "courses": [
-        "2Bat"
-      ],
-      "math_sense": "algebraic",
-      "activities": [
-        "sistemes-equacions",
-        "sistemes-lineals-gauss",
-        "rouche-frobenius"
-      ],
-      "type": "exercici-solucions",
-      "notes": "Problemes PAU sobre sistemes d'equacions, amb solució. Institut Gelida."
-    },
-    {
-      "title": "VECTORES. Geometría del espacio",
-      "id": "mariel-mates-vectores-espacio",
-      "drive_id": "1dQBkCYrv4WVwIyQZoNXKysWv3Aqv416l",
-      "format": "pdf",
-      "origin": "mariel-mates",
-      "courses": [
-        "2Bat"
-      ],
-      "math_sense": "espacial",
-      "activities": [
-        "vectors-espai",
-        "producte-escalar"
-      ],
-      "type": "dossier",
-      "notes": "Resum visual: vectors fixos i lliures, operacions, combinació lineal, bases de R³, producte escalar i projecció. Las mates de Mariel."
-    },
-    {
-      "title": "Geometría en el espacio. Ecuaciones de la recta y el plano",
-      "id": "mariel-mates-ecuaciones-recta-plano",
-      "drive_id": "1ZfX-XN1DLGIhf1LFPVETp_u0v6gw5kd9",
-      "format": "pdf",
-      "origin": "mariel-mates",
-      "courses": [
-        "2Bat"
-      ],
-      "math_sense": "espacial",
-      "activities": [
-        "rectes-plans-espai"
-      ],
-      "type": "dossier",
-      "notes": "Resum visual: equacions vectorial, paramètrica, contínua i implícita de la recta i el pla. Las mates de Mariel."
-    },
-    {
-      "title": "Geometría en el espacio: ejemplo (recta y plano)",
-      "id": "mariel-mates-geometria-espacio-ejemplo",
-      "drive_id": "13vwk_ocVlXvN3Asyw9en5_Yllsh1dsEt",
-      "format": "pdf",
-      "origin": "mariel-mates",
-      "courses": [
-        "2Bat"
-      ],
-      "math_sense": "espacial",
-      "activities": [
-        "rectes-plans-espai"
-      ],
-      "type": "dossier",
-      "notes": "Exemple resolt de les equacions de la recta i el pla amb valors numèrics. Las mates de Mariel."
-    },
-    {
-      "title": "Geometría en el espacio: posiciones relativas y ángulos (1)",
-      "id": "mariel-mates-posiciones-relativas-1",
-      "drive_id": "16owpUSA-NoiZUgAC3pyXHru2C2jJ4Bia",
-      "format": "pdf",
-      "origin": "mariel-mates",
-      "courses": [
-        "2Bat"
-      ],
-      "math_sense": "espacial",
-      "activities": [
-        "rectes-plans-espai",
-        "distancies-angles"
-      ],
-      "type": "dossier",
-      "notes": "Posicions relatives de rectes, plans i tres plans, i angles entre rectes/plans. Las mates de Mariel."
-    },
-    {
-      "title": "Posiciones relativas de dos rectas y planos (2)",
-      "id": "mariel-mates-posiciones-relativas-2",
-      "drive_id": "1bF4iIClw3t6EF_-MVJJLIoMZ6f9ZbSS5",
-      "format": "pdf",
-      "origin": "mariel-mates",
-      "courses": [
-        "2Bat"
-      ],
-      "math_sense": "espacial",
-      "activities": [
-        "rectes-plans-espai"
-      ],
-      "type": "dossier",
-      "notes": "Posicions relatives de dues rectes, de dos plans i de recta-pla amb discussió de sistemes. Las mates de Mariel."
-    },
-    {
-      "title": "PRODUCTO MIXTO",
-      "id": "mariel-mates-producto-mixto",
-      "drive_id": "1jx9qsrj7Wei3n2xBe0cPD-p__mFHpl0e",
-      "format": "pdf",
-      "origin": "mariel-mates",
-      "courses": [
-        "2Bat"
-      ],
-      "math_sense": "espacial",
-      "activities": [
-        "producte-vectorial-mixt"
-      ],
-      "type": "dossier",
-      "notes": "Resum visual: producte mixt, propietats, volum del paral·lelepípede i del tetraedre. Las mates de Mariel."
-    },
-    {
-      "title": "PRODUCTO VECTORIAL",
-      "id": "mariel-mates-producto-vectorial",
-      "drive_id": "1S-lqEWP4a84NQpGsTC_daAj5xNayt2Ay",
-      "format": "pdf",
-      "origin": "mariel-mates",
-      "courses": [
-        "2Bat"
-      ],
-      "math_sense": "espacial",
-      "activities": [
-        "producte-vectorial-mixt"
-      ],
-      "type": "dossier",
-      "notes": "Resum visual: producte vectorial, propietats i àrees de paral·lelogram i triangle. Las mates de Mariel."
-    },
-    {
-      "title": "Encuentra y colorea los ángulos según su tamaño",
+      "title": "Troba i acoloreix els angles segons la mida",
       "id": "mariel-mates-angulos-colorear",
       "drive_id": "1RAnDKYZVbR9AoTEH_HQBqqLmar3g9oc9",
       "format": "pdf",
@@ -2266,13 +1853,15 @@
       ],
       "math_sense": "mesura",
       "activities": [
+        "angles",
         "figures-planes"
       ],
       "type": "dossier",
-      "notes": "Activitat: localitzar angles en una composició i acolorir-los segons siguin aguts, rectes o obtusos. Las mates de Mariel."
+      "notes": "Activitat: localitzar angles en una composició i acolorir-los segons siguin aguts, rectes o obtusos.",
+      "lang": "es"
     },
     {
-      "title": "Dibuja y mide los ángulos",
+      "title": "Dibuixa i mesura els angles",
       "id": "mariel-mates-angulos-dibujar-medir",
       "drive_id": "1qtqFsG5HPdWRTCHHfKwv8EgnbroZVRTW",
       "format": "pdf",
@@ -2282,13 +1871,15 @@
       ],
       "math_sense": "mesura",
       "activities": [
+        "angles",
         "figures-planes"
       ],
       "type": "dossier",
-      "notes": "Fitxes amb transportador per mesurar i dibuixar angles donats. Las mates de Mariel."
+      "notes": "Fitxes amb transportador per mesurar i dibuixar angles donats.",
+      "lang": "es"
     },
     {
-      "title": "Áreas. Cuaderno de geometría",
+      "title": "Àrees. Quadern de geometria",
       "id": "mariel-mates-areas-cuaderno",
       "drive_id": "16F-qNXE7tRDdQg34jwbm9U4x5PJH-fSi",
       "format": "pdf",
@@ -2302,10 +1893,11 @@
         "figures-planes"
       ],
       "type": "dossier",
-      "notes": "Exercicis de càlcul d'àrees de figures planes i àrees acolorides (composades). Las mates de Mariel."
+      "notes": "Exercicis de càlcul d'àrees de figures planes i àrees acolorides (composades).",
+      "lang": "es"
     },
     {
-      "title": "Áreas de figuras planas (formulario)",
+      "title": "Àrees de figures planes (formulari)",
       "id": "mariel-mates-areas-figuras-planas",
       "drive_id": "1woXt3uiPowxjMqarHAwgf_mMus7BYbZP",
       "format": "pdf",
@@ -2319,10 +1911,11 @@
         "figures-planes"
       ],
       "type": "dossier",
-      "notes": "Resum visual de les fórmules d'àrea: rectangle, rombe, trapezi, triangle, cercle, quadrat i polígon regular. Las mates de Mariel."
+      "notes": "Resum visual de les fórmules d'àrea: rectangle, rombe, trapezi, triangle, cercle, quadrat i polígon regular.",
+      "lang": "es"
     },
     {
-      "title": "Áreas y volúmenes de cuerpos geométricos",
+      "title": "Àrees i volums de cossos geomètrics",
       "id": "mariel-mates-areas-volumenes-3eso",
       "drive_id": "1TMr7oo3jzrYsBYNlcfV_MeuFWtAwfrmD",
       "format": "pdf",
@@ -2336,10 +1929,11 @@
         "cossos-geometrics"
       ],
       "type": "dossier",
-      "notes": "Exemples resolts d'àrea i volum de cilindre, prisma, esfera, con i piràmide, amb desenvolupaments plans. Las mates de Mariel."
+      "notes": "Exemples resolts d'àrea i volum de cilindre, prisma, esfera, con i piràmide, amb desenvolupaments plans.",
+      "lang": "es"
     },
     {
-      "title": "Demostración de fórmulas de áreas",
+      "title": "Demostració de les fórmules de les àrees",
       "id": "mariel-mates-demos-formulas-areas",
       "drive_id": "1g98qWmhEb4e3iPacHxHe_Df5wQN2kju4",
       "format": "pdf",
@@ -2353,10 +1947,11 @@
         "figures-planes"
       ],
       "type": "dossier",
-      "notes": "Material manipulatiu per deduir les fórmules d'àrea (triangle, romboide, rombe, trapezi) retallant i recomponent peces. Las mates de Mariel."
+      "notes": "Material manipulatiu per deduir les fórmules d'àrea (triangle, romboide, rombe, trapezi) retallant i recomponent peces.",
+      "lang": "es"
     },
     {
-      "title": "Juego de cartas de triángulos",
+      "title": "Joc de cartes de triangles",
       "id": "mariel-mates-juego-cartas-triangulos",
       "drive_id": "1mDn1TJJ5baH1HE70r09GKT2Pfv6SEU9J",
       "format": "pdf",
@@ -2370,10 +1965,11 @@
         "poligons"
       ],
       "type": "dossier",
-      "notes": "Joc de cartes per classificar triangles segons costats, angles i eixos de simetria. Las mates de Mariel."
+      "notes": "Joc de cartes per classificar triangles segons costats, angles i eixos de simetria.",
+      "lang": "es"
     },
     {
-      "title": "Mide y clasifica los ángulos",
+      "title": "Mesura i classifica els angles",
       "id": "mariel-mates-mide-clasifica-angulos",
       "drive_id": "1_r3Goo2xIKXUW4UkeCXGVUvoj-pO8K_r",
       "format": "pdf",
@@ -2383,13 +1979,15 @@
       ],
       "math_sense": "mesura",
       "activities": [
+        "angles",
         "figures-planes"
       ],
       "type": "dossier",
-      "notes": "Activitat: mesurar amb transportador i classificar angles representats com a sectors de colors. Las mates de Mariel."
+      "notes": "Activitat: mesurar amb transportador i classificar angles representats com a sectors de colors.",
+      "lang": "es"
     },
     {
-      "title": "Teorema de Pitágoras",
+      "title": "Teorema de Pitàgores",
       "id": "mariel-mates-teorema-pitagoras",
       "drive_id": "1Roxb7aGflD-FJrmAoz33JBU1wibiKhJK",
       "format": "pdf",
@@ -2402,7 +2000,8 @@
         "pitagores"
       ],
       "type": "dossier",
-      "notes": "Resum del teorema de Pitàgores amb dos exemples resolts (càlcul d'hipotenusa i de catet). Las mates de Mariel."
+      "notes": "Resum del teorema de Pitàgores amb dos exemples resolts (càlcul d'hipotenusa i de catet).",
+      "lang": "es"
     },
     {
       "title": "Teorema de Tales",
@@ -2420,10 +2019,11 @@
         "proporcionalitat"
       ],
       "type": "dossier",
-      "notes": "Resum del teorema de Tales i triangles en posició de Tales, amb dos exemples resolts. Las mates de Mariel."
+      "notes": "Resum del teorema de Tales i triangles en posició de Tales, amb dos exemples resolts.",
+      "lang": "es"
     },
     {
-      "title": "Trama isométrica de puntos (10 mm)",
+      "title": "Trama isomètrica de punts (10 mm)",
       "id": "mariel-mates-trama-isometrica-10mm",
       "drive_id": "11qrVUW9XpjvRMbl7mFtElyPxCrZor5Ff",
       "format": "pdf",
@@ -2436,10 +2036,11 @@
         "cossos-geometrics"
       ],
       "type": "dossier",
-      "notes": "Plantilla imprimible de trama isomètrica de punts (10 mm) per dibuixar cossos en perspectiva. Original NRICH / University of Cambridge."
+      "notes": "Plantilla imprimible de trama isomètrica de punts (10 mm) per dibuixar cossos en perspectiva. Original NRICH / University of Cambridge.",
+      "lang": "es"
     },
     {
-      "title": "Trama de puntos A4 (1 cm)",
+      "title": "Trama de punts A4 (1 cm)",
       "id": "mariel-mates-trama-puntos-a4",
       "drive_id": "1oVxdNuiOBXF-_tshghvNWjU0lspYnHvK",
       "format": "pdf",
@@ -2452,10 +2053,11 @@
         "cossos-geometrics"
       ],
       "type": "dossier",
-      "notes": "Plantilla imprimible A4 de trama de punts (1 cm) per a construccions geomètriques. Las mates de Mariel."
+      "notes": "Plantilla imprimible A4 de trama de punts (1 cm) per a construccions geomètriques.",
+      "lang": "es"
     },
     {
-      "title": "Plantilla isométrica A4",
+      "title": "Plantilla isomètrica A4",
       "id": "mariel-mates-plantilla-isometrica-a4",
       "drive_id": "1TpzXZZazLRomM6646-QhlbNbU0ObkgJd",
       "format": "pdf",
@@ -2468,77 +2070,45 @@
         "cossos-geometrics"
       ],
       "type": "dossier",
-      "notes": "Plantilla imprimible A4 de trama isomètrica per dibuixar cossos en perspectiva. Las mates de Mariel."
+      "notes": "Plantilla imprimible A4 de trama isomètrica per dibuixar cossos en perspectiva.",
+      "lang": "es"
     },
     {
-      "title": "Teoría de conjuntos y fórmula de la unión de probabilidades",
+      "title": "Teoria de conjunts i fórmula de la unió de probabilitats",
       "id": "mariel-mates-conjuntos-y-union",
       "drive_id": "1U5kqHbNHDYx6BI3ij8OopbfoweBzPEU2",
       "format": "pdf",
       "origin": "mariel-mates",
       "courses": [
-        "ESO",
-        "Bat"
+        "ESO"
       ],
       "math_sense": "estocastic",
       "activities": [
         "probabilitat-basica"
       ],
       "type": "dossier",
-      "notes": "Unió i intersecció de conjunts (representació amb boles) i fórmula P(A∪B)=P(A)+P(B)−P(A∩B). Las mates de Mariel."
+      "notes": "Unió i intersecció de conjunts (representació amb boles) i fórmula P(A∪B)=P(A)+P(B)−P(A∩B).",
+      "lang": "es"
     },
     {
-      "title": "Probabilidad: operaciones con sucesos en diagramas de Venn",
+      "title": "Probabilitat: operacions amb esdeveniments en diagrames de Venn",
       "id": "mariel-mates-probabilidad-venn-operaciones",
       "drive_id": "1Mcx0V2UwjdNtJx06HjTxZLX_A_-Zutve",
       "format": "pdf",
       "origin": "mariel-mates",
       "courses": [
-        "ESO",
-        "Bat"
+        "ESO"
       ],
       "math_sense": "estocastic",
       "activities": [
         "probabilitat-basica"
       ],
       "type": "dossier",
-      "notes": "Seqüència de diagrames de Venn: P(A), P(B), intersecció, unió, complementaris i lleis de De Morgan. Las mates de Mariel."
+      "notes": "Seqüència de diagrames de Venn: P(A), P(B), intersecció, unió, complementaris i lleis de De Morgan.",
+      "lang": "es"
     },
     {
-      "title": "Probabilidad total y probabilidad condicionada",
-      "id": "mariel-mates-probabilidad-total-y-condicionada",
-      "drive_id": "1G_6gBIoZJML0HJ9jRfqFH6Z4PpuNC3tS",
-      "format": "pdf",
-      "origin": "mariel-mates",
-      "courses": [
-        "Bat"
-      ],
-      "math_sense": "estocastic",
-      "activities": [
-        "probabilitat-condicionada",
-        "teorema-bayes"
-      ],
-      "type": "dossier",
-      "notes": "Teorema de la probabilitat total, arbre de probabilitat condicionada i problema resolt de Venn. Las mates de Mariel."
-    },
-    {
-      "title": "Números complejos",
-      "id": "mariel-mates-numeros-complejos",
-      "drive_id": "1RabX5RxzYJUo6VBxnmEhuzn8Q42o_Znk",
-      "format": "pdf",
-      "origin": "mariel-mates",
-      "courses": [
-        "1Bat"
-      ],
-      "math_sense": "numeric",
-      "activities": [
-        "nombres-complexos"
-      ],
-      "type": "dossier",
-      "notes": "Resum complet: unitat imaginària, formes binòmica, cartesiana, polar i trigonomètrica, operacions, potències i arrels n-èsimes. Las mates de Mariel."
-    },
-    {
-      "title": "Puzzles Sankaku: área de triángulos (Naoki Inaba)",
+      "title": "Trencaclosques Sankaku: àrea de triangles (Naoki Inaba)",
       "id": "mariel-mates-sankaku-area-triangulos",
       "drive_id": "1rI3XgFxOSZ7y933_CRXV0CEq6u1HiQTC",
       "format": "pdf",
@@ -2552,10 +2122,11 @@
         "figures-planes"
       ],
       "type": "dossier",
-      "notes": "Trencaclosques de Naoki Inaba: connectar tres punts d'una trama per formar un triangle de l'àrea indicada. Las mates de Mariel."
+      "notes": "Trencaclosques de Naoki Inaba: connectar tres punts d'una trama per formar un triangle de l'àrea indicada.",
+      "lang": "es"
     },
     {
-      "title": "Juego de triángulos (dictado)",
+      "title": "Joc de triangles (dictat)",
       "id": "mariel-mates-dictat-triangles",
       "drive_id": "1w5zxKYmPLHznMlYmYFmg0x7Jb4Yz1ESO",
       "format": "pdf",
@@ -2569,10 +2140,11 @@
         "poligons"
       ],
       "type": "dossier",
-      "notes": "Joc de cartes per classificar triangles segons costats, angles i eixos de simetria. Las mates de Mariel."
+      "notes": "Joc de cartes per classificar triangles segons costats, angles i eixos de simetria.",
+      "lang": "es"
     },
     {
-      "title": "Dictado de formas geométricas (Palabras con forma)",
+      "title": "Dictat de formes geomètriques",
       "id": "mariel-mates-dictat-formes-geometriques",
       "drive_id": "1qG9B4eICnydqHhpwja9Jvlxp6nTuwu4f",
       "format": "pdf",
@@ -2585,10 +2157,11 @@
         "figures-planes"
       ],
       "type": "dossier",
-      "notes": "Joc de descripció i dibuix de cartes amb formes geomètriques, amb regles i sistema de puntuació. Las mates de Mariel."
+      "notes": "Joc de descripció i dibuix de cartes amb formes geomètriques, amb regles i sistema de puntuació.",
+      "lang": "es"
     },
     {
-      "title": "Rompecabezas gemelos de operaciones (Naoki Inaba)",
+      "title": "Trencaclosques bessons d'operacions (Naoki Inaba)",
       "id": "mariel-mates-inaba-operaciones-gemelas",
       "drive_id": "14NYc2pIPTeF2tQugs3VlSSzYrHX7eVMA",
       "format": "pdf",
@@ -2601,17 +2174,17 @@
         "nombres-naturals"
       ],
       "type": "dossier",
-      "notes": "Trencaclosques de Naoki Inaba: completar els signes d'operacions perquè dues equacions bessones siguin correctes. Inclou solucions. Las mates de Mariel."
+      "notes": "Trencaclosques de Naoki Inaba: completar els signes d'operacions perquè dues equacions bessones siguin correctes. Inclou solucions.",
+      "lang": "es"
     },
     {
-      "title": "Realidad aumentada con GeoGebra",
+      "title": "Realitat augmentada amb GeoGebra",
       "id": "geogebra-realidad-aumentada",
       "drive_id": "1tCma0vMWm-GN_BJn9ZuBZHJsemXJN8rF",
       "format": "pdf",
       "origin": "geogebra",
       "courses": [
-        "ESO",
-        "Bat"
+        "ESO"
       ],
       "math_sense": "espacial",
       "activities": [
@@ -2620,17 +2193,17 @@
       ],
       "type": "teoria",
       "year": 2019,
-      "notes": "Article de Suma (José Luis Muñoz Casado). Ús de la realitat augmentada de GeoGebra (app AR i Calculadora Gràfica 3D) per visualitzar i modelar cossos geomètrics i objectes quotidians (poliedres, desenvolupament del cub, paraboloide del macetero). Inclou activitats."
+      "notes": "Article de Suma (José Luis Muñoz Casado). Ús de la realitat augmentada de GeoGebra (app AR i Calculadora Gràfica 3D) per visualitzar i modelar cossos geomètrics i objectes quotidians (poliedres, desenvolupament del cub, paraboloide del macetero). Inclou activitats.",
+      "lang": "es"
     },
     {
-      "title": "Realidades de GeoGebra",
+      "title": "Realitats de GeoGebra",
       "id": "geogebra-realidades",
       "drive_id": "1Y1HwosMgnwDFE3EiOdQkkqPY_btxFQTO",
       "format": "pdf",
       "origin": "geogebra",
       "courses": [
-        "ESO",
-        "Bat"
+        "ESO"
       ],
       "math_sense": "espacial",
       "activities": [
@@ -2641,26 +2214,8 @@
       ],
       "type": "teoria",
       "year": 2011,
-      "notes": "Article de Suma (Arranz, Losada, Mora i Sada). Modelització de diverses realitats amb GeoGebra: Pitàgores, optimització, lloc geomètric, projeccions de poliedres, mosaics nazaríes i d'Escher, isometries i art matemàtic. Amb activitats per descobriment gradual."
-    },
-    {
-      "title": "Superficies con GeoGebra 3D",
-      "id": "geogebra-superficies-3d",
-      "drive_id": "1UlO_KtF9gtojC72NLaMsQe88YZFEddYi",
-      "format": "pdf",
-      "origin": "geogebra",
-      "courses": [
-        "Bat"
-      ],
-      "math_sense": "espacial",
-      "activities": [
-        "cossos-geometrics",
-        "volums-arees-cossos",
-        "coniques"
-      ],
-      "type": "teoria",
-      "year": 2019,
-      "notes": "Taller JAEM (Ancochea, Arranz, Muñoz). Construcció de superfícies a la vista 3D de GeoGebra: superfícies de revolució, reglades, de Bézier, Spline bicúbiques, implícites/explícites i paramètriques. 27 activitats guiades."
+      "notes": "Article de Suma (Arranz, Losada, Mora i Sada). Modelització de diverses realitats amb GeoGebra: Pitàgores, optimització, lloc geomètric, projeccions de poliedres, mosaics nazaríes i d'Escher, isometries i art matemàtic. Amb activitats per descobriment gradual.",
+      "lang": "es"
     },
     {
       "title": "Taules de multiplicar",
@@ -2863,51 +2418,10 @@
       "type": "dossier"
     }
   ],
-  "basic": {
-    "origin": [
-      "miquel-tarradell",
-      "florence",
-      "nrich",
-      "geogebra",
-      "bogdan",
-      "proves-cb",
-      "ins-gelida",
-      "mariel-mates"
-    ],
-    "course": [
-      "1ESO",
-      "2ESO",
-      "3ESO",
-      "4ESO",
-      "1Bat",
-      "2Bat"
-    ],
-    "math_sense": [
-      "algebraic",
-      "mesura",
-      "espacial",
-      "estocastic",
-      "numeric"
-    ],
-    "type": [
-      "exercici",
-      "exercici-solucions",
-      "focus",
-      "dossier",
-      "examen",
-      "teoria",
-      "prova-cb"
-    ],
-    "format": [
-      "pdf",
-      "doc",
-      "web"
-    ]
-  },
   "activity_blocks": [
     {
       "key": "aritmetica",
-      "label": "Aritmètica",
+      "label": "Nombres",
       "items": [
         "nombres-naturals",
         "nombres-enters",
@@ -2922,7 +2436,6 @@
         "proporcionalitat",
         "interes-simple-compost",
         "nombres-reals",
-        "nombres-complexos",
         "logaritmes-exponencials",
         "successions",
         "progressions"
@@ -2939,44 +2452,7 @@
         "equacions",
         "equacions-segon-grau",
         "sistemes-equacions",
-        "inequacions",
-        "matrius",
-        "determinants",
-        "sistemes-lineals-gauss",
-        "rouche-frobenius"
-      ]
-    },
-    {
-      "key": "geometria-sintetica",
-      "label": "Geometria sintètica",
-      "items": [
-        "figures-planes",
-        "poligons",
-        "arees-perimetres",
-        "pitagores",
-        "tales",
-        "semblanca",
-        "moviments-pla",
-        "cossos-geometrics",
-        "volums-arees-cossos",
-        "circumferencia-cercle",
-        "angles"
-      ]
-    },
-    {
-      "key": "geometria-analitica",
-      "label": "Geometria analítica",
-      "items": [
-        "geometria-pla-cartesia",
-        "vectors-pla",
-        "geometria-analitica-pla",
-        "rectes-pla",
-        "coniques",
-        "vectors-espai",
-        "producte-escalar",
-        "producte-vectorial-mixt",
-        "rectes-plans-espai",
-        "distancies-angles"
+        "inequacions"
       ]
     },
     {
@@ -2988,41 +2464,31 @@
         "recta-afi",
         "funcio-quadratica",
         "creixement-decreixement",
-        "funcio-exponencial-logaritmica",
-        "funcions-racionals",
-        "funcio-valor-absolut",
-        "funcions-trossos"
+        "funcio-exponencial-logaritmica"
       ]
     },
     {
-      "key": "analisi",
-      "label": "Anàlisi (càlcul)",
+      "key": "geometria",
+      "label": "Geometria",
       "items": [
-        "limits",
-        "continuitat",
-        "asimptotes",
-        "estudi-funcio",
-        "derivades",
-        "regla-cadena",
-        "derivades-successives",
-        "aplicacions-derivada",
-        "optimitzacio",
-        "integrals",
-        "metodes-integracio",
-        "integral-definida",
-        "calcul-arees"
-      ]
-    },
-    {
-      "key": "trigonometria",
-      "label": "Trigonometria",
-      "items": [
+        "figures-planes",
+        "poligons",
+        "arees-perimetres",
+        "pitagores",
+        "tales",
+        "semblanca",
+        "moviments-pla",
+        "cossos-geometrics",
+        "volums-arees-cossos",
+        "circumferencia-cercle",
+        "angles",
         "trigonometria",
         "triangles-rectangles",
         "identitats-trigonometriques",
-        "equacions-trigonometriques",
         "sinus-cosinus",
-        "funcions-trigonometriques"
+        "geometria-pla-cartesia",
+        "vectors-pla",
+        "rectes-pla"
       ]
     },
     {
@@ -3035,13 +2501,7 @@
         "taules-grafics-estadistics",
         "probabilitat-basica",
         "combinatoria",
-        "probabilitat-condicionada",
-        "teorema-bayes",
-        "variables-aleatories",
-        "distribucio-binomial",
-        "distribucio-normal",
-        "inferencia-estadistica",
-        "contrast-hipotesis"
+        "probabilitat-condicionada"
       ]
     }
   ]

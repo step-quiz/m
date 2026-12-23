@@ -3,154 +3,12 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Eliminar curs — Material de matemàtiques</title>
+<title>Eliminar text d'un curs · Biblioteca digital</title>
+<link rel="stylesheet" href="common.css">
+<link rel="stylesheet" href="eines.css">
 <style>
-  :root {
-    --bg:        #f5f5f7;
-    --surface:   #ffffff;
-    --surface-2: #fafafa;
-    --surface-3: #f0f0f3;
-    --text:      #1d1d1f;
-    --text-2:    #6e6e73;
-    --text-3:    #aeaeb2;
-    --accent:    #0071e3;
-    --accent-soft: rgba(0,113,227,.10);
-    --green:     #34c759;
-    --green-soft: rgba(52,199,89,.12);
-    --amber:     #ff9f0a;
-    --red:       #ff3b30;
-    --red-soft:  rgba(255,59,48,.10);
-    --divider:   rgba(0,0,0,.08);
-    --divider-2: rgba(0,0,0,.04);
-    --radius:    14px;
-    --radius-sm: 8px;
-    --radius-xs: 5px;
-    --sh:        0 1px 2px rgba(0,0,0,.04), 0 2px 8px rgba(0,0,0,.05);
-    --sh-md:     0 4px 16px rgba(0,0,0,.07), 0 2px 6px rgba(0,0,0,.04);
-    --sh-lg:     0 16px 48px rgba(0,0,0,.15);
-    --ease:      cubic-bezier(.4,0,.2,1);
-    --mono:      ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace;
-  }
-
-  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
-  html, body {
-    min-height: 100%;
-    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
-    background: var(--bg);
-    color: var(--text);
-    -webkit-font-smoothing: antialiased;
-    font-size: 14px;
-    line-height: 1.45;
-  }
-
-  button { font: inherit; color: inherit; background: none; border: none; cursor: pointer; }
-  input, select, textarea { font: inherit; color: inherit; }
-  a { color: var(--accent); }
-
-  /* ── Topbar ─────────────────────────────────────────────────────── */
-  .topbar {
-    position: sticky; top: 0; z-index: 20;
-    display: flex; align-items: center; gap: 14px;
-    padding: 11px 22px;
-    background: rgba(255,255,255,.92);
-    backdrop-filter: saturate(180%) blur(20px);
-    -webkit-backdrop-filter: saturate(180%) blur(20px);
-    border-bottom: 1px solid var(--divider);
-  }
-  .topbar h1 { font-size: 15px; font-weight: 700; letter-spacing: -.01em; }
-  .topbar h1 .h-sub { color: var(--text-2); font-weight: 500; margin-left: 6px; }
-  .topbar .spacer { flex: 1; }
-  .topbar a.back { font-size: 12px; color: var(--text-2); text-decoration: none; }
-  .topbar a.back:hover { color: var(--text); }
-
-  /* ── Buttons ────────────────────────────────────────────────────── */
-  .btn {
-    display: inline-flex; align-items: center; gap: 7px;
-    padding: 9px 16px;
-    border-radius: 980px;
-    font-size: 13px; font-weight: 600;
-    transition: background .12s, color .12s, box-shadow .12s, opacity .12s;
-  }
-  .btn svg { width: 15px; height: 15px; }
-  .btn-prim  { background: var(--accent); color: #fff; box-shadow: var(--sh); }
-  .btn-prim:hover { background: #0064cc; }
-  .btn-prim:disabled { background: var(--text-3); cursor: default; box-shadow: none; }
-  .btn-ghost { background: var(--surface-3); color: var(--text-2); }
-  .btn-ghost:hover { background: var(--divider); color: var(--text); }
-
-  /* ── Layout ─────────────────────────────────────────────────────── */
-  .container { max-width: 920px; margin: 0 auto; padding: 22px 22px 90px; }
-
-  .panel {
-    background: var(--surface);
-    border: 1px solid var(--divider);
-    border-radius: var(--radius);
-    box-shadow: var(--sh);
-    margin-bottom: 16px;
-  }
-  .panel-head {
-    display: flex; align-items: center; gap: 8px;
-    padding: 13px 16px;
-    border-bottom: 1px solid var(--divider-2);
-  }
-  .panel-head h2 { font-size: 13px; font-weight: 700; }
-  .panel-head .step {
-    width: 20px; height: 20px; flex-shrink: 0;
-    border-radius: 50%;
-    background: var(--accent); color: #fff;
-    font-size: 11px; font-weight: 700;
-    display: inline-flex; align-items: center; justify-content: center;
-  }
-  .panel-head .panel-hint { margin-left: auto; font-size: 11px; color: var(--text-3); }
-  .panel-body { padding: 16px; }
-
-  .intro {
-    font-size: 13px; color: var(--text-2); line-height: 1.5;
-    margin-bottom: 16px;
-  }
-  .intro strong { color: var(--text); font-weight: 600; }
-
-  /* ── Drop zone ──────────────────────────────────────────────────── */
-  .drop-zone {
-    border: 1.5px dashed var(--divider);
-    border-radius: var(--radius-sm);
-    background: var(--surface-2);
-    text-align: center;
-    padding: 30px 20px;
-    cursor: pointer;
-    transition: border-color .15s, background .15s;
-  }
-  .drop-zone.dragover { border-color: var(--accent); background: var(--accent-soft); }
-  .drop-zone .dz-icon { width: 40px; height: 40px; color: var(--text-3); margin: 0 auto 10px; }
-  .drop-zone h3 { font-size: 15px; font-weight: 700; margin-bottom: 4px; }
-  .drop-zone p { color: var(--text-2); font-size: 12px; margin-bottom: 12px; }
-  .drop-zone input[type=file] { display: none; }
-
-  .filechip {
-    display: inline-flex; align-items: center; gap: 9px;
-    margin-top: 14px;
-    padding: 7px 9px 7px 11px;
-    background: var(--surface-3);
-    border-radius: 980px;
-    font-size: 12.5px;
-  }
-  .filechip .fc-pill {
-    font-family: var(--mono); font-size: 9px; font-weight: 700;
-    padding: 3px 6px; border-radius: 5px;
-    background: rgba(192,57,43,.10); color: #c0392b;
-  }
-  .filechip .fc-name { max-width: 360px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-  .filechip .fc-x {
-    width: 18px; height: 18px; border-radius: 50%;
-    display: inline-flex; align-items: center; justify-content: center;
-    background: var(--surface); color: var(--text-3);
-  }
-  .filechip .fc-x:hover { background: var(--red); color: #fff; }
-  .filechip .fc-x svg { width: 9px; height: 9px; }
-
   /* ── Detected tokens ────────────────────────────────────────────── */
-  .field-label { font-size: 11px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: var(--text-3); margin-bottom: 8px; }
+  .field-label { font-size: 13px; font-weight: 700; color: var(--text-3); margin-bottom: 8px; }
 
   .tokens { display: flex; flex-wrap: wrap; gap: 8px; }
   .token {
@@ -162,22 +20,21 @@
     font-size: 13px; font-weight: 600;
     color: var(--text);
     cursor: pointer;
-    transition: background .12s, border-color .12s, color .12s, opacity .12s;
   }
   .token .tok-mono { font-family: var(--mono); }
   .token .tok-count {
-    font-size: 10.5px; font-weight: 700;
+    font-size: 13px; font-weight: 700;
     color: var(--text-3);
     background: var(--surface-3);
     padding: 1px 6px; border-radius: 980px;
   }
   .token.on  { border-color: var(--accent); background: var(--accent-soft); color: var(--accent); }
-  .token.on .tok-count { background: rgba(0,113,227,.16); color: var(--accent); }
-  .token.off { opacity: .5; }
+  .token.on .tok-count { background: var(--card); color: var(--accent); }
+  .token.off { border-style: dashed; color: var(--muted); }
   .token .tok-check { width: 14px; height: 14px; }
 
   .empty-detect {
-    font-size: 12.5px; color: var(--text-2);
+    font-size: 13px; color: var(--text-2);
     background: var(--surface-2);
     border: 1px solid var(--divider-2);
     border-radius: var(--radius-sm);
@@ -194,10 +51,8 @@
     background: var(--surface-2);
     font-size: 13px;
   }
-  .manual-row input[type=text]:focus {
-    outline: none; background: var(--surface);
+  .manual-row input[type=text]:focus { background: var(--surface);
     border-color: var(--accent);
-    box-shadow: 0 0 0 4px var(--accent-soft);
   }
 
   /* ── Options ────────────────────────────────────────────────────── */
@@ -223,7 +78,7 @@
     background: var(--surface-2);
   }
   .preview-page .pp-head {
-    font-size: 11px; font-weight: 700; color: var(--text-3);
+    font-size: 13px; font-weight: 700; color: var(--text-3);
     padding: 7px 11px;
     background: var(--surface);
     border-bottom: 1px solid var(--divider-2);
@@ -234,26 +89,8 @@
 
   /* ── Status / actions ───────────────────────────────────────────── */
   .actions { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
-  .status {
-    font-size: 12.5px;
-    padding: 9px 13px;
-    border-radius: var(--radius-sm);
-    background: var(--accent-soft); color: var(--accent);
-  }
-  .status.err { background: var(--red-soft); color: var(--red); }
-  .status.ok  { background: var(--green-soft); color: #1a8a3a; }
-  .status[hidden] { display: none; }
-
-  .note {
-    font-size: 11.5px; color: var(--text-3); line-height: 1.5;
-    margin-top: 12px;
-  }
-  .note code { font-family: var(--mono); background: var(--surface-3); padding: 1px 5px; border-radius: 4px; color: var(--text-2); }
 
   .hidden { display: none !important; }
-
-  /* ── DOCX-specific ──────────────────────────────────────────────── */
-  .filechip .fc-pill.docx { background: rgba(37,99,235,.10); color: #2563eb; }
   .ctx-list { display: flex; flex-direction: column; gap: 10px; }
   .ctx-item {
     border: 1px solid var(--divider);
@@ -261,52 +98,26 @@
     background: var(--surface-2);
     padding: 11px 13px;
   }
-  .ctx-item .ctx-where { font-size: 10.5px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: var(--text-3); margin-bottom: 5px; }
+  .ctx-item .ctx-where { font-size: 13px; font-weight: 700; color: var(--text-3); margin-bottom: 5px; }
   .ctx-item .ctx-text { font-size: 13px; color: var(--text-2); line-height: 1.5; word-break: break-word; }
   .ctx-item .ctx-hit {
-    background: var(--red-soft); color: var(--red);
+    background: var(--red-bg); color: var(--red);
     font-weight: 700;
     border-radius: 4px; padding: 0 3px;
     text-decoration: line-through;
   }
-
-  .spin {
-    width: 15px; height: 15px;
-    border: 2px solid rgba(255,255,255,.35);
-    border-top-color: #fff;
-    border-radius: 50%;
-    animation: spin .7s linear infinite;
-  }
-  @keyframes spin { to { transform: rotate(360deg); } }
-  /* A2 — Anell de focus coherent (:focus-visible) */
-  button:focus-visible,
-  a:focus-visible,
-  input:focus-visible,
-  textarea:focus-visible,
-  select:focus-visible,
-  summary:focus-visible,
-  [role="button"]:focus-visible {
-    outline: none;
-    box-shadow: 0 0 0 4px var(--accent-soft);
-  }
+  .step { flex: none; width: 24px; height: 24px; border-radius: 50%; background: var(--navy); color: #fff; font-size: 13px; font-weight: 700; line-height: 24px; text-align: center; }
+  .token { min-height: 38px; }
 </style>
 </head>
 <body>
-  <div class="topbar">
-    <h1>Eliminar curs<span class="h-sub">— treu la referència al curs acadèmic d'un PDF</span></h1>
-    <span class="spacer"></span>
-    <a class="back" href="index.html">← Torna al cercador</a>
-  </div>
+<header id="cap"></header>
+<script src="common.js"></script>
+<div class="eina">
+  <div><h1>Eliminar text d'un curs</h1><p>Treu d'un PDF o d'un Word una referència com «2025-26» i deixa la resta igual. El fitxer no surt del teu navegador.</p></div>
+</div>
 
   <div class="container">
-
-    <p class="intro">
-      Carrega un <strong>PDF</strong> o un <strong>DOCX</strong> (Word) i aquesta eina en treu una
-      <strong>referència concreta a un curs acadèmic</strong>
-      (per exemple <code style="font-family:var(--mono)">(2025-26)</code>), deixant la resta del document
-      exactament igual. En DOCX el text s'elimina de debò; en PDF es tapa de manera opaca (el text dels PDF
-      no és editable). Tot passa al teu navegador: el fitxer no s'envia enlloc.
-    </p>
 
     <!-- STEP 1: file -->
     <div class="panel">
@@ -316,17 +127,10 @@
         <span class="panel-hint">PDF o DOCX</span>
       </div>
       <div class="panel-body">
-        <div class="drop-zone" id="drop-zone">
-          <svg class="dz-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M14 3v4a1 1 0 0 0 1 1h4"/>
-            <path d="M17 21H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h7l5 5v11a2 2 0 0 1-2 2z"/>
-            <path d="M12 11v6M9.5 13.5 12 11l2.5 2.5"/>
-          </svg>
-          <h3>Arrossega un fitxer aquí</h3>
-          <p>o fes clic per triar-lo · PDF, DOCX</p>
-          <span class="btn btn-ghost">Tria un fitxer</span>
-          <input type="file" id="file-input" accept=".pdf,.docx,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document">
-        </div>
+        <label class="zona" id="drop-zone">
+          <b>Deixa aquí un fitxer</b> o fes clic per triar-lo (PDF o Word)
+          <input class="sr" type="file" id="file-input" accept=".pdf,.docx,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document">
+        </label>
         <div id="filechip-slot"></div>
       </div>
     </div>
@@ -339,28 +143,27 @@
         <span class="panel-hint" id="detect-hint"></span>
       </div>
       <div class="panel-body">
-        <div class="field-label">Referències de curs detectades</div>
+        <div class="field-label">El que he trobat</div>
         <div id="tokens" class="tokens"></div>
 
         <div class="manual-row">
-          <input type="text" id="manual-input" placeholder="…o escriu un text exacte a treure (p. ex. Curs 2025-2026)" autocomplete="off" spellcheck="false">
-          <button class="btn btn-ghost" id="manual-add">Afegeix</button>
+          <input type="text" id="manual-input" placeholder="O escriu el text exacte: Curs 2025-2026" aria-label="Text exacte que vols treure" autocomplete="off" spellcheck="false">
+          <button class="btn" id="manual-add">Afegeix</button>
         </div>
 
         <div class="opt-row" id="color-opts">
           <label>
             <input type="checkbox" id="auto-color" checked>
-            Detecta el color de fons automàticament
+            Troba tot sol el color del fons
           </label>
           <label style="margin-left:auto;">
-            Color manual
+            Color
             <input type="color" id="bg-color" value="#ffffff" disabled>
           </label>
         </div>
 
         <div class="note" id="detect-note">
-          La referència es tapa amb un rectangle opac del color del fons, de manera que desapareix en
-          pantalla i en imprimir. La resta del document (text, imatges, posicions) no es toca.
+          El text es tapa amb un rectangle del color del fons: no es veu a la pantalla ni al paper. La resta no es toca.
         </div>
       </div>
     </div>
@@ -369,8 +172,8 @@
     <div class="panel hidden" id="panel-preview">
       <div class="panel-head">
         <span class="step">3</span>
-        <h2>Previsualització</h2>
-        <span class="panel-hint" id="preview-hint">en vermell, el que s'eliminarà</span>
+        <h2>Com quedarà</h2>
+        <span class="panel-hint" id="preview-hint">En vermell, el que es traurà</span>
       </div>
       <div class="panel-body">
         <div class="preview-list" id="preview-list"></div>
@@ -381,9 +184,9 @@
     <div class="panel hidden" id="panel-actions">
       <div class="panel-body">
         <div class="actions">
-          <button class="btn btn-prim" id="generate" disabled>
+          <button class="btn pri" id="generate" disabled>
             <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 1v9M4.5 6.5 8 10l3.5-3.5M2.5 13.5h11"/></svg>
-            <span id="gen-label">Genera i descarrega el fitxer net</span>
+            <span id="gen-label">Baixa el fitxer net</span>
           </button>
           <span class="status" id="status" hidden></span>
         </div>
@@ -392,15 +195,14 @@
 
   </div>
 
-  <script src="common.js"></script>
-  <!-- Llibreries servides en local des de lib/ (abans des de cdnjs).
+    <!-- Llibreries servides en local des de lib/ (abans des de cdnjs).
        pdf.js 3.11.174 · pdf-lib 1.17.x (compartit amb banc-cb.html) · jszip 3.10.1 -->
   <script src="lib/pdf.min.js"></script>
   <script src="lib/pdf-lib.min.js"></script>
   <script src="lib/jszip.min.js"></script>
   <script>
   /* ═══════════════════════════════════════════════════════════════════
-     Eliminar curs — treu una referència a un curs acadèmic d'un PDF.
+     Treu una referència a un curs d'un PDF o d'un DOCX.
      Estratègia: el text dels PDF de Google Docs va codificat com a glifs
      (no és cercable als bytes), però pdf.js el recupera a Unicode i ens
      en dóna la posició. Localitzem la referència i la tapem amb un
@@ -433,9 +235,16 @@
     status:      $('status'),
   };
 
-  // Patró de curs acadèmic: 2025-26, 2025-2026, 2025/26, amb o sense
-  // parèntesis, i amb guió normal o llarg.
-  const YEAR_RE = /\(?\s?(?:19|20)\d{2}\s?[-–—/]\s?\d{2,4}\s?\)?/g;
+  // Patró de curs acadèmic: 2025-26, 2025-2026, 2025/26, amb guió normal o llarg.
+  // Els parèntesis només hi entren si n'hi ha dos: a «(curs 2025-26)» s'han de quedar.
+  const YEAR_RE = /\(\s?(?:19|20)\d{2}\s?[-–—/]\s?\d{2,4}\s?\)|(?:19|20)\d{2}\s?[-–—/]\s?\d{2,4}/g;
+
+  /* YEAR_RE troba qualsevol cosa que s'hi assembli, també una resta (2000-150) o un
+     interval (1950-1975). D'entrada només es marquen els anys consecutius. */
+  function esCurs(text){
+    const m = text.match(/(\d{4})\D+(\d+)/);
+    return Boolean(m) && [String(Number(m[1]) + 1), String(Number(m[1]) + 1).slice(2)].includes(m[2]);
+  }
 
   const PREVIEW_SCALE = 2;
 
@@ -478,19 +287,18 @@
   function applyKindUI(){
     if (state.kind === 'docx'){
       hide(els.colorOpts);
-      els.detectNote.textContent = 'En DOCX el text s\'elimina realment del document (queda editable i sense rastre). La resta del fitxer no es toca.';
-      els.previewHint.textContent = 'el text ratllat és el que s\'eliminarà';
-      els.genLabel.textContent = 'Genera i descarrega el DOCX net';
+      els.detectNote.textContent = 'El text s\'esborra de debò i el Word es pot continuar editant. La resta no es toca.';
+      els.previewHint.textContent = 'Ratllat, el que es traurà';
+      els.genLabel.textContent = 'Baixa el Word net';
     } else {
       show(els.colorOpts);
-      els.detectNote.textContent = 'La referència es tapa amb un rectangle opac del color del fons, de manera que desapareix en pantalla i en imprimir. La resta del document (text, imatges, posicions) no es toca.';
-      els.previewHint.textContent = 'en vermell, el que s\'eliminarà';
-      els.genLabel.textContent = 'Genera i descarrega el PDF net';
+      els.detectNote.textContent = 'El text es tapa amb un rectangle del color del fons: no es veu a la pantalla ni al paper. La resta no es toca.';
+      els.previewHint.textContent = 'En vermell, el que es traurà';
+      els.genLabel.textContent = 'Baixa el PDF net';
     }
   }
 
   /* ─── Càrrega del fitxer ───────────────────────────────────────── */
-  els.drop.addEventListener('click', () => els.file.click());
   els.drop.addEventListener('dragover', e => { e.preventDefault(); els.drop.classList.add('dragover'); });
   els.drop.addEventListener('dragleave', () => els.drop.classList.remove('dragover'));
   els.drop.addEventListener('drop', e => {
@@ -499,15 +307,16 @@
   });
   els.file.addEventListener('change', e => {
     if (e.target.files && e.target.files[0]) handleFile(e.target.files[0]);
+    e.target.value = '';   // perquè es pugui tornar a triar el mateix fitxer
   });
 
   function renderFileChip(){
     const isDocx = state.kind === 'docx';
     els.chipSlot.innerHTML = `
       <div class="filechip">
-        <span class="fc-pill ${isDocx ? 'docx' : ''}">${isDocx ? 'DOCX' : 'PDF'}</span>
+        <span class="fc-pill ${isDocx ? 'doc' : ''}">${isDocx ? 'DOCX' : 'PDF'}</span>
         <span class="fc-name">${escHtml(state.fileName)}</span>
-        <button class="fc-x" id="fc-remove" title="Treu el fitxer">
+        <button class="fc-x" id="fc-remove" aria-label="Treu el fitxer" title="Treu el fitxer">
           <svg viewBox="0 0 8 8" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M1 1l6 6M7 1l-6 6"/></svg>
         </button>
       </div>`;
@@ -524,8 +333,8 @@
   async function handleFile(file){
     const kind = detectKind(file);
     if (!kind){
-      resetUI(); state.kind = null;
-      setStatus('Format no admès. Tria un fitxer .pdf o .docx.', 'err');
+      resetUI(); state.kind = null; state.bytes = null; els.chipSlot.innerHTML = '';
+      setStatus('Només puc llegir PDF i Word (.docx).', 'err');
       show(els.panelActions);
       return;
     }
@@ -575,7 +384,35 @@
     return hits;
   }
 
-  function buildLines(items){
+  /* Amplada de cada lletra a les fonts del PDF: { font: { lletra: amplada } }.
+     Sense això, el rectangle es menja la lletra d'abans del curs. */
+  async function ampladesDe(page){
+    const { fnArray, argsArray } = await page.getOperatorList();
+    const OPS = pdfjsLib.OPS, fonts = {}, pila = [];
+    let font = {};
+    fnArray.forEach((fn, i) => {
+      if (fn === OPS.save) pila.push(font);
+      else if (fn === OPS.restore) font = pila.pop() || font;
+      else if (fn === OPS.setFont) font = fonts[argsArray[i][0]] = fonts[argsArray[i][0]] || {};
+      else if (fn === OPS.showText) for (const g of argsArray[i][0]) if (g && g.unicode) font[g.unicode] = g.width;
+    });
+    return fonts;
+  }
+
+  /* On comença cada lletra de l'ítem, i on acaba l'última. L'espai que sobra
+     (text justificat) és dels espais; si no n'hi ha, es reparteix. */
+  function posicions(it, b, font = {}){
+    const cru = it.str.split('').map(l => font[l] || 500);
+    const escala = Math.hypot(it.transform[0], it.transform[1]) / 1000;
+    const suma = l => l.reduce((a, x) => a + x, 0);
+    const espais = cru.filter((x, k) => it.str[k] === ' ').length;
+    const forat = (b.w - escala * suma(cru.filter((x, k) => it.str[k] !== ' '))) / espais;
+    const real = espais && forat > 0 ? cru.map((x, k) => it.str[k] === ' ' ? forat : x * escala) : cru.map(x => x * b.w / suma(cru));
+    let x = b.x;
+    return [x, ...real.map(w => x += w)];
+  }
+
+  function buildLines(items, fonts = {}){
     const boxes = items.map(it => ({ it, b: itemBox(it) }));
     const lines = [];
     for (const entry of boxes){
@@ -588,16 +425,20 @@
     return lines.map(L => {
       let s = ''; const map = [];
       for (const { it, b } of L.parts){
-        const str = it.str || '';
-        const n = Math.max(1, str.length);
-        const cw = b.w / n;
+        const str = it.str, xs = posicions(it, b, fonts[it.fontName]);
         for (let k = 0; k < str.length; k++){
           s += str[k];
-          map.push({ x0: b.x + cw * k, x1: b.x + cw * (k + 1), top: b.top, bottom: b.bottom });
+          map.push({ x0: xs[k], x1: xs[k + 1], top: b.top, bottom: b.bottom });
         }
       }
       return { s, map };
     });
+  }
+
+  /* Les amplades només es demanen a les pàgines on hi ha alguna cosa: són lentes. */
+  async function busca(page, items, re){
+    const troba = lines => lines.flatMap(({ s, map }) => scanLine(s, map, re));
+    return troba(buildLines(items)).length ? troba(buildLines(items, await ampladesDe(page))) : [];
   }
 
   function literalRegex(phrase){
@@ -644,20 +485,15 @@
       state.pageHeights[p - 1] = vp1.height;
       const tc = await page.getTextContent();
       const items = tc.items.filter(it => it.str && it.str.length);
-      const lines = buildLines(items);
-      const hits = [];
-      for (const { s, map } of lines){
-        for (const h of scanLine(s, map, YEAR_RE)) hits.push(h);
-      }
-      perPage.push({ pageNum: p, hits });
+      perPage.push({ pageNum: p, hits: await busca(page, items, YEAR_RE) });
     }
 
     const pagesWithHits = perPage.filter(pp => pp.hits.length);
 
     if (!pagesWithHits.length){
-      els.detectHint.textContent = 'cap detectada';
+      els.detectHint.textContent = '';
       els.tokens.innerHTML = `<div class="empty-detect">
-        No s'ha detectat cap referència de curs automàticament. Pots escriure el text exacte a treure a sota.
+        No he trobat cap curs. Escriu aquí sota el text exacte que vols treure.
       </div>`;
       show(els.panelDetect);
       renderActionsState();
@@ -681,15 +517,19 @@
       }
     }
 
-    // Selecciona per defecte tots els textos detectats.
-    state.enabled = new Set(state.occurrences.map(o => o.text));
+    marcaCursos();
 
-    els.detectHint.textContent = state.occurrences.length + ' coincidènci' + (state.occurrences.length === 1 ? 'a' : 'es');
     renderTokens();
     show(els.panelDetect);
     redrawPreview();
     show(els.panelPreview);
     renderActionsState();
+  }
+
+  function marcaCursos(){
+    state.enabled = new Set(state.occurrences.map(o => o.text).filter(esCurs));
+    const dubtosos = state.occurrences.some(o => !esCurs(o.text));
+    els.detectHint.textContent = dubtosos ? "Només he marcat el que sembla un curs. Repassa la resta." : '';
   }
 
   /* ─── Tokens (agrupats per text) ───────────────────────────────── */
@@ -700,13 +540,13 @@
     }
     if (!groups.size){
       els.tokens.innerHTML = `<div class="empty-detect">
-        Cap referència seleccionada. Escriu el text exacte a treure a sota.
+        No hi ha res marcat. Escriu aquí sota el text exacte que vols treure.
       </div>`;
       return;
     }
     els.tokens.innerHTML = [...groups.entries()].map(([text, count]) => {
       const on = state.enabled.has(text);
-      return `<button class="token ${on ? 'on' : 'off'}" data-text="${escHtml(text)}">
+      return `<button class="token ${on ? 'on' : 'off'}" aria-pressed="${on}" data-text="${escHtml(text)}">
         ${on
           ? '<svg class="tok-check" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7.5 6 10.5 11 4"/></svg>'
           : '<svg class="tok-check" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="7" cy="7" r="5"/></svg>'}
@@ -762,11 +602,7 @@
       const page = await doc.getPage(p);
       const tc = await page.getTextContent();
       const items = tc.items.filter(it => it.str && it.str.length);
-      const lines = buildLines(items);
-      const hits = [];
-      for (const { s, map } of lines){
-        for (const h of scanLine(s, map, re)) hits.push(h);
-      }
+      const hits = await busca(page, items, re);
       if (!hits.length) continue;
       any = true;
       // Renderitza la pàgina si encara no ho està (per mostreig + preview).
@@ -872,7 +708,7 @@
 
     els.generate.disabled = true;
     const orig = els.generate.innerHTML;
-    els.generate.innerHTML = '<span class="spin"></span> Generant…';
+    els.generate.innerHTML = '<span class="spinner"></span> Un moment…';
     setStatus('');
 
     try {
@@ -908,28 +744,12 @@
 
     const out = await pdfDoc.save();
     const base = state.fileName.replace(/\.pdf$/i, '');
-    download(out, base + ' (sense curs).pdf', 'application/pdf');
+    baixaFitxer(new Blob([out], { type: 'application/pdf' }), base + ' (sense curs).pdf');
     setStatus(doneMsg(active.length), 'ok');
   }
 
   function doneMsg(n){
-    return 'Fet! S\'ha descarregat el fitxer amb ' + n + ' referènci' + (n === 1 ? 'a treta' : 'es tretes') + '.';
-  }
-
-  function download(bytes, name, mime){
-    const blob = new Blob([bytes], { type: mime || 'application/octet-stream' });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement('a');
-    a.href = url; a.download = name;
-    document.body.appendChild(a); a.click();
-    setTimeout(() => { URL.revokeObjectURL(url); a.remove(); }, 1500);
-  }
-  function downloadBlob(blob, name){
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement('a');
-    a.href = url; a.download = name;
-    document.body.appendChild(a); a.click();
-    setTimeout(() => { URL.revokeObjectURL(url); a.remove(); }, 1500);
+    return n === 1 ? 'Fet: he tret el text d\'un lloc.' : 'Fet: he tret el text de ' + n + ' llocs.';
   }
 
   /* ═══════════════════════════════════════════════════════════════════
@@ -1024,7 +844,9 @@
         if (!needle) continue;
         let from = 0, idx;
         while ((idx = concat.indexOf(needle, from)) !== -1){
-          for (let g = idx; g < idx + needle.length; g++){ const [ni, li] = map[g]; del[ni].add(li); }
+          // L'espai d'abans també sobra si després ve un altre espai, un signe o el final.
+          const sobra = concat[idx - 1] === ' ' && /^(?:[\s.,;:)]|$)/.test(concat.slice(idx + needle.length));
+          for (let g = sobra ? idx - 1 : idx; g < idx + needle.length; g++){ const [ni, li] = map[g]; del[ni].add(li); }
           removed++; hit = true; from = idx + needle.length;
         }
       }
@@ -1057,19 +879,18 @@
 
     const found = scanDocxRegex(parts, YEAR_RE);
     state.occurrences = found.map(f => ({ ...f, source: 'auto' }));
-    state.enabled = new Set(state.occurrences.map(o => o.text));
+    marcaCursos();
 
     if (!state.occurrences.length){
-      els.detectHint.textContent = 'cap detectada';
+      els.detectHint.textContent = '';
       els.tokens.innerHTML = `<div class="empty-detect">
-        No s'ha detectat cap referència de curs automàticament. Pots escriure el text exacte a treure a sota.
+        No he trobat cap curs. Escriu aquí sota el text exacte que vols treure.
       </div>`;
       show(els.panelDetect);
       renderActionsState();
       return;
     }
 
-    els.detectHint.textContent = state.occurrences.length + ' coincidènci' + (state.occurrences.length === 1 ? 'a' : 'es');
     renderTokens();
     show(els.panelDetect);
     redrawPreview();
@@ -1102,7 +923,7 @@
       compression: 'DEFLATE',
     });
     const base = state.fileName.replace(/\.docx$/i, '');
-    downloadBlob(blob, base + ' (sense curs).docx');
+    baixaFitxer(blob, base + ' (sense curs).docx');
     setStatus(doneMsg(total || active.length), 'ok');
   }
   </script>

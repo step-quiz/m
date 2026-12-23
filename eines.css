@@ -1,0 +1,52 @@
+/* eines.css — Aspecte de les tres eines d'edició (afegir-material, extreu-json i
+ * eliminar-curs). Es carrega després de common.css; aquí només hi ha el que
+ * comparteixen i les altres pàgines no fan servir. */
+:root{
+ --surface:var(--card); --surface-2:#fafbfc; --surface-3:#eceff4;
+ --text:var(--ink); --text-2:var(--muted); --text-3:var(--hint);
+ --accent:var(--blue); --accent-soft:rgba(35,104,168,.12);
+ --green:var(--teal); --divider:var(--line); --divider-2:#edf0f4;
+ --radius:12px; --radius-sm:9px; --radius-xs:7px;
+ --sh:0 1px 2px rgba(20,30,45,.05); --sh-lg:var(--ombra);
+ --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+}
+code{padding:1px 5px;border-radius:5px;background:var(--surface-3);font:13px var(--mono);color:var(--muted)}
+/* Botons petits d'icona, sense estil propi */
+.vchip button,.ablk-btn,.ablk-rm,.ft-actions button,.m-close,.fc-x,.bi-x,.v-group-head,.token,.vchip-add{border:0;background:none;padding:0}
+
+/* ─── Títol de l'eina, amb l'acció principal a la dreta ───────────── */
+.eina{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;max-width:1100px;margin:0 auto;padding:22px 20px 0}
+.eina>div{flex:1 1 320px}
+.eina h1{font-size:23px;line-height:1.25;color:var(--navy)}
+.eina p{margin-top:3px;color:var(--muted)}
+.container{max-width:1100px;margin:0 auto;padding:20px 20px 80px}
+.panel{margin-bottom:16px;border:1px solid var(--line);border-radius:var(--radius);background:var(--card)}
+.panel-head{display:flex;align-items:center;gap:10px;padding:13px 18px;border-bottom:1px solid var(--divider-2)}
+.panel-head h2{flex:1;font-size:15.5px;color:var(--navy)}
+.panel-hint{font-size:13px;color:var(--hint)}
+.panel-body{padding:16px 18px}
+.btn.perill{border-color:var(--red-line);color:var(--red)}
+.btn.perill:hover{border-color:var(--red);background:var(--red-bg)}
+
+/* ─── Zona per deixar-hi un fitxer: un <label> amb l'<input> amagat ── */
+.zona{display:block;padding:32px 22px;border:2px dashed var(--line-fort);border-radius:var(--radius);background:var(--surface-2);text-align:center;color:var(--muted);cursor:pointer}
+.zona:hover,.zona.dragover{border-color:var(--blue);background:var(--blue-bg)}
+.zona:focus-within{outline:3px solid var(--blue);outline-offset:2px}
+.zona b{display:block;font-size:16px;color:var(--navy)}
+.filechip{display:inline-flex;align-items:center;gap:9px;max-width:100%;margin-top:12px;padding:6px 8px 6px 12px;border-radius:10px;background:var(--surface-3);font-size:14px;font-weight:600}
+.filechip .fc-pill{font-size:13px;color:var(--red)}
+.filechip .fc-pill.doc{color:var(--blue)}
+.filechip .fc-name{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.fc-x{display:inline-flex;align-items:center;justify-content:center;flex:none;width:30px;height:30px;border-radius:8px;color:var(--hint)}
+.fc-x:hover{background:var(--red-bg);color:var(--red)}
+.fc-x svg{width:11px;height:11px}
+
+.note{margin-top:10px;font-size:13.5px;line-height:1.5;color:var(--muted)}
+.status{display:flex;align-items:center;gap:9px;margin-bottom:14px;padding:11px 14px;border-radius:var(--radius-sm);background:var(--blue-bg);font-size:14px;font-weight:600;color:var(--navy)}
+.status.err{background:var(--red-bg);color:var(--red)}
+.status.ok{background:var(--teal-bg);color:var(--teal)}
+.spinner{flex:none;width:15px;height:15px;border:2px solid var(--accent-soft);border-top-color:var(--blue);border-radius:50%;animation:gira .7s linear infinite}
+@keyframes gira{to{transform:rotate(360deg)}}
+.toast{position:fixed;left:50%;bottom:24px;z-index:200;transform:translateX(-50%);max-width:92vw;padding:10px 18px;border-radius:10px;background:var(--navy);color:#fff;font-size:14px;font-weight:600;box-shadow:var(--ombra)}
+.toast.is-err{background:var(--red)}
+@media(max-width:700px){.eina{padding:16px 14px 0}.container{padding:16px 14px 60px}.panel-body{padding:14px}}

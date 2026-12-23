@@ -1,341 +1,166 @@
 #!/usr/bin/env node
-/*
- * valida-dades.js — Comprovació de coherència de totes les dades del projecte.
- * ═══════════════════════════════════════════════════════════════════════════
+/* valida-dades.js — Comprova que les dades i les pàgines lliguen entre elles.
  *
  *     node valida-dades.js
  *
- * Sense arguments i sense dependències: només Node i els fitxers del repo.
- * Torna codi 0 si tot lliga i 1 si hi ha errors, així que es pot encadenar
- * abans d'un commit.
+ * Sense dependències. Torna 1 si hi ha cap error i 0 si no; els avisos no fan
+ * fallar res. L'executen les accions de GitHub abans de desar un ZIP i a cada
+ * canvi (unzip-upload.yml i valida.yml).
  *
- * PER QUÈ EXISTEIX
- *   Les dades del projecte estan repartides en cinc llocs que s'han de
- *   correspondre entre ells, i les relacions no són evidents:
- *
- *     florence-cb.html (PAYLOAD) ──┬─→ cb-img/CB<id>.png      (cada id, una targeta)
- *                                  └─→ manifest.json          (camp «cataleg»: la fitxa al Drive)
- *     pipeline-data.js ────────────┬─→ PAYLOAD                (sessions, activitats focus i ids CB)
- *                                  └─→ repartiment-data.js    (cursos, temes, posicions)
- *
- *   Cap d'aquestes relacions no peta en execució: si falla, el que passa és
- *   que una imatge no carrega o que una proposta desapareix en silenci. És
- *   exactament el tipus d'error que no es veu fins que un professor se'l
- *   troba a classe. Per això es comprova aquí.
- *
- * QUAN EXECUTAR-LO
- *   Sempre que toquis el PAYLOAD, pipeline-data.js, repartiment-data.js,
- *   cb-img/ o manifest.json. En particular, cada juny (vegeu
- *   ACTUALITZACIO-ANUAL.md), després d'incorporar l'edició CB de l'any i les
- *   sessions Florence noves.
- *
- *   Al final imprimeix les XIFRES que apareixen escrites als fitxers .md
- *   (recomptes d'imatges, de sessions, de cobertura). Copia-les tal com
- *   surten: és l'única llista d'on són.
+ * Gairebé cap d'aquests errors no fa petar el web: una proposta desapareix, una
+ * imatge no carrega, i no se'n sap res fins que algú s'ho troba a classe.
  */
+const fs = require('fs'), path = require('path');
+const F = p => path.join(__dirname, p), hiEs = p => fs.existsSync(F(p));
+const errors = [], avisos = [];
+const err = m => errors.push(m), avis = m => avisos.push(m);
+const repetits = l => [...new Set(l.filter((x, i) => l.indexOf(x) !== i))];
 
-const fs = require('fs');
-const path = require('path');
+const llegeix = nom => { try { return fs.readFileSync(F(nom), 'utf8'); } catch (e) { err(`No es pot llegir ${nom}: ${e.message}`); return ''; } };
+const json = nom => { try { return JSON.parse(llegeix(nom)); } catch (e) { err(`${nom} no és JSON vàlid: ${e.message}`); return null; } };
+/* Els fitxers de dades són JS: s'avaluen com faria el navegador i en recollim les constants */
+const constants = (nom, noms) => {
+  try { return new Function(`${llegeix(nom)}\n;return {${noms}};`)(); }
+  catch (e) { err(`${nom} no s'avalua: ${e.message}`); return null; }
+};
 
-const ARREL = __dirname;
-const F = p => path.join(ARREL, p);
-
-const errors = [], avisos = [], info = [];
-const err = m => errors.push(m);
-const avis = m => avisos.push(m);
-
-/* ── Càrrega ────────────────────────────────────────────────────────── */
-
-function llegeix(nom) {
-  try { return fs.readFileSync(F(nom), 'utf8'); }
-  catch (e) { err(`No es pot llegir ${nom}: ${e.message}`); return null; }
-}
-
-/* Els fitxers de dades són JS, no JSON: els avaluem tal com faria el
-   navegador, en un àmbit aïllat, i en recollim les constants globals. */
-function constantsDe(fitxers, noms) {
-  const codi = fitxers.map(n => llegeix(n) || '').join('\n');
-  try {
-    return new Function(codi + `\n; return {${noms.join(',')}};`)();
-  } catch (e) {
-    err(`Els fitxers ${fitxers.join(' + ')} no s'avaluen: ${e.message}`);
-    return null;
-  }
-}
-
-/* El PAYLOAD viu dins de florence-cb.html, en una sola línia. */
-function payloadDe(html) {
-  if (!html) return null;
-  const m = html.match(/const PAYLOAD\s*=\s*(\{[\s\S]*?\});?\s*\n/);
-  if (!m) { err('No s\'ha trobat «const PAYLOAD = {…}» dins de florence-cb.html'); return null; }
-  try { return JSON.parse(m[1]); }
-  catch (e) { err(`El PAYLOAD no és JSON vàlid: ${e.message}`); return null; }
-}
-
-const html    = llegeix('florence-cb.html');
-const PAYLOAD = payloadDe(html);
-const rep     = constantsDe(['repartiment-data.js'], ['REPARTIMENT', 'SENTITS', 'CONTINGUTS_ACTIVITATS']);
-const pip     = constantsDe(['pipeline-data.js'], ['PIPELINES', 'CONTINGUT_PIPELINE']);
-
-if (!PAYLOAD || !rep || !pip) { bolca(); process.exit(1); }
-
-const { REPARTIMENT, CONTINGUTS_ACTIVITATS } = rep;
-const { PIPELINES, CONTINGUT_PIPELINE } = pip;
+const M = json('manifest.json'), CB = json('cb-items.json');
+const R = constants('repartiment-data.js', 'SENTITS, REPARTIMENT'), P = constants('pipeline-data.js', 'PIPELINES, CONTINGUT_PIPELINE, GRUPS_FILS');
+const FL = constants('florence-data.js', 'SESSIONS, RELACIONS, FOCUS'), T = constants('cb-textos.js', 'CB_TITOLS, CB_DESC');
 const CURSOS = ['1ESO', '2ESO', '3ESO', '4ESO'];
-const ORDINAL = { '1ESO':'1r', '2ESO':'2n', '3ESO':'3r', '4ESO':'4t' };
+if (!M || !CB || !R || !P || !FL || !T) { bolca(); process.exit(1); }
 
-/* ── Índexs ─────────────────────────────────────────────────────────── */
+/* ═══ 1. Catàleg (manifest.json) ═══════════════════════════════════════ */
+const V = M.vocabulary, fitxa = Object.fromEntries(M.files.map(f => [f.id, f]));
+for (const id of repetits(M.files.map(f => f.id))) err(`Catàleg: l'id «${id}» és a més d'una fitxa`);
+for (const f of M.files) {
+  const q = `Catàleg, «${f.id || f.title}»`;
+  if (!/^[a-z0-9-]+$/.test(f.id || '')) err(`${q}: l'id només pot tenir minúscules, números i guions`);
+  if (!f.title) err(`${q}: no té títol`);
+  if (!f.drive_id && !f.url) err(`${q}: no té ni drive_id ni url`);
+  if (f.url && !/^https:\/\//.test(f.url)) err(`${q}: la url ha de començar per https://`);
+  for (const [camp, clau] of [['format', 'format'], ['origin', 'origin'], ['type', 'type'], ['math_sense', 'math_sense'], ['courses', 'course'], ['activities', 'activity']])
+    for (const v of [].concat(f[camp] || [])) if (!V[clau].includes(v)) err(`${q}: «${v}» no és al vocabulari (${clau})`);
+  if (!f.format) err(`${q}: no té format`);
+  if (!(f.courses || []).length) avis(`${q}: no té curs, i no sortirà quan es triï un curs`);
+  if (!f.type) avis(`${q}: no té tipus`);
+  if (f.lang && f.lang !== 'es') err(`${q}: lang només pot ser «es»; el català no es marca`);
+  if (/^(el |la )?teorema de pitágoras/i.test(f.title)) avis(`${q}: en català és «Pitàgores»`);
+}
+for (const id of repetits(M.files.map(f => f.drive_id).filter(Boolean))) avis(`Catàleg: dues fitxes porten el mateix fitxer del Drive (${M.files.filter(f => f.drive_id === id).map(f => f.id).join(', ')})`);
+const enBlocs = M.activity_blocks.flatMap(b => b.items);
+for (const t of V.activity) if (!enBlocs.includes(t)) err(`El tema «${t}» no és a cap bloc: no sortiria a la portada`);
+for (const t of enBlocs) if (!V.activity.includes(t)) err(`El bloc de temes porta «${t}», que no és al vocabulari`);
+for (const t of repetits(enBlocs)) err(`El tema «${t}» és a més d'un bloc`);
+for (const v of Object.values(V).flat()) if (!M.vocabulary_labels[v]) avis(`«${v}» no té nom visible (vocabulary_labels)`);
 
-const sessions = {};            // id de sessió → graf
-const cbAlPayload = new Set();  // ids CB referenciats per alguna sessió
-for (const g of ['1', '2', '3', '4']) {
-  for (const s of (PAYLOAD['d' + g] || [])) {
-    if (sessions[s.id]) err(`Sessió duplicada al PAYLOAD: ${s.id}`);
-    sessions[s.id] = g;
-    const vistos = new Set();
-    for (const c of (s.cb || [])) {
-      if (vistos.has(c.id)) err(`${s.id} repeteix la pregunta CB ${c.id}`);
-      vistos.add(c.id);
-      cbAlPayload.add(c.id);
-    }
-    // Les llistes cb es mantenen ordenades per pes descendent (ACTUALITZACIO-ANUAL)
-    const pesos = (s.cb || []).map(c => c.pes);
-    if (pesos.some((p, i) => i && p > pesos[i-1]))
-      avis(`${s.id}: la llista cb no està ordenada per pes descendent`);
+/* ═══ 2. Preguntes CB (cb-items.json, cb/data/ i cb-textos.js) ═════════ */
+const preguntes = CB.blocks.flatMap(b => b.questions), pregunta = Object.fromEntries(preguntes.map(q => [q.id, q]));
+for (const id of repetits(preguntes.map(q => q.id))) err(`Banc CB: l'id ${id} es repeteix`);
+const falten = [...new Set(CB.blocks.flatMap(b => [b.enunciat, ...b.questions.map(q => q.img)]))].filter(i => !hiEs(CB.image_base + i));
+if (falten.length) err(`Banc CB: falten ${falten.length} imatges a ${CB.image_base} (la primera, ${falten[0]}). Es copien amb genera_cb_items.py --imatges`);
+for (const q of preguntes) {
+  if (!/p\d+\.png$/.test(q.img)) err(`Banc CB, pregunta ${q.id}: del nom de la imatge («${q.img}») no se'n pot treure el número oficial`);
+  if (q.pistes.length !== 4 || !(q.correcta >= 0 && q.correcta < 4)) err(`Banc CB, pregunta ${q.id}: calen quatre opcions i una de correcta`);
+  if (!T.CB_DESC[q.id]) err(`cb-textos.js: la pregunta ${q.id} no té descripció (CB_DESC)`);
+}
+for (const id of Object.keys(T.CB_DESC)) if (!pregunta[id]) avis(`cb-textos.js: CB_DESC descriu la pregunta ${id}, que no existeix`);
+const proves = {};
+for (const b of CB.blocks) proves[b.nivell + b.any] = (proves[b.nivell + b.any] || 0) + 1;
+for (const [prova, n] of Object.entries(proves)) {
+  const suma = (T.CB_TITOLS[prova] || []).reduce((a, [, k]) => a + k, 0);
+  if (suma !== n) err(`cb-textos.js: CB_TITOLS['${prova}'] reparteix ${suma} enunciats, i la prova en té ${n}`);
+}
+
+/* ═══ 3. Florence (florence-data.js) ═══════════════════════════════════ */
+const sessio = Object.fromEntries(FL.SESSIONS.map(s => [s.id, s])), focus = Object.fromEntries(FL.FOCUS.map(f => [f.id, f]));
+for (const id of repetits([...FL.SESSIONS, ...FL.FOCUS].map(x => x.id))) err(`florence-data.js: l'id ${id} es repeteix`);
+for (const x of [...FL.SESSIONS, ...FL.FOCUS]) {
+  const f = fitxa[x.cataleg];
+  if (!CURSOS.includes(x.curs)) err(`${x.id}: curs desconegut («${x.curs}»)`);
+  if (!f) err(`${x.id}: la fitxa «${x.cataleg}» no és al catàleg`);
+  else if (f.title !== x.titol) avis(`${x.id}: es diu «${x.titol}» a florence-data.js i «${f.title}» al catàleg`);
+}
+for (const s of FL.SESSIONS) {
+  const ids = [3, 2, 1].flatMap(p => s.cb[p] || []);
+  for (const id of ids) if (!pregunta[id]) err(`${s.id}: la pregunta CB ${id} no existeix`);
+  for (const id of repetits(ids)) err(`${s.id}: la pregunta CB ${id} es repeteix`);
+}
+for (const [a, b, text] of FL.RELACIONS) {
+  for (const x of [a, b]) if (!sessio[x]) err(`RELACIONS: la sessió ${x} no existeix`);
+  if (!text) avis(`RELACIONS: ${a} i ${b} no diuen per què es relacionen`);
+}
+
+/* ═══ 4. Fils didàctics (pipeline-data.js) ═════════════════════════════ */
+for (const [id, p] of Object.entries(P.PIPELINES)) {
+  const q = `Fil «${id}»`;
+  if (!p.label) err(`${q}: no té label`);
+  for (const [s, pes] of p.florence || []) {
+    if (!sessio[s]) err(`${q}: la sessió ${s} no existeix`);
+    if (![1, 2, 3].includes(pes)) err(`${q}: l'encaix de ${s} ha de ser 1, 2 o 3`);
+  }
+  for (const c of p.cb || []) if (!pregunta[c]) err(`${q}: la pregunta CB ${c} no existeix`);
+  for (const f of p.focus || []) if (!focus[f]) err(`${q}: l'activitat focus ${f} no existeix`);
+  for (const t of p.activitats || []) if (!V.activity.includes(t)) err(`${q}: «${t}» no és cap tema del catàleg`);
+  for (const x of repetits([...(p.florence || []).map(x => x[0]), ...(p.cb || []), ...(p.focus || [])])) err(`${q}: ${x} es repeteix`);
+}
+const ambFil = new Set(Object.values(P.PIPELINES).flatMap(p => p.cb || []));
+const senseFil = preguntes.filter(q => !ambFil.has(q.id)).map(q => q.id);
+if (senseFil.length) avis(`${senseFil.length} preguntes CB no són a cap fil, i al banc no surten per tema: ${senseFil.join(', ')}`);
+for (const f of FL.FOCUS) if (!Object.values(P.PIPELINES).some(p => (p.focus || []).includes(f.id))) avis(`L'activitat focus ${f.id} no és a cap fil: cap contingut no la proposarà`);
+for (const id of Object.keys(P.GRUPS_FILS)) if (!P.PIPELINES[id]) err(`GRUPS_FILS: el fil «${id}» no existeix`);
+if (!P.GRUPS_FILS[Object.keys(P.PIPELINES)[0]]) err('GRUPS_FILS: el primer fil de PIPELINES ha de començar un grup');
+
+const continguts = {};
+for (const c of CURSOS) for (const b of R.REPARTIMENT[c].blocs) for (const t of b.temes) {
+  const clau = `${c}|${b.sentit}/${t.id}`;
+  if (continguts[clau]) err(`repartiment-data.js: el tema «${clau}» hi és dos cops, i el segon tapa el primer`);
+  continguts[clau] = t.continguts;
+}
+const usats = new Set();
+for (const [clau, mapa] of Object.entries(P.CONTINGUT_PIPELINE)) {
+  if (!continguts[clau]) { err(`CONTINGUT_PIPELINE: «${clau}» no és cap tema del repartiment`); continue; }
+  for (const [pos, fils] of Object.entries(mapa)) {
+    if (!continguts[clau][pos - 1]) err(`CONTINGUT_PIPELINE: «${clau}» no té cap contingut ${pos}`);
+    for (const f of fils) { usats.add(f); if (!P.PIPELINES[f]) err(`CONTINGUT_PIPELINE: «${clau}», ${pos}: el fil «${f}» no existeix`); }
   }
 }
+for (const f of Object.keys(P.PIPELINES)) if (!usats.has(f)) avis(`El fil «${f}» no el fa servir cap contingut`);
 
-/* Activitats focus: no formen graf, però tenen PDF i les proposen els fils. */
-const focus = {};               // id d'activitat focus → objecte
-for (const f of (PAYLOAD.focus || [])) {
-  if (focus[f.id] || sessions[f.id]) err(`Id repetit al PAYLOAD (focus): ${f.id}`);
-  focus[f.id] = f;
-  if (!CURSOS.includes(f.curs)) err(`L'activitat focus ${f.id} té un curs desconegut: «${f.curs}»`);
-  if (!f.titol) err(`L'activitat focus ${f.id} no té títol`);
-  if (!f.conflicte) avis(`L'activitat focus ${f.id} no té «conflicte»: la targeta sortirà sense l'error que ataca`);
+/* ═══ 5. Pàgines: enllaços, scripts i noms repetits ════════════════════ */
+const sintaxi = (nom, codi) => { try { new Function(codi); } catch (e) { err(`${nom}: ${e.message}`); } };
+const nomsDe = codi => [...codi.matchAll(/^(?:async )?(?:const|let|var|function|class) +(\w+)/gm)].map(m => m[1]);
+const comuns = fs.readdirSync(__dirname).filter(f => f.endsWith('.js') && f !== 'valida-dades.js');
+for (const f of comuns) sintaxi(f, llegeix(f));
+const pagines = fs.readdirSync(__dirname).filter(f => f.endsWith('.html'));
+if (!pagines.includes('404.html')) err('Falta 404.html: Cloudflare tornaria la portada per a qualsevol adreça equivocada');
+for (const pag of pagines) {
+  const html = llegeix(pag), codi = [...html.matchAll(/<script>([\s\S]*?)<\/script>/g)].map(m => m[1]).join('\n');
+  sintaxi(pag, codi);
+  const scripts = [...html.matchAll(/<script src="([^"]+)"/g)].map(m => m[1].replace(/^\//, ''));
+  // Un nom declarat dos cops amb const o let atura tota la pàgina
+  const propis = nomsDe(codi), delsScripts = scripts.filter(s => comuns.includes(s)).flatMap(s => nomsDe(llegeix(s)));
+  for (const n of repetits([...propis, ...delsScripts])) err(`${pag}: «${n}» es declara dos cops (a la pàgina o als scripts que carrega)`);
+  const enllacos = [...html.matchAll(/(?:href|src)="([^"$#?]+)/g)].map(m => m[1]).filter(u => !/^(https?:|data:|mailto:|\/$)/.test(u));
+  for (const u of new Set(enllacos)) if (!hiEs(u.replace(/^\//, ''))) err(`${pag}: enllaça ${u}, que no existeix`);
 }
+for (const f of comuns) for (const m of llegeix(f).matchAll(/'([\w-]+\.(?:html|json|css|js))[?']/g)) if (!hiEs(m[1]) && !hiEs('lib/' + m[1])) err(`${f}: fa servir ${m[1]}, que no existeix`);
 
-const temes = {};   // "CURS|sentit/tema" → objecte tema
-for (const curs of CURSOS) {
-  for (const b of ((REPARTIMENT[curs] || {}).blocs || [])) {
-    for (const t of b.temes) temes[`${curs}|${b.sentit}/${t.id}`] = t;
-  }
-}
-
-const fitxers = d => { try { return fs.readdirSync(F(d)); } catch { return []; } };
-const targetes = new Set(fitxers('cb-img')
-  .map(f => (f.match(/^CB(\d+)\.png$/) || [])[1]).filter(Boolean).map(Number));
-
-/* ── 1. PAYLOAD ↔ imatges i PDF ─────────────────────────────────────── */
-
-for (const id of cbAlPayload)
-  if (!targetes.has(id)) err(`Falta la targeta cb-img/CB${id}.png (la referencia el PAYLOAD)`);
-for (const id of targetes)
-  if (!cbAlPayload.has(id)) avis(`cb-img/CB${id}.png no la referencia cap sessió`);
-
-/* Les fitxes són al Drive i l'únic enllaç és al catàleg: cada sessió i cada
-   activitat focus apunta a la seva fitxa de manifest.json (camp «cataleg»). */
-let cataleg = {};
-try { cataleg = Object.fromEntries(JSON.parse(llegeix('manifest.json')).files.map(f => [f.id, f])); }
-catch (e) { err(`manifest.json no es pot llegir: ${e.message}`); }
-function fitxa(id, n, que) {
-  if (n.cataleg) {
-    const f = cataleg[n.cataleg];
-    if (!f) err(`${id} apunta a una fitxa del catàleg que no existeix: «${n.cataleg}»`);
-    else if (!f.drive_id) err(`${id}: la fitxa «${n.cataleg}» del catàleg no té drive_id`);
-  } else avis(`${id} no té ${que} al catàleg (camp «cataleg»): sortirà sense el botó de la fitxa`);
-}
-for (const [sid, g] of Object.entries(sessions)) {
-  const s = (PAYLOAD['d' + g] || []).find(x => x.id === sid);
-  fitxa(sid, s, "fitxa de l'alumnat");
-  if (!s.nucli) avis(`${sid} no té «nucli»: la fitxa quedarà sense la línia explicativa`);
-}
-for (const [fid, f] of Object.entries(focus)) fitxa(fid, f, 'fitxa docent');
-// Dues fitxes Florence amb el mateix fitxer de Drive gairebé sempre és un error de còpia.
-const perDrive = {};
-for (const f of Object.values(cataleg))
-  if (f.origin === 'florence' && f.drive_id) (perDrive[f.drive_id] = perDrive[f.drive_id] || []).push(f.id);
-for (const ids of Object.values(perDrive))
-  if (ids.length > 1) avis(`Fitxes Florence del catàleg amb el mateix fitxer de Drive: ${ids.join(', ')}`);
-
-/* ── 2. Relacions ff<n> ─────────────────────────────────────────────── */
-
-for (const g of ['1', '2', '3', '4']) {
-  for (const [a, b] of (PAYLOAD['ff' + g] || [])) {
-    for (const x of [a, b]) {
-      if (!sessions[x]) err(`ff${g} apunta a una sessió inexistent: ${x}`);
-      else if (sessions[x] !== g) err(`ff${g} relaciona ${x}, que és del graf ${sessions[x]}`);
-    }
-  }
-}
-
-/* ── 3. PIPELINES ───────────────────────────────────────────────────── */
-
-for (const [pid, p] of Object.entries(PIPELINES)) {
-  if (!p.label) err(`El fil «${pid}» no té label`);
-  const vistes = new Set();
-  for (const [sid, pes] of (p.florence || [])) {
-    if (!sessions[sid]) err(`El fil «${pid}» apunta a una sessió inexistent: ${sid}`);
-    if (![1,2,3].includes(pes)) err(`El fil «${pid}» dona un encaix invàlid a ${sid}: ${pes}`);
-    if (vistes.has(sid)) err(`El fil «${pid}» repeteix la sessió ${sid}`);
-    vistes.add(sid);
-  }
-  const cbVistes = new Set();
-  for (const id of (p.cb || [])) {
-    // Cal la targeta PER VEURE-LA i la fitxa del PAYLOAD per saber-ne font i descripció.
-    if (!targetes.has(id)) err(`El fil «${pid}» fa servir CB ${id}, que no té targeta a cb-img/`);
-    if (!cbAlPayload.has(id))
-      err(`El fil «${pid}» fa servir CB ${id}, que cap sessió no descriu: sortiria sense font ni text`);
-    if (cbVistes.has(id)) err(`El fil «${pid}» repeteix la pregunta CB ${id}`);
-    cbVistes.add(id);
-  }
-  const focusVistes = new Set();
-  for (const id of (p.focus || [])) {
-    if (!focus[id]) err(`El fil «${pid}» apunta a una activitat focus inexistent: ${id}`);
-    if (focusVistes.has(id)) err(`El fil «${pid}» repeteix l'activitat focus ${id}`);
-    focusVistes.add(id);
-  }
-  if (!(p.florence || []).length && !(p.cb || []).length && !(p.focus || []).length)
-    err(`El fil «${pid}» és buit: no proposa ni tasca ni pràctica`);
-}
-const focusUsades = new Set(Object.values(PIPELINES).flatMap(p => p.focus || []));
-for (const fid of Object.keys(focus))
-  if (!focusUsades.has(fid)) avis(`L'activitat focus ${fid} no és a cap fil: cap contingut no la proposarà`);
-
-/* ── 4. CONTINGUT_PIPELINE ──────────────────────────────────────────── */
-
-const filsUsats = new Set();
-for (const [clau, mapa] of Object.entries(CONTINGUT_PIPELINE)) {
-  const t = temes[clau];
-  if (!t) { err(`CONTINGUT_PIPELINE té una clau que no és cap tema: «${clau}»`); continue; }
-  for (const [pos, ids] of Object.entries(mapa)) {
-    const n = Number(pos);
-    if (!(n >= 1 && n <= t.continguts.length))
-      err(`«${clau}» posició ${pos}: el tema només té ${t.continguts.length} continguts`);
-    for (const id of ids) {
-      if (!PIPELINES[id]) err(`«${clau}»[${pos}] fa servir un fil desconegut: «${id}»`);
-      filsUsats.add(id);
-    }
-    if (new Set(ids).size !== ids.length) avis(`«${clau}»[${pos}] repeteix algun fil`);
-  }
-}
-for (const pid of Object.keys(PIPELINES))
-  if (!filsUsats.has(pid)) avis(`El fil «${pid}» està definit però no el fa servir cap contingut`);
-
-/* ── 5. CONTINGUTS_ACTIVITATS (pont amb el catàleg) ─────────────────── */
-/* La seva clau no porta el curs, així que la mateixa taula s'aplica a tots
-   els cursos que comparteixen «<sentit>/<tema.id>». Vegeu ARQUITECTURA §6.11.
-   Aquí només mirem que les posicions existeixin en algun d'aquests cursos. */
-
-for (const [clau, mapa] of Object.entries(CONTINGUTS_ACTIVITATS || {})) {
-  const coincid = CURSOS.filter(c => temes[`${c}|${clau}`]);
-  if (!coincid.length) { avis(`CONTINGUTS_ACTIVITATS: «${clau}» no és cap tema`); continue; }
-  if (coincid.length > 1)
-    avis(`CONTINGUTS_ACTIVITATS: «${clau}» existeix a ${coincid.join(', ')} amb continguts diferents; `
-       + `les posicions només poden ser correctes per a un curs`);
-  const max = Math.max(...coincid.map(c => temes[`${c}|${clau}`].continguts.length));
-  for (const pos of Object.keys(mapa))
-    if (Number(pos) > max) avis(`CONTINGUTS_ACTIVITATS: «${clau}» posició ${pos} no existeix enlloc`);
-}
-
-/* ── 6. cb-items.json (banc CB) ─────────────────────────────────────── */
-
-let nItems = 0, maxItem = 0, imatgesBanc = 0;
-try {
-  const cb = JSON.parse(llegeix('cb-items.json'));
-  const ids = cb.blocks.flatMap(b => b.questions.map(q => q.id));
-  nItems = ids.length; maxItem = Math.max(...ids);
-  const falten = [...cbAlPayload].filter(id => !ids.includes(id)).sort((a,b) => a-b);
-  if (falten.length)
-    info.push(`cb-items.json va ${falten.length} preguntes endarrerit respecte del PAYLOAD `
-      + `(ids ${falten[0]}–${falten[falten.length-1]}). Regenera'l amb genera_cb_items.py `
-      + `si vols que banc-cb.html les tingui.`);
-  // Les imatges del banc són al mateix lloc (millora C2): cb/data/…
-  const rutes = new Set(cb.blocks.flatMap(b => [b.enunciat, ...b.questions.map(q => q.img)]));
-  if (/^https?:/.test(cb.image_base || ''))
-    avis(`cb-items.json treu les imatges de ${cb.image_base}: banc-cb.html no funcionarà sense connexió`);
-  else {
-    const absents = [...rutes].filter(r => !fs.existsSync(F((cb.image_base || '') + r)));
-    if (absents.length)
-      err(`Falten ${absents.length} imatges del banc CB a ${cb.image_base} (p. ex. ${absents[0]}). `
-        + `Copia-les amb «python3 genera_cb_items.py ../cb/preguntes.json cb-items.json --imatges ../cb/data».`);
-  }
-  imatgesBanc = rutes.size;
-} catch (e) { avis('No s\'ha pogut llegir cb-items.json: ' + e.message); }
-
-/* ── 7. common.js: cap còpia local de les utilitats (millora B3) ─────── */
-
-const COMUNS = ['escHtml', 'normalize', 'slugify', 'FILTER_GROUPS', 'FALLBACK_VOCAB', 'FALLBACK_LABELS'];
-for (const pagina of fs.readdirSync(ARREL).filter(f => f.endsWith('.html')).sort()) {
-  const t = llegeix(pagina) || '';
-  const carrega = t.includes('<script src="common.js"></script>');
-  for (const nom of COMUNS) {
-    if (new RegExp(`(function|const|let|var)\\s+${nom}\\b`).test(t))
-      err(`${pagina} defineix ${nom}, que ja és a common.js: esborra la còpia i carrega common.js`);
-    else if (!carrega && new RegExp(`(?<![.\\w])${nom}\\b`).test(t))   // .normalize() de String no compta
-      err(`${pagina} fa servir ${nom} però no carrega common.js`);
-  }
-}
-
-{ // El vocabulari de reserva de common.js ha de coincidir amb el de manifest.json.
-  let C = null;
-  try {   // common.js toca document en carregar-se: se li dona un document buit
-    C = new Function('document', (llegeix('common.js') || '') + '\n; return {FALLBACK_VOCAB, FALLBACK_LABELS};')(
-      { addEventListener() {} });
-  } catch (e) { err(`common.js no s'avalua: ${e.message}`); }
-  let man = null;
-  try { man = JSON.parse(llegeix('manifest.json')); } catch (e) { /* ja s'ha avisat */ }
-  if (C && man) {
-    const iguals = JSON.stringify(C.FALLBACK_VOCAB) === JSON.stringify(man.vocabulary)
-      && JSON.stringify(C.FALLBACK_LABELS) === JSON.stringify(man.vocabulary_labels);
-    if (!iguals) avis('El vocabulari de reserva de common.js (FALLBACK_VOCAB/LABELS) no coincideix amb '
-      + 'el de manifest.json. Només es fa servir si extreu-json.html no pot llegir el manifest, però '
-      + 'convé copiar-hi el vocabulari actual.');
-  }
-}
-
-/* ── Cobertura i xifres per als .md ─────────────────────────────────── */
-
-const cobertura = {};
-let totCont = 0, totAmb = 0, totFocus = 0;
-for (const curs of CURSOS) {
-  let tot = 0, amb = 0;
-  for (const b of ((REPARTIMENT[curs] || {}).blocs || []))
-    for (const t of b.temes)
-      t.continguts.forEach((c, i) => {
-        tot++;
-        const ids = (CONTINGUT_PIPELINE[`${curs}|${b.sentit}/${t.id}`] || {})[i+1] || [];
-        if (ids.length) amb++;
-        if (ids.some(id => ((PIPELINES[id] || {}).focus || []).length)) totFocus++;
-      });
-  cobertura[curs] = [amb, tot]; totCont += tot; totAmb += amb;
-}
-const nSessions = Object.keys(sessions).length;
-const grafsPlens = ['1','2','3','4'].filter(g => (PAYLOAD['d'+g] || []).length);
-
-/* ── Sortida ────────────────────────────────────────────────────────── */
-
+/* ═══ Resultat ═════════════════════════════════════════════════════════ */
 function bolca() {
-  for (const e of errors) console.log('  ERROR   ' + e);
-  for (const a of avisos) console.log('  avís    ' + a);
+  errors.forEach(e => console.log('  ERROR  ' + e));
+  avisos.forEach(a => console.log('  avís   ' + a));
+  if (!errors.length) console.log(avisos.length ? '\n  Cap error.' : '  Tot lliga.');
 }
-
-console.log('\n── Coherència de les dades ──────────────────────────────────');
+console.log('\n── Comprovacions ──');
 bolca();
-if (!errors.length && !avisos.length) console.log('  Tot lliga.');
-for (const i of info) console.log('\n  nota: ' + i);
 
-console.log('\n── Xifres que apareixen escrites als .md ────────────────────');
-console.log(`  Targetes cb-img/            ${targetes.size}`);
-console.log(`  Ids CB referenciats         ${cbAlPayload.size}`);
-console.log(`  Sessions Florence           ${nSessions}  (grafs plens: ${grafsPlens.join(', ')})`);
-console.log(`  Activitats focus            ${Object.keys(focus).length}  (les proposen ${totFocus} continguts)`);
-console.log(`  Preguntes a cb-items.json   ${nItems}  (id més alt: ${maxItem})`);
-console.log(`  Imatges del banc a cb/data/  ${imatgesBanc}`);
-console.log(`  Fils a pipeline-data.js     ${Object.keys(PIPELINES).length}`);
-console.log(`  Cobertura del repartiment   ${totAmb}/${totCont}  ` +
-  CURSOS.map(c => `${ORDINAL[c]} ${cobertura[c][0]}/${cobertura[c][1]}`).join(' · '));
-console.log('\n  Cal repassar-les a: README.md, MANTENIMENT.md, ARQUITECTURA.md (§3, §4d, §4e, §6)');
-console.log('  i ROADMAP-PEDAGOGIC.md (fitxes F2 i CB1).\n');
-
+const amb = c => Object.entries(continguts).filter(([k]) => k.startsWith(c)).reduce((a, [k, l]) => [a[0] + l.filter((x, i) => ((P.CONTINGUT_PIPELINE[k] || {})[i + 1] || []).length).length, a[1] + l.length], [0, 0]);
+console.log('\n── El que hi ha ──');
+console.log(`  Catàleg    ${M.files.length} materials: ${CURSOS.map(c => `${M.files.filter(f => f.courses.includes(c) || f.courses.includes('ESO')).length} de ${c[0]}`).join(', ')}`);
+console.log(`  Banc CB    ${preguntes.length} preguntes en ${CB.blocks.length} enunciats, de ${Object.keys(proves).length} proves`);
+console.log(`  Florence   ${FL.SESSIONS.length} sessions i ${FL.FOCUS.length} activitats focus`);
+console.log(`  Continguts amb tasca o preguntes: ${CURSOS.map(c => `${c[0]}: ${amb(c).join('/')}`).join(' · ')}`);
+// Només per saber-ho: és normal que els blocs sumin menys hores que el curs
+console.log(`  Hores previstes: ${CURSOS.map(c => `${c[0]}: ${R.REPARTIMENT[c].blocs.reduce((a, b) => a + b.hores, 0)} de ${R.REPARTIMENT[c].hores_any}`).join(' · ')}\n`);
 process.exit(errors.length ? 1 : 0);

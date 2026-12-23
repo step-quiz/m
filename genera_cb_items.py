@@ -12,13 +12,14 @@ que el segon es dedueix del primer sense pèrdua: la font de veritat és
     python3 genera_cb_items.py preguntes.json cb-items.json
 
 Un bloc = preguntes consecutives que comparteixen el mateix fitxer d'enunciat.
+Els títols i les descripcions de les preguntes noves s'escriuen a cb-textos.js.
 
-IMATGES (millora C2). banc-cb.html no les baixa de cb.step-quiz.net: en té una
+IMATGES. El web no les baixa de cb.step-quiz.net: en té una
 còpia a `cb/data/` (la mateixa estructura que el web del cb), de manera que
 funciona sense connexió i sense CORS. Amb --imatges, l'script hi copia les
 imatges que fa servir cb-items.json, palatitzades (256 colors, error mitjà
-< 0,2/255, com les targetes de Florence: ocupen un terç), i esborra les que ja
-no s'hi fan servir. Necessita Pillow només en aquest cas:
+< 0,2/255: ocupen un terç), i esborra les que ja no s'hi fan servir. Necessita
+Pillow només en aquest cas:
 
     python3 genera_cb_items.py ../cb/preguntes.json cb-items.json --imatges ../cb/data
 """
