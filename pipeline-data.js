@@ -187,7 +187,7 @@ const PIPELINES = {
 
   'percentatge-variacio': {
     label: 'Augments i disminucions percentuals',
-    nota:  '+10 i +10% no són el mateix, i dos descomptes seguits no se sumen. És l\'error clàssic que ataca «Qui en dona més?».',
+    nota:  '+10 i +10% no són el mateix, i dos descomptes seguits no se sumen. És l\'error típic que treballa «Qui en dona més?».',
     florence: [['F_3ESO_S07', 3], ['F_2ESO_S03', 2]],
     cb: [153, 136, 37, 193, 85, 86, 40, 68, 67],
     focus: ['FO_1ESO_03', 'FO_4ESO_01'],
@@ -263,7 +263,7 @@ const PIPELINES = {
 
   'area-escala': {
     label: 'Com creix l\'àrea quan creix el costat',
-    nota:  'Si dupliques el costat l\'àrea es multiplica per 4. És l\'error més persistent de tota la geometria d\'ESO.',
+    nota:  'Si dupliques el costat l\'àrea es multiplica per 4. És un error persistent a l\'ESO.',
     florence: [['F_2ESO_S06', 3], ['F_3ESO_S02', 2]],
     cb: [14, 132, 131, 127, 50, 81, 138],
     focus: ['FO_2ESO_01', 'FO_2ESO_02', 'FO_2ESO_03'],

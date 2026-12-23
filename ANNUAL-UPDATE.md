@@ -46,8 +46,8 @@ Known exceptions: two-part True/False items don't fit the four-option format and
 ## 3. Focus activities
 
 `python3 divideix_focus.py "<file>.docx"` splits the block's DOCX into one document per activity and
-writes the entries to paste into `FOCUS`. Review `conflicte`: it must read well after «Error que
-ataca:». Upload the PDFs to Drive, add them to the catalogue (`type: "focus"`, `notes` starting with
+writes the entries to paste into `FOCUS`. Review `conflicte`: it must read well after «Error típic
+que treballa:». Upload the PDFs to Drive, add them to the catalogue (`type: "focus"`, `notes` starting with
 the misconception) and list each id in the `focus` field of its threads.
 
 ## 4. Threads

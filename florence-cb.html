@@ -293,7 +293,7 @@ function mostraIntro(opcions) {
   const n = temes.reduce((a, [, c]) => a + c.length, 0), sense = temes.reduce((a, [k, c]) => a + c.filter((x, i) => !filsDe(k, i + 1).length).length, 0);
   mostraDetall(`<h2>${escHtml(majuscula(nomCurs(alumnes)))}</h2><p class="nucli">${r.hores_any} hores, ${escHtml(r.hores_info)}.</p>
     <div class="intro"><p>Tria un contingut de la llista. Per a cada un et proposo:</p>
-      <ol><li>una tasca de Florence que el presenta com un problema obert,</li><li>una activitat focus que ataca l'error més típic, si n'hi ha,</li>
+      <ol><li>una tasca de Florence que el presenta com un problema obert,</li><li>una activitat focus que treballa l'error més típic, si n'hi ha,</li>
         <li>preguntes de les proves CB per practicar-lo,</li><li>més material del catàleg.</li></ol>
       <p>Aquest curs té ${n} continguts. ${sense ? `${n - sense} tenen tasca o preguntes; els altres ${sense} duen un anell buit a la llista.` : 'Tots tenen tasca o preguntes.'}</p></div>`, opcions);
 }
@@ -312,9 +312,9 @@ function mostraContingut(key, pos, opcions) {
       <button type="button" class="ftit" data-obre-sessio="${s.id}">${escHtml(s.titol)}</button>${pensada(s.curs)}<span class="relac">${dots(p)} ${RELACIO[p]}</span></div>
       <p>${escHtml(majuscula(s.nucli))}.</p><div class="fact">${botoFitxa(s.cataleg, "Fitxa de l'alumnat")}
       <button type="button" class="btn" data-obre-sessio="${s.id}">La sessió i les seves ${idsCb(s).length} preguntes CB</button></div></article>`).join(''));
-  if (focus.length) h += pas(n++, "Ataca l'error típic amb una activitat focus", 'Entre 10 i 20 minuts per fer sortir un error freqüent i parlar-ne a classe.',
+  if (focus.length) h += pas(n++, "Treballa l'error típic amb una activitat focus", 'Entre 10 i 20 minuts per fer sortir un error freqüent i parlar-ne a classe.',
     focus.map(f => `<article class="fcard"><div class="ftop"><span class="et verd">Focus</span><b class="ftit">${escHtml(f.titol)}</b>${pensada(f.curs)}</div>
-      <p>Error que ataca: ${escHtml(f.conflicte.charAt(0).toLowerCase() + f.conflicte.slice(1))}</p><div class="fact">${botoFitxa(f.cataleg, 'Fitxa docent')}</div></article>`).join(''));
+      <p>Error típic que treballa: ${escHtml(f.conflicte.charAt(0).toLowerCase() + f.conflicte.slice(1))}</p><div class="fact">${botoFitxa(f.cataleg, 'Fitxa docent')}</div></article>`).join(''));
   if (cbs.length) {
     const meves = cbs.filter(id => cb.preg[id].bloc.nivell === prova), altres = cbs.filter(id => cb.preg[id].bloc.nivell !== prova), altra = PROVES[prova === '2eso' ? '4eso' : '2eso'].toLowerCase();
     h += pas(n++, 'Practica-ho amb preguntes CB', 'De més a menys properes al contingut.' + (meves.length ? '' : ` Cap no surt de la ${PROVES[prova].toLowerCase()}, la que faran els teus alumnes, però serveixen igual.`),
@@ -394,7 +394,7 @@ window.addEventListener('popstate', () => { llegeixAdreca(); mostra(); });
 let ajuda = null;
 function obreAjuda() {
   ajuda = ajuda || creaFinestra('ajuda', `<button type="button" class="btn quadrat net" data-tanca aria-label="Tanca">✕</button><h2>Com funciona</h2>
-    <p>La idea de classe és sempre la mateixa: primer una tasca de Florence, que planteja el contingut com un problema obert, i després preguntes de competències bàsiques (CB) per practicar-lo.</p>
+    <p>En primer lloc es fa una tasca de Florence, que planteja el contingut com un problema obert; després, es fan preguntes de competències bàsiques (CB) per practicar-lo.</p>
     <h3>Dues maneres de començar</h3>
     <ul><li><b>Per contingut:</b> tries el curs i el contingut que toca, i la pàgina et diu amb què el pots treballar.</li>
       <li><b>Per sessió:</b> si ja saps quina sessió de Florence faràs, la tries i en treus les preguntes.</li></ul>

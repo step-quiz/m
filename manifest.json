@@ -1432,7 +1432,7 @@
         "percentatges"
       ],
       "type": "focus",
-      "notes": "Error que ataca: interpretar el percentatge com un increment additiu absolut, no relatiu. Bloc I1 de Florence (raonament proporcional)."
+      "notes": "Error típic que treballa: interpretar el percentatge com un increment additiu absolut, no relatiu. Bloc I1 de Florence (raonament proporcional)."
     },
     {
       "title": "Una classe molt esportiva",
@@ -1448,7 +1448,7 @@
         "percentatges"
       ],
       "type": "focus",
-      "notes": "Error que ataca: pensar els percentatges com a parts que sempre es poden sumar sense tenir en compte la base, total o quantitat de referència. Bloc I1 de Florence (raonament proporcional)."
+      "notes": "Error típic que treballa: pensar els percentatges com a parts que sempre es poden sumar sense tenir en compte la base, total o quantitat de referència. Bloc I1 de Florence (raonament proporcional)."
     },
     {
       "title": "Els preus varien",
@@ -1464,7 +1464,7 @@
         "percentatges"
       ],
       "type": "focus",
-      "notes": "Error que ataca: creure que increments i decrements percentuals oposats es compensen. Bloc I1 de Florence (raonament proporcional)."
+      "notes": "Error típic que treballa: creure que increments i decrements percentuals oposats es compensen. Bloc I1 de Florence (raonament proporcional)."
     },
     {
       "title": "La sabateria",
@@ -1481,7 +1481,7 @@
         "proporcionalitat"
       ],
       "type": "focus",
-      "notes": "Error que ataca: interpretar les relacions d'una taula de percentatges de forma additiva en lloc de multiplicativa. Bloc I1 de Florence (raonament proporcional)."
+      "notes": "Error típic que treballa: interpretar les relacions d'una taula de percentatges de forma additiva en lloc de multiplicativa. Bloc I1 de Florence (raonament proporcional)."
     },
     {
       "title": "El suc de taronja",
@@ -1497,7 +1497,7 @@
         "proporcionalitat"
       ],
       "type": "focus",
-      "notes": "Error que ataca: pensar que, per mantenir la mateixa proporció entre dues quantitats, n'hi ha prou a sumar el mateix valor a totes dues. Bloc I1 de Florence (raonament proporcional)."
+      "notes": "Error típic que treballa: pensar que, per mantenir la mateixa proporció entre dues quantitats, n'hi ha prou a sumar el mateix valor a totes dues. Bloc I1 de Florence (raonament proporcional)."
     },
     {
       "title": "La cinta elàstica",
@@ -1513,7 +1513,7 @@
         "proporcionalitat"
       ],
       "type": "focus",
-      "notes": "Error que ataca: pensar que, quan la longitud d'un segment augmenta una determinada quantitat, la distància de qualsevol punt del segment a un dels seus extrems augmenta aquesta mateixa quantitat. Bloc I1 de Florence (raonament proporcional)."
+      "notes": "Error típic que treballa: pensar que, quan la longitud d'un segment augmenta una determinada quantitat, la distància de qualsevol punt del segment a un dels seus extrems augmenta aquesta mateixa quantitat. Bloc I1 de Florence (raonament proporcional)."
     },
     {
       "title": "La foto",
@@ -1530,7 +1530,7 @@
         "arees-perimetres"
       ],
       "type": "focus",
-      "notes": "Error que ataca: pensar que, quan les longituds d'una figura s'amplien segons una determinada raó, l'àrea augmenta segons aquesta mateixa raó. Bloc I1 de Florence (raonament proporcional)."
+      "notes": "Error típic que treballa: pensar que, quan les longituds d'una figura s'amplien segons una determinada raó, l'àrea augmenta segons aquesta mateixa raó. Bloc I1 de Florence (raonament proporcional)."
     },
     {
       "title": "L'edifici",
@@ -1547,7 +1547,7 @@
         "arees-perimetres"
       ],
       "type": "focus",
-      "notes": "Error que ataca: pensar que la relació k² entre àrees es pot aplicar encara que les diferents dimensions no hagin variat segons la mateixa raó. Bloc I1 de Florence (raonament proporcional)."
+      "notes": "Error típic que treballa: pensar que la relació k² entre àrees es pot aplicar encara que les diferents dimensions no hagin variat segons la mateixa raó. Bloc I1 de Florence (raonament proporcional)."
     },
     {
       "title": "El logo",
@@ -1564,7 +1564,7 @@
         "arees-perimetres"
       ],
       "type": "focus",
-      "notes": "Error que ataca: pensar que la mateixa raó que relaciona les àrees de dues figures també relaciona les seves longituds. Bloc I1 de Florence (raonament proporcional)."
+      "notes": "Error típic que treballa: pensar que la mateixa raó que relaciona les àrees de dues figures també relaciona les seves longituds. Bloc I1 de Florence (raonament proporcional)."
     },
     {
       "title": "Comparem triangles (I)",
@@ -1580,7 +1580,7 @@
         "semblanca"
       ],
       "type": "focus",
-      "notes": "Error que ataca: pensar que dos triangles deixen de ser semblants quan un d'ells està girat o capgirat. Bloc I1 de Florence (raonament proporcional)."
+      "notes": "Error típic que treballa: pensar que dos triangles deixen de ser semblants quan un d'ells està girat o capgirat. Bloc I1 de Florence (raonament proporcional)."
     },
     {
       "title": "Comparem triangles (II)",
@@ -1596,7 +1596,7 @@
         "semblanca"
       ],
       "type": "focus",
-      "notes": "Error que ataca: pensar que n'hi ha prou que alguns costats tinguin la mateixa proporció perquè dos triangles siguin semblants. Bloc I1 de Florence (raonament proporcional)."
+      "notes": "Error típic que treballa: pensar que n'hi ha prou que alguns costats tinguin la mateixa proporció perquè dos triangles siguin semblants. Bloc I1 de Florence (raonament proporcional)."
     },
     {
       "title": "El dia sense IVA",
@@ -1612,7 +1612,7 @@
         "percentatges"
       ],
       "type": "focus",
-      "notes": "Error que ataca: pensar que una reducció d'un determinat percentatge aplicada al valor final desfà un augment previ del mateix percentatge. Bloc I1 de Florence (raonament proporcional)."
+      "notes": "Error típic que treballa: pensar que una reducció d'un determinat percentatge aplicada al valor final desfà un augment previ del mateix percentatge. Bloc I1 de Florence (raonament proporcional)."
     },
     {
       "title": "Àlgebra",

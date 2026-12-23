@@ -58,7 +58,7 @@ h1:focus{outline:none}
 <main class="full">
   <div class="dalt">
     <div class="q"><label class="sr" for="q">Cerca material</label>
-      <input class="camp" type="search" id="q" placeholder="Què busques? Equacions, Pitàgores…" autocomplete="off" spellcheck="false"></div>
+      <input class="camp" type="search" id="q" placeholder="Què busques? Escriu el text: &quot;Equacions&quot;, &quot;Pitàgores&quot;…" autocomplete="off" spellcheck="false"></div>
     <div class="curs"><span id="cursLab">Els meus alumnes fan</span>
       <div class="seg" id="curs" role="group" aria-labelledby="cursLab"></div></div>
   </div>
@@ -222,7 +222,7 @@ function vistaLlista() {
     : 'No he trobat res. Prova amb una paraula més curta o tria un tema.'}</p>`;
   return `<a class="torna" href="${escHtml(adreca({ ...estatDe(''), course: est.course }))}" data-ves>← Tots els temes</a>
     <div class="capllista"><div><h1 tabindex="-1">${titolLlista()}</h1>
-        <p class="sub">${quants(meus.length, 'material', 'materials')} ${perA()}${aproximat ? ". No he trobat la paraula exacta: són els que més s'hi assemblen." : est.preferits ? '. Es desen en aquest navegador.' : ''}</p></div>
+        <p class="sub">${quants(meus.length, 'material', 'materials')} ${perA()}${aproximat ? ". No he trobat la paraula exacta: retorno els que més s'hi assemblen." : est.preferits ? '. Es desen en aquest navegador.' : ''}</p></div>
       <div class="accions"><button type="button" class="btn" id="copia">Copia l'enllaç</button>
         ${filtrat ? '' : `<button type="button" class="btn" id="mes" aria-expanded="${mesFiltres}">Més filtres</button>`}</div></div>
     ${mesFiltres || filtrat ? filtres() : ''}

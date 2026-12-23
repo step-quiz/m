@@ -78,7 +78,7 @@ const PAGINES = [
 const EDICIO = [
   ['afegir-material.html', 'Afegir i catalogar material', "L'editor del catàleg"],
   ['extreu-json.html', 'Catalogar amb IA', "Proposa la fitxa d'un PDF o d'un Word"],
-  ['eliminar-curs.html', "Eliminar text d'un curs", "Treu «2025-26» d'un PDF"],
+  ['eliminar-curs.html', "Eliminar text d'un curs específic", "Treu «2025-26» d'un PDF"],
 ];
 const CARPETA_DRIVE = 'https://drive.google.com/drive/folders/1jTYNRPJrR9ToTuDkYNahEtZaOrUp-wQg?usp=drive_link';
 
