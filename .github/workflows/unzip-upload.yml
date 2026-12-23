@@ -6,20 +6,26 @@
 # contingui tot. Es puja des de la web de GitHub: _uploads/ → Add file →
 # Upload files.
 #
+# A l'arrel del ZIP hi pot haver dos fitxers més, que no es desen:
+#  · _versio.txt   el commit de què surt el ZIP. Si algun dels seus fitxers ha
+#                  canviat després, el ZIP no s'aplica: trepitjaria feina.
+#  · _esborra.txt  fitxers i carpetes que s'han d'esborrar, un per línia.
+#
+# Abans de desar res es passa valida-dades.js, si el repositori en té. Si falla,
+# no es desa res. Per aplicar un ZIP igualment, posa «forca» al nom.
+#
 # Proteccions:
 #  · concurrency: si es pugen dos ZIP seguits, el segon espera que acabi el
-#    primer (abans l'últim a acabar podia esborrar la feina de l'altre).
+#    primer.
 #  · El que hi hagi a .github/ dins del ZIP s'ignora (i es diu): GitHub no
-#    deixa que una Action modifiqui els workflows, i el push fallaria sencer.
-#    Els workflows es canvien des de la web de GitHub.
+#    deixa que una Action modifiqui els workflows. Es canvien des de la web.
 #  · S'ignoren les carpetes __MACOSX/ i els fitxers .DS_Store del Mac.
-#  · Un ZIP trencat es treu de _uploads/ (perquè no bloquegi els següents),
-#    no se'n desa res i l'execució acaba en vermell amb el seu nom: cal tornar
-#    a generar-lo i pujar-lo.
+#  · Un ZIP que no es pot aplicar es treu de _uploads/ (perquè no bloquegi els
+#    següents) i l'execució acaba en vermell, amb el motiu.
 #  · El missatge del commit no porta cap etiqueta per saltar la CI:
 #    Cloudflare Pages no el publicaria.
 #  · També es pot llançar a mà: Actions → «Extract and commit zip uploads» →
-#    Run workflow (processa els ZIP que hi hagi a _uploads/).
+#    Run workflow.
 name: Extract and commit zip uploads
 
 on:
@@ -41,38 +47,93 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
+      # Tot l'historial, per poder comparar amb la versió de què surt el ZIP
       - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
 
       # El que hi hagi hagut de nou mentre aquesta execució esperava el torn.
       - name: Posa la branca al dia
         run: git pull --ff-only origin "${GITHUB_REF_NAME}"
 
-      - name: Descomprimeix els ZIP de _uploads/
+      - name: Aplica els ZIP de _uploads/
         run: |
           shopt -s nullglob nocaseglob
-          zips=(_uploads/*.zip)
-          if [ ${#zips[@]} -eq 0 ]; then
-            echo "No hi ha cap ZIP a _uploads/."
-            exit 0
-          fi
-          for z in "${zips[@]}"; do
+          problemes="$RUNNER_TEMP/problemes.txt"
+          for z in _uploads/*.zip; do
             echo "::group::$z"
-            if unzip -Z1 "$z" 2>/dev/null | grep -q '^\.github/'; then
-              echo "::warning::$z porta fitxers de .github/: s'ignoren (els workflows es canvien des de la web de GitHub)."
-            fi
+            motiu=""
             rc=0
-            unzip -o "$z" -d . -x '.github/*' '__MACOSX/*' '*.DS_Store' || rc=$?
-            # 0 = correcte; 1 = avisos, però s'ha descomprimit tot.
+            unzip -tqq "$z" > /dev/null 2>&1 || rc=$?
             if [ "$rc" -gt 1 ]; then
-              echo "::error::No s'ha pogut descomprimir $z (codi $rc): es treu de _uploads/ sense desar-ne res. Torna a generar el ZIP i puja'l."
-              echo "$z" >> "$RUNNER_TEMP/zips-trencats.txt"
+              motiu="està trencat. Torna a generar-lo i puja'l."
+            fi
+
+            # Ha canviat algun dels seus fitxers després de la versió de què surt?
+            base=$(unzip -p "$z" _versio.txt 2>/dev/null | tr -dc '0-9a-f' | head -c 40 || true)
+            if [ -z "$motiu" ] && [ -n "$base" ] && [[ "${z,,}" != *forca* ]]; then
+              if ! git cat-file -e "$base^{commit}" 2>/dev/null; then
+                motiu="surt d'una versió que no és en aquest repositori ($base)."
+              else
+                xocs=""
+                while IFS= read -r f; do
+                  case "$f" in _versio.txt|_esborra.txt|.git*|__MACOSX/*|*.DS_Store) continue ;; esac
+                  if git diff --quiet "$base" HEAD -- "$f"; then continue; fi
+                  # Si el que porta el ZIP ja és el que hi ha, no trepitja res
+                  if [ "$(unzip -p "$z" "$f" | git hash-object --stdin)" = "$(git rev-parse -q --verify "HEAD:$f" || true)" ]; then continue; fi
+                  xocs+=" $f"
+                done < <(unzip -Z1 "$z" | grep -v '/$')
+                while IFS= read -r f || [ -n "$f" ]; do
+                  f="${f%$'\r'}"
+                  case "$f" in ''|'#'*|.|./*|/*|*..*|.git*) continue ;; esac
+                  if ! git cat-file -e "HEAD:${f%/}" 2>/dev/null; then continue; fi   # ja no hi és
+                  if git diff --quiet "$base" HEAD -- "$f"; then continue; fi
+                  xocs+=" $f"
+                done < <(unzip -p "$z" _esborra.txt 2>/dev/null || true)
+                [ -z "$xocs" ] || motiu="trepitjaria canvis fets després de la versió de què surt:$xocs. Demana un ZIP nou o, si ho vols aplicar igualment, posa «forca» al nom del fitxer."
+              fi
+            fi
+
+            if [ -n "$motiu" ]; then
+              echo "$(basename "$z") $motiu" >> "$problemes"
+            else
+              if unzip -Z1 "$z" | grep -q '^\.github/'; then
+                echo "::warning::$z porta fitxers de .github/: s'ignoren (els workflows es canvien des de la web de GitHub)."
+              fi
+              unzip -oq "$z" -d . -x '.github/*' '__MACOSX/*' '*.DS_Store' || [ $? -eq 1 ]
+              basename "$z" >> "$RUNNER_TEMP/aplicats.txt"
+              if [[ "${z,,}" == *forca* ]]; then touch "$RUNNER_TEMP/forca"; fi
             fi
             rm -- "$z"
             echo "::endgroup::"
           done
 
+          # El que s'ha d'esborrar. Tot queda a l'historial de Git.
+          if [ -f _esborra.txt ]; then
+            while IFS= read -r f || [ -n "$f" ]; do
+              f="${f%$'\r'}"
+              case "$f" in
+                ''|'#'*) ;;
+                .|./*|/*|*..*|.git*|_uploads*) echo "::warning::_esborra.txt demana esborrar «$f»: s'ignora." ;;
+                *) rm -rf -- "$f"; echo "Esborrat: $f" ;;
+              esac
+            done < _esborra.txt
+          fi
+          rm -f _esborra.txt _versio.txt
+
+      - name: Passa les comprovacions
+        run: |
+          [ -f valida-dades.js ] || exit 0
+          if ! node valida-dades.js && [ ! -f "$RUNNER_TEMP/forca" ]; then
+            quins=$(tr '\n' ' ' < "$RUNNER_TEMP/aplicats.txt" 2>/dev/null || true)
+            echo "${quins:-El repositori }no passa les comprovacions: mira'n els errors al pas «Passa les comprovacions». No s'ha desat res." >> "$RUNNER_TEMP/problemes.txt"
+            git reset -q --hard
+            git clean -fdq
+            shopt -s nullglob nocaseglob
+            for z in _uploads/*.zip; do rm -- "$z"; done
+          fi
+
       - name: Desa els canvis
-        id: desa
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -84,12 +145,11 @@ jobs:
           git commit -q -m "Auto-extract uploaded zip"
           git pull --rebase origin "${GITHUB_REF_NAME}"
           git push origin "HEAD:${GITHUB_REF_NAME}"
-          echo "desat=true" >> "$GITHUB_OUTPUT"
-          git diff --name-only HEAD~1 HEAD | sed 's/^/  /'
+          git diff --name-status HEAD~1 HEAD | sed 's/^/  /'
 
-      - name: Comprova que cap ZIP no estigués trencat
+      - name: Digues si hi ha hagut cap problema
         run: |
-          if [ -s "$RUNNER_TEMP/zips-trencats.txt" ]; then
-            echo "::error::Aquests ZIP estaven trencats i no s'han aplicat: $(tr '\n' ' ' < "$RUNNER_TEMP/zips-trencats.txt")"
-            exit 1
-          fi
+          [ -s "$RUNNER_TEMP/problemes.txt" ] || exit 0
+          { echo "### No s'ha aplicat tot"; sed 's/^/- /' "$RUNNER_TEMP/problemes.txt"; } >> "$GITHUB_STEP_SUMMARY"
+          while IFS= read -r l; do echo "::error::$l"; done < "$RUNNER_TEMP/problemes.txt"
+          exit 1

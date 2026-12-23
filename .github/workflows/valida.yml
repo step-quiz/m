@@ -1,0 +1,26 @@
+# Passa valida-dades.js a cada canvi de dades o de codi. Si falla, GitHub t'envia
+# un correu. No pot aturar la publicació: Cloudflare Pages publica cada commit
+# igualment. Els ZIP de _uploads/ ja es comproven abans de desar-los
+# (unzip-upload.yml).
+name: Comprova les dades
+
+on:
+  push:
+    paths:
+      - '**.html'
+      - '**.js'
+      - '**.json'
+      - '**.css'
+      - 'cb/**'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  valida:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+      - run: node valida-dades.js
