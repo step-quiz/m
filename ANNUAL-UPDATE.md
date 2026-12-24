@@ -35,25 +35,49 @@ The year needs no code change: filters are built from the data.
 Known exceptions: two-part True/False items don't fit the four-option format and are skipped. In
 2026 the 4th ESO test merged «espacial» and «mesura» into one sense; the items were split by hand.
 
-## 2. Florence sessions
+## 2. A Florence block
 
-1. Upload the student sheet to Drive and add it to the catalogue (`origin: "florence"`).
+Since 2026-27 Florence delivers by block: one theme, one session per course (four), a few focus
+activities, a presentation and two guides per session. **The original folder may contain
+observation sheets with pupils' names: it must never reach this repo nor a shared folder.**
+
+1. Read everything and compare it with `SESSIONS` and `FOCUS`: most sessions of a block already
+   exist from an earlier year, sometimes with a new title.
+2. Prepare a clean folder with only what teachers use, one file per document. Naming:
+   `B1 2n Veure per créixer - Presentació.pdf` for sessions, `B2 1r focus El joc del 24 - Diapositives.pdf`
+   for focus activities. Remove observation sheets, comments and author metadata.
+3. `manifest.json`: one card per activity. Every new document goes in with `fitxer` = its exact
+   name in that folder, the session sheet as the main document and the rest in `recursos`.
+4. `florence-data.js`: add the block at the **top** of `BLOCS`, and `bloc` to its sessions.
+5. New sessions and focus activities: sections 3 and 4 below.
+6. The owner uploads the folder to Drive and sends back the links: see «Fill in the Drive links»
+   in `MAINTENANCE.md`.
+
+A centre's own activity for a block is a normal catalogue card whose topics are in the block's
+`temes`: it appears under «Completa el bloc amb el nostre catàleg» with no further change.
+
+## 3. Florence sessions
+
+1. Add the student sheet to the catalogue (`origin: "florence"`).
 2. Add the session to `SESSIONS` (`florence-data.js`): `cataleg`, one-line `nucli`, related CB
-   questions. The session number comes from the document's internal title (`ESO4_S01` → `F_4ESO_S01`).
+   questions. The session number comes from the document's internal title (`ESO4_S01` → `F_4ESO_S01`); if it has none, use the block (`F_4ESO_I2`).
 3. Add `RELACIONS` with sessions it leads to, with the reason.
-4. Add it to the threads it develops (step 4 below). Without this it only shows up under «Per sessió».
+4. Add it to the threads it develops (section 5). Without this it only shows up under «Per bloc».
 
-## 3. Focus activities
+## 4. Focus activities
 
-`python3 divideix_focus.py "<file>.docx"` splits the block's DOCX into one document per activity and
-writes the entries to paste into `FOCUS`. Review `conflicte`: it must read well after «Error típic
-que treballa:». Upload the PDFs to Drive, add them to the catalogue (`type: "focus"`, `notes` starting with
+`python3 divideix_focus.py "<teacher sheet>.docx"` splits the block's DOCX into one PDF per activity
+and writes the entries to paste into `FOCUS`; `python3 divideix_focus.py --diapositives "<slides>.pdf"`
+splits the presentation. Look at every page: floating pictures and last lines may need a manual fix.
+The teacher sheet is the main document of the card and the slides go in `recursos` (`diapositives`);
+`florence-cb.html` offers the slides first. Review `conflicte`: it must read well after «Error típic
+que treballa:». Add them to the catalogue (`type: "focus"`, `notes` starting with
 the misconception) and list each id in the `focus` field of its threads.
 
-## 4. Threads
+## 5. Threads
 
 This is the step that is easy to forget, because nothing breaks. For each new session, look for
 existing threads that describe its `nucli` before creating one. A session may serve an item of
 another course («Quadrats inclinats», 3rd ESO, develops Pythagoras for 2nd): that is intended.
 New threads need `label` and at least one entry in `CONTINGUT_PIPELINE`; `activitats` links them to
-the catalogue. Known gaps: logarithms, scientific notation, numeral systems, order of operations.
+the catalogue. Known gaps: logarithms, scientific notation, numeral systems.

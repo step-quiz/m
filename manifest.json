@@ -1,5 +1,5 @@
 {
-  "version": 5,
+  "version": 6,
   "generated": "2026-12-23",
   "folder_url": "https://drive.google.com/drive/folders/1WjqddjN3uQhO7zUXzRKwDmBia6jqCUdy",
   "vocabulary": {
@@ -1013,7 +1013,31 @@
         "percentatges",
         "proporcionalitat"
       ],
-      "type": "exercici"
+      "type": "exercici",
+      "recursos": [
+        {
+          "tipus": "presentacio",
+          "fitxer": "B1 2n Veure per créixer - Presentació.pdf"
+        },
+        {
+          "tipus": "resum",
+          "fitxer": "B1 2n Veure per créixer - Guia en 2 pàgines.pdf"
+        },
+        {
+          "tipus": "guia",
+          "fitxer": "B1 2n Veure per créixer - Guia completa.pdf"
+        },
+        {
+          "tipus": "imprimir",
+          "nom": "Full de metacognició",
+          "fitxer": "B1 2n Veure per créixer - Full de metacognició.pdf"
+        },
+        {
+          "tipus": "eina",
+          "nom": "GeoGebra",
+          "url": "https://www.geogebra.org/m/gvhzj8mz"
+        }
+      ]
     },
     {
       "title": "Fem matemàtiques (tauler i fitxes)",
@@ -1044,23 +1068,15 @@
         "estadistica-descriptiva",
         "taules-grafics-estadistics"
       ],
-      "type": "exercici"
-    },
-    {
-      "title": "El cas del riu: dades a judici (pautada)",
-      "id": "fl-2eso-s05-cas-del-riu-pautada",
-      "drive_id": "1YAZJG7SY91HckxkbpLtlpiIj4sriVAmC",
-      "format": "pdf",
-      "origin": "florence",
-      "courses": [
-        "2ESO"
-      ],
-      "math_sense": "estocastic",
-      "activities": [
-        "estadistica-descriptiva",
-        "taules-grafics-estadistics"
-      ],
-      "type": "exercici"
+      "type": "exercici",
+      "recursos": [
+        {
+          "tipus": "adaptada",
+          "nom": "Versió pautada",
+          "drive_id": "1YAZJG7SY91HckxkbpLtlpiIj4sriVAmC",
+          "abans": "fl-2eso-s05-cas-del-riu-pautada"
+        }
+      ]
     },
     {
       "title": "Un tangram diferent",
@@ -1142,23 +1158,15 @@
         "probabilitat-basica",
         "combinatoria"
       ],
-      "type": "exercici"
-    },
-    {
-      "title": "Més enllà de la sort (estacions)",
-      "id": "fl-2eso-s10-mes-enlla-de-la-sort-estacions",
-      "drive_id": "1cAVOuWIxUZq97ePNWMRWJWggUB4vdaSz",
-      "format": "pdf",
-      "origin": "florence",
-      "courses": [
-        "2ESO"
-      ],
-      "math_sense": "estocastic",
-      "activities": [
-        "probabilitat-basica",
-        "combinatoria"
-      ],
-      "type": "exercici"
+      "type": "exercici",
+      "recursos": [
+        {
+          "tipus": "adaptada",
+          "nom": "Versió per estacions",
+          "drive_id": "1cAVOuWIxUZq97ePNWMRWJWggUB4vdaSz",
+          "abans": "fl-2eso-s10-mes-enlla-de-la-sort-estacions"
+        }
+      ]
     },
     {
       "title": "Del paper a la gràfica: explorant rectangles",
@@ -1288,22 +1296,42 @@
       "activities": [
         "percentatges"
       ],
-      "type": "exercici"
-    },
-    {
-      "title": "Qui en dona més? (editable)",
-      "id": "fl-3eso-s07-qui-en-dona-mes-doc",
-      "drive_id": "1kofjNZZTY_R1e_5W3vNY7KEx4l3LKHlJNUgLuQLR1yg",
-      "format": "doc",
-      "origin": "florence",
-      "courses": [
-        "3ESO"
-      ],
-      "math_sense": "numeric",
-      "activities": [
-        "percentatges"
-      ],
-      "type": "exercici"
+      "type": "exercici",
+      "recursos": [
+        {
+          "tipus": "presentacio",
+          "fitxer": "B1 3r Qui en dona més - Presentació.pdf"
+        },
+        {
+          "tipus": "resum",
+          "fitxer": "B1 3r Qui en dona més - Guia en 2 pàgines.pdf"
+        },
+        {
+          "tipus": "guia",
+          "fitxer": "B1 3r Qui en dona més - Guia completa.pdf"
+        },
+        {
+          "tipus": "imprimir",
+          "nom": "Cartes per imprimir",
+          "fitxer": "B1 3r Qui en dona més - Cartes per imprimir.pdf"
+        },
+        {
+          "tipus": "imprimir",
+          "nom": "Cartes plegables",
+          "fitxer": "B1 3r Qui en dona més - Cartes plegables.pdf"
+        },
+        {
+          "tipus": "editable",
+          "drive_id": "1kofjNZZTY_R1e_5W3vNY7KEx4l3LKHlJNUgLuQLR1yg",
+          "format": "doc",
+          "abans": "fl-3eso-s07-qui-en-dona-mes-doc"
+        },
+        {
+          "tipus": "eina",
+          "nom": "Validador de respostes",
+          "url": "https://quidonamesflorence38.netlify.app/"
+        }
+      ]
     },
     {
       "title": "Com podem construir-ho?",
@@ -1325,6 +1353,7 @@
       "title": "Quadrat d'una suma: notable o excel·lent?",
       "id": "fl-3eso-s09-quadrat-suma",
       "drive_id": "1VZNGaPJxO_XBsZouVCEOi6Rax9rEedxD",
+      "fitxer": "B2 3r Quadrat d una suma - Fitxa alumnat.pdf",
       "format": "pdf",
       "origin": "florence",
       "courses": [
@@ -1335,23 +1364,32 @@
         "monomis-polinomis",
         "identitats-notables"
       ],
-      "type": "exercici"
-    },
-    {
-      "title": "Quadrat d'una suma: notable o excel·lent? (adaptada)",
-      "id": "fl-3eso-s09-quadrat-suma-adaptada",
-      "drive_id": "1jetfDHxSz-kdHS5ril5h42AiQnQ9c5ts",
-      "format": "pdf",
-      "origin": "florence",
-      "courses": [
-        "3ESO"
-      ],
-      "math_sense": "algebraic",
-      "activities": [
-        "monomis-polinomis",
-        "identitats-notables"
-      ],
-      "type": "exercici"
+      "type": "exercici",
+      "recursos": [
+        {
+          "tipus": "presentacio",
+          "fitxer": "B2 3r Quadrat d una suma - Presentació.pdf"
+        },
+        {
+          "tipus": "resum",
+          "fitxer": "B2 3r Quadrat d una suma - Guia en 2 pàgines.pdf"
+        },
+        {
+          "tipus": "guia",
+          "fitxer": "B2 3r Quadrat d una suma - Guia completa.pdf"
+        },
+        {
+          "tipus": "adaptada",
+          "drive_id": "1jetfDHxSz-kdHS5ril5h42AiQnQ9c5ts",
+          "fitxer": "B2 3r Quadrat d una suma - Fitxa adaptada.pdf",
+          "abans": "fl-3eso-s09-quadrat-suma-adaptada"
+        },
+        {
+          "tipus": "eina",
+          "nom": "GeoGebra",
+          "url": "https://www.geogebra.org/classic/yvhxw57z"
+        }
+      ]
     },
     {
       "title": "Parabolitza't",
@@ -1398,7 +1436,31 @@
       "activities": [
         "proporcionalitat"
       ],
-      "type": "exercici"
+      "type": "exercici",
+      "recursos": [
+        {
+          "tipus": "presentacio",
+          "fitxer": "B1 1r Sanefes - Presentació.pdf"
+        },
+        {
+          "tipus": "resum",
+          "fitxer": "B1 1r Sanefes - Guia en 2 pàgines.pdf"
+        },
+        {
+          "tipus": "guia",
+          "fitxer": "B1 1r Sanefes - Guia completa.pdf"
+        },
+        {
+          "tipus": "imprimir",
+          "nom": "Peces per tallar amb làser",
+          "fitxer": "B1 1r Sanefes - Peces per tallar amb làser.zip"
+        },
+        {
+          "tipus": "eina",
+          "nom": "Polypad",
+          "url": "https://polypad.amplify.com/p/2mBLe5pPvgSWUg"
+        }
+      ]
     },
     {
       "title": "Qui té la raó?",
@@ -1416,7 +1478,36 @@
         "semblanca",
         "tales"
       ],
-      "type": "exercici"
+      "type": "exercici",
+      "recursos": [
+        {
+          "tipus": "presentacio",
+          "fitxer": "B1 4t Qui té la raó - Presentació.pdf"
+        },
+        {
+          "tipus": "resum",
+          "fitxer": "B1 4t Qui té la raó - Guia en 2 pàgines.pdf"
+        },
+        {
+          "tipus": "guia",
+          "fitxer": "B1 4t Qui té la raó - Guia completa.pdf"
+        },
+        {
+          "tipus": "imprimir",
+          "nom": "Triangles per imprimir",
+          "fitxer": "B1 4t Qui té la raó - Material per imprimir.pdf"
+        },
+        {
+          "tipus": "adaptada",
+          "nom": "Triangles, versió adaptada",
+          "fitxer": "B1 4t Qui té la raó - Material adaptat.pdf"
+        },
+        {
+          "tipus": "eina",
+          "nom": "GeoGebra",
+          "url": "https://www.geogebra.org/m/qcmnafe2"
+        }
+      ]
     },
     {
       "title": "La motxilla",
@@ -1432,7 +1523,18 @@
         "percentatges"
       ],
       "type": "focus",
-      "notes": "Error típic que treballa: interpretar el percentatge com un increment additiu absolut, no relatiu. Bloc I1 de Florence (raonament proporcional)."
+      "notes": "Error típic que treballa: interpretar el percentatge com un increment additiu absolut, no relatiu. Bloc I1 de Florence (raonament proporcional).",
+      "recursos": [
+        {
+          "tipus": "diapositives",
+          "fitxer": "B1 1r focus La motxilla - Diapositives.pdf"
+        },
+        {
+          "tipus": "imprimir",
+          "nom": "Eines de desbloqueig",
+          "fitxer": "B1 1r focus Eines de desbloqueig.docx"
+        }
+      ]
     },
     {
       "title": "Una classe molt esportiva",
@@ -1448,7 +1550,18 @@
         "percentatges"
       ],
       "type": "focus",
-      "notes": "Error típic que treballa: pensar els percentatges com a parts que sempre es poden sumar sense tenir en compte la base, total o quantitat de referència. Bloc I1 de Florence (raonament proporcional)."
+      "notes": "Error típic que treballa: pensar els percentatges com a parts que sempre es poden sumar sense tenir en compte la base, total o quantitat de referència. Bloc I1 de Florence (raonament proporcional).",
+      "recursos": [
+        {
+          "tipus": "diapositives",
+          "fitxer": "B1 1r focus Una classe molt esportiva - Diapositives.pdf"
+        },
+        {
+          "tipus": "imprimir",
+          "nom": "Eines de desbloqueig",
+          "fitxer": "B1 1r focus Eines de desbloqueig.docx"
+        }
+      ]
     },
     {
       "title": "Els preus varien",
@@ -1464,7 +1577,18 @@
         "percentatges"
       ],
       "type": "focus",
-      "notes": "Error típic que treballa: creure que increments i decrements percentuals oposats es compensen. Bloc I1 de Florence (raonament proporcional)."
+      "notes": "Error típic que treballa: creure que increments i decrements percentuals oposats es compensen. Bloc I1 de Florence (raonament proporcional).",
+      "recursos": [
+        {
+          "tipus": "diapositives",
+          "fitxer": "B1 1r focus Els preus varien - Diapositives.pdf"
+        },
+        {
+          "tipus": "imprimir",
+          "nom": "Eines de desbloqueig",
+          "fitxer": "B1 1r focus Eines de desbloqueig.docx"
+        }
+      ]
     },
     {
       "title": "La sabateria",
@@ -1481,7 +1605,18 @@
         "proporcionalitat"
       ],
       "type": "focus",
-      "notes": "Error típic que treballa: interpretar les relacions d'una taula de percentatges de forma additiva en lloc de multiplicativa. Bloc I1 de Florence (raonament proporcional)."
+      "notes": "Error típic que treballa: interpretar les relacions d'una taula de percentatges de forma additiva en lloc de multiplicativa. Bloc I1 de Florence (raonament proporcional).",
+      "recursos": [
+        {
+          "tipus": "diapositives",
+          "fitxer": "B1 1r focus La sabateria - Diapositives.pdf"
+        },
+        {
+          "tipus": "imprimir",
+          "nom": "Eines de desbloqueig",
+          "fitxer": "B1 1r focus Eines de desbloqueig.docx"
+        }
+      ]
     },
     {
       "title": "El suc de taronja",
@@ -1497,7 +1632,18 @@
         "proporcionalitat"
       ],
       "type": "focus",
-      "notes": "Error típic que treballa: pensar que, per mantenir la mateixa proporció entre dues quantitats, n'hi ha prou a sumar el mateix valor a totes dues. Bloc I1 de Florence (raonament proporcional)."
+      "notes": "Error típic que treballa: pensar que, per mantenir la mateixa proporció entre dues quantitats, n'hi ha prou a sumar el mateix valor a totes dues. Bloc I1 de Florence (raonament proporcional).",
+      "recursos": [
+        {
+          "tipus": "diapositives",
+          "fitxer": "B1 1r focus El suc de taronja - Diapositives.pdf"
+        },
+        {
+          "tipus": "imprimir",
+          "nom": "Eines de desbloqueig",
+          "fitxer": "B1 1r focus Eines de desbloqueig.docx"
+        }
+      ]
     },
     {
       "title": "La cinta elàstica",
@@ -1513,7 +1659,18 @@
         "proporcionalitat"
       ],
       "type": "focus",
-      "notes": "Error típic que treballa: pensar que, quan la longitud d'un segment augmenta una determinada quantitat, la distància de qualsevol punt del segment a un dels seus extrems augmenta aquesta mateixa quantitat. Bloc I1 de Florence (raonament proporcional)."
+      "notes": "Error típic que treballa: pensar que, quan la longitud d'un segment augmenta una determinada quantitat, la distància de qualsevol punt del segment a un dels seus extrems augmenta aquesta mateixa quantitat. Bloc I1 de Florence (raonament proporcional).",
+      "recursos": [
+        {
+          "tipus": "diapositives",
+          "fitxer": "B1 1r focus La cinta elàstica - Diapositives.pdf"
+        },
+        {
+          "tipus": "imprimir",
+          "nom": "Eines de desbloqueig",
+          "fitxer": "B1 1r focus Eines de desbloqueig.docx"
+        }
+      ]
     },
     {
       "title": "La foto",
@@ -1530,7 +1687,18 @@
         "arees-perimetres"
       ],
       "type": "focus",
-      "notes": "Error típic que treballa: pensar que, quan les longituds d'una figura s'amplien segons una determinada raó, l'àrea augmenta segons aquesta mateixa raó. Bloc I1 de Florence (raonament proporcional)."
+      "notes": "Error típic que treballa: pensar que, quan les longituds d'una figura s'amplien segons una determinada raó, l'àrea augmenta segons aquesta mateixa raó. Bloc I1 de Florence (raonament proporcional).",
+      "recursos": [
+        {
+          "tipus": "diapositives",
+          "fitxer": "B1 2n focus La foto - Diapositives.pdf"
+        },
+        {
+          "tipus": "imprimir",
+          "nom": "Eines de desbloqueig",
+          "fitxer": "B1 2n focus Eines de desbloqueig.docx"
+        }
+      ]
     },
     {
       "title": "L'edifici",
@@ -1547,7 +1715,18 @@
         "arees-perimetres"
       ],
       "type": "focus",
-      "notes": "Error típic que treballa: pensar que la relació k² entre àrees es pot aplicar encara que les diferents dimensions no hagin variat segons la mateixa raó. Bloc I1 de Florence (raonament proporcional)."
+      "notes": "Error típic que treballa: pensar que la relació k² entre àrees es pot aplicar encara que les diferents dimensions no hagin variat segons la mateixa raó. Bloc I1 de Florence (raonament proporcional).",
+      "recursos": [
+        {
+          "tipus": "diapositives",
+          "fitxer": "B1 2n focus L edifici - Diapositives.pdf"
+        },
+        {
+          "tipus": "imprimir",
+          "nom": "Eines de desbloqueig",
+          "fitxer": "B1 2n focus Eines de desbloqueig.docx"
+        }
+      ]
     },
     {
       "title": "El logo",
@@ -1564,7 +1743,18 @@
         "arees-perimetres"
       ],
       "type": "focus",
-      "notes": "Error típic que treballa: pensar que la mateixa raó que relaciona les àrees de dues figures també relaciona les seves longituds. Bloc I1 de Florence (raonament proporcional)."
+      "notes": "Error típic que treballa: pensar que la mateixa raó que relaciona les àrees de dues figures també relaciona les seves longituds. Bloc I1 de Florence (raonament proporcional).",
+      "recursos": [
+        {
+          "tipus": "diapositives",
+          "fitxer": "B1 2n focus El logo - Diapositives.pdf"
+        },
+        {
+          "tipus": "imprimir",
+          "nom": "Eines de desbloqueig",
+          "fitxer": "B1 2n focus Eines de desbloqueig.docx"
+        }
+      ]
     },
     {
       "title": "Comparem triangles (I)",
@@ -1580,7 +1770,18 @@
         "semblanca"
       ],
       "type": "focus",
-      "notes": "Error típic que treballa: pensar que dos triangles deixen de ser semblants quan un d'ells està girat o capgirat. Bloc I1 de Florence (raonament proporcional)."
+      "notes": "Error típic que treballa: pensar que dos triangles deixen de ser semblants quan un d'ells està girat o capgirat. Bloc I1 de Florence (raonament proporcional).",
+      "recursos": [
+        {
+          "tipus": "diapositives",
+          "fitxer": "B1 3r focus Comparem triangles I - Diapositives.pdf"
+        },
+        {
+          "tipus": "imprimir",
+          "nom": "Eines de desbloqueig",
+          "fitxer": "B1 3r focus Eines de desbloqueig.docx"
+        }
+      ]
     },
     {
       "title": "Comparem triangles (II)",
@@ -1596,7 +1797,18 @@
         "semblanca"
       ],
       "type": "focus",
-      "notes": "Error típic que treballa: pensar que n'hi ha prou que alguns costats tinguin la mateixa proporció perquè dos triangles siguin semblants. Bloc I1 de Florence (raonament proporcional)."
+      "notes": "Error típic que treballa: pensar que n'hi ha prou que alguns costats tinguin la mateixa proporció perquè dos triangles siguin semblants. Bloc I1 de Florence (raonament proporcional).",
+      "recursos": [
+        {
+          "tipus": "diapositives",
+          "fitxer": "B1 3r focus Comparem triangles II - Diapositives.pdf"
+        },
+        {
+          "tipus": "imprimir",
+          "nom": "Eines de desbloqueig",
+          "fitxer": "B1 3r focus Eines de desbloqueig.docx"
+        }
+      ]
     },
     {
       "title": "El dia sense IVA",
@@ -1612,7 +1824,18 @@
         "percentatges"
       ],
       "type": "focus",
-      "notes": "Error típic que treballa: pensar que una reducció d'un determinat percentatge aplicada al valor final desfà un augment previ del mateix percentatge. Bloc I1 de Florence (raonament proporcional)."
+      "notes": "Error típic que treballa: pensar que una reducció d'un determinat percentatge aplicada al valor final desfà un augment previ del mateix percentatge. Bloc I1 de Florence (raonament proporcional).",
+      "recursos": [
+        {
+          "tipus": "diapositives",
+          "fitxer": "B1 4t focus El dia sense IVA - Diapositives.pdf"
+        },
+        {
+          "tipus": "imprimir",
+          "nom": "Eines de desbloqueig",
+          "fitxer": "B1 4t focus Eines de desbloqueig.docx"
+        }
+      ]
     },
     {
       "title": "Àlgebra",
@@ -2416,6 +2639,272 @@
         "arees-perimetres"
       ],
       "type": "dossier"
+    },
+    {
+      "title": "Quadrats màgics",
+      "id": "fl-1eso-i2-quadrats-magics",
+      "fitxer": "B2 1r Quadrats màgics - Fitxa alumnat.pdf",
+      "format": "pdf",
+      "origin": "florence",
+      "courses": [
+        "1ESO"
+      ],
+      "math_sense": "algebraic",
+      "activities": [
+        "llenguatge-algebraic",
+        "equacions"
+      ],
+      "type": "exercici",
+      "recursos": [
+        {
+          "tipus": "presentacio",
+          "fitxer": "B2 1r Quadrats màgics - Presentació.pptx"
+        },
+        {
+          "tipus": "resum",
+          "fitxer": "B2 1r Quadrats màgics - Guia en 2 pàgines.pdf"
+        },
+        {
+          "tipus": "guia",
+          "fitxer": "B2 1r Quadrats màgics - Guia completa.pdf"
+        },
+        {
+          "tipus": "imprimir",
+          "nom": "Full de l'activitat 1a",
+          "fitxer": "B2 1r Quadrats màgics - Full de l activitat 1a.pdf"
+        },
+        {
+          "tipus": "imprimir",
+          "nom": "Full per retallar",
+          "fitxer": "B2 1r Quadrats màgics - Full per retallar.pdf"
+        }
+      ]
+    },
+    {
+      "title": "Descobrint l'àlgebra",
+      "id": "fl-2eso-i2-descobrint-l-algebra",
+      "fitxer": "B2 2n Descobrint l àlgebra - Fitxa alumnat.pdf",
+      "format": "pdf",
+      "origin": "florence",
+      "courses": [
+        "2ESO"
+      ],
+      "math_sense": "algebraic",
+      "activities": [
+        "llenguatge-algebraic",
+        "equacions"
+      ],
+      "type": "exercici",
+      "recursos": [
+        {
+          "tipus": "presentacio",
+          "fitxer": "B2 2n Descobrint l àlgebra - Presentació.pdf"
+        },
+        {
+          "tipus": "resum",
+          "fitxer": "B2 2n Descobrint l àlgebra - Guia en 2 pàgines.pdf"
+        },
+        {
+          "tipus": "guia",
+          "fitxer": "B2 2n Descobrint l àlgebra - Guia completa.pdf"
+        },
+        {
+          "tipus": "adaptada",
+          "nom": "Targetes adaptades",
+          "fitxer": "B2 2n Descobrint l àlgebra - Targetes adaptades.pdf"
+        }
+      ]
+    },
+    {
+      "title": "Connexions algebraiques",
+      "id": "fl-4eso-i2-connexions-algebraiques",
+      "fitxer": "B2 4t Connexions algebraiques - Fitxa individual.pdf",
+      "format": "pdf",
+      "origin": "florence",
+      "courses": [
+        "4ESO"
+      ],
+      "math_sense": "algebraic",
+      "activities": [
+        "concepte-funcio",
+        "equacions",
+        "equacions-segon-grau"
+      ],
+      "type": "exercici",
+      "recursos": [
+        {
+          "tipus": "presentacio",
+          "fitxer": "B2 4t Connexions algebraiques - Presentació.pdf"
+        },
+        {
+          "tipus": "resum",
+          "fitxer": "B2 4t Connexions algebraiques - Guia en 2 pàgines.pdf"
+        },
+        {
+          "tipus": "guia",
+          "fitxer": "B2 4t Connexions algebraiques - Guia completa.pdf"
+        },
+        {
+          "tipus": "imprimir",
+          "nom": "Fitxa de grup",
+          "fitxer": "B2 4t Connexions algebraiques - Fitxa de grup.pdf"
+        },
+        {
+          "tipus": "adaptada",
+          "nom": "Fitxa de grup adaptada",
+          "fitxer": "B2 4t Connexions algebraiques - Fitxa de grup adaptada.pdf"
+        },
+        {
+          "tipus": "eina",
+          "nom": "GeoGebra",
+          "url": "https://www.geogebra.org/m/huac37xg"
+        }
+      ]
+    },
+    {
+      "title": "El joc del 24",
+      "id": "fl-focus-1eso-07-el-joc-del-24",
+      "fitxer": "B2 1r focus El joc del 24 - Fitxa docent.pdf",
+      "format": "pdf",
+      "origin": "florence",
+      "courses": [
+        "1ESO"
+      ],
+      "math_sense": "numeric",
+      "activities": [
+        "nombres-naturals"
+      ],
+      "type": "focus",
+      "notes": "Error típic que treballa: no interpretar el signe = com una relació d'equivalència entre dues expressions, sinó com «ara ve el resultat». Bloc I2 de Florence (igualtat i desigualtat).",
+      "recursos": [
+        {
+          "tipus": "diapositives",
+          "fitxer": "B2 1r focus El joc del 24 - Diapositives.pdf"
+        },
+        {
+          "tipus": "imprimir",
+          "nom": "Eines de desbloqueig",
+          "fitxer": "B2 1r focus Eines de desbloqueig.docx"
+        },
+        {
+          "tipus": "eina",
+          "nom": "Joc al GeoGebra",
+          "url": "https://www.geogebra.org/m/puq44hsv"
+        }
+      ]
+    },
+    {
+      "title": "Mantenint la igualtat",
+      "id": "fl-focus-2eso-04-mantenint-la-igualtat",
+      "fitxer": "B2 2n focus Mantenint la igualtat - Fitxa docent.pdf",
+      "format": "pdf",
+      "origin": "florence",
+      "courses": [
+        "2ESO"
+      ],
+      "math_sense": "algebraic",
+      "activities": [
+        "equacions"
+      ],
+      "type": "focus",
+      "notes": "Error típic que treballa: pensar que «passar termes d'un costat a l'altre» d'una equació és un truc de canvi de lloc i de signe, en lloc de fer la mateixa operació als dos membres. Bloc I2 de Florence (igualtat i desigualtat).",
+      "recursos": [
+        {
+          "tipus": "diapositives",
+          "fitxer": "B2 2n focus Mantenint la igualtat - Diapositives.pdf"
+        },
+        {
+          "tipus": "imprimir",
+          "nom": "Eines de desbloqueig",
+          "fitxer": "B2 2n focus Eines de desbloqueig.docx"
+        },
+        {
+          "tipus": "eina",
+          "nom": "Polypad",
+          "url": "https://polypad.amplify.com/p/6Tt9BB4e5sAyqQ"
+        }
+      ]
+    },
+    {
+      "title": "I si no són iguals?",
+      "id": "fl-focus-2eso-05-i-si-no-son-iguals",
+      "fitxer": "B2 2n focus I si no són iguals - Fitxa docent.pdf",
+      "format": "pdf",
+      "origin": "florence",
+      "courses": [
+        "2ESO"
+      ],
+      "math_sense": "algebraic",
+      "activities": [
+        "equacions"
+      ],
+      "type": "focus",
+      "notes": "Error típic que treballa: pensar que per aïllar la incògnita cal «passar el coeficient a l'altre costat» canviant-lo de lloc o de signe, en lloc de fer la mateixa operació als dos membres. Bloc I2 de Florence (igualtat i desigualtat).",
+      "recursos": [
+        {
+          "tipus": "diapositives",
+          "fitxer": "B2 2n focus I si no són iguals - Diapositives.pdf"
+        },
+        {
+          "tipus": "imprimir",
+          "nom": "Eines de desbloqueig",
+          "fitxer": "B2 2n focus Eines de desbloqueig.docx"
+        }
+      ]
+    },
+    {
+      "title": "És realment solució?",
+      "id": "fl-focus-3eso-03-es-realment-solucio",
+      "fitxer": "B2 3r focus És realment solució - Fitxa docent.pdf",
+      "format": "pdf",
+      "origin": "florence",
+      "courses": [
+        "3ESO"
+      ],
+      "math_sense": "algebraic",
+      "activities": [
+        "sistemes-equacions"
+      ],
+      "type": "focus",
+      "notes": "Error típic que treballa: interpretar un sistema com dues equacions independents, en lloc d'una doble condició que s'ha de complir alhora. Bloc I2 de Florence (igualtat i desigualtat).",
+      "recursos": [
+        {
+          "tipus": "diapositives",
+          "fitxer": "B2 3r focus És realment solució - Diapositives.pdf"
+        },
+        {
+          "tipus": "imprimir",
+          "nom": "Eines de desbloqueig",
+          "fitxer": "B2 3r focus Eines de desbloqueig.docx"
+        }
+      ]
+    },
+    {
+      "title": "Canvi de sentit?",
+      "id": "fl-focus-4eso-02-canvi-de-sentit",
+      "fitxer": "B2 4t focus Canvi de sentit - Fitxa docent.pdf",
+      "format": "pdf",
+      "origin": "florence",
+      "courses": [
+        "4ESO"
+      ],
+      "math_sense": "algebraic",
+      "activities": [
+        "inequacions"
+      ],
+      "type": "focus",
+      "notes": "Error típic que treballa: interpretar el canvi de sentit d'una desigualtat com una regla de memòria, en lloc de relacionar-lo amb el canvi d'ordre dels nombres. Bloc I2 de Florence (igualtat i desigualtat).",
+      "recursos": [
+        {
+          "tipus": "diapositives",
+          "fitxer": "B2 4t focus Canvi de sentit - Diapositives.pdf"
+        },
+        {
+          "tipus": "imprimir",
+          "nom": "Eines de desbloqueig",
+          "fitxer": "B2 4t focus Eines de desbloqueig.docx"
+        }
+      ]
     }
   ],
   "activity_blocks": [

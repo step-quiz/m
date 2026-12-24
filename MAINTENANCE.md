@@ -19,6 +19,21 @@ the link stays the same and nothing changes here.
 - By hand: editor → «Afegeix un material». Put the main topic first: it decides the order in lists.
 - A web resource has `url` and `format: "web"` instead of `drive_id`.
 
+- Several documents of the same activity (presentation, guide, adapted version…) are **one** card:
+  editor → the card → «Altres documents» → «+ document».
+
+## Fill in the Drive links
+
+Documents waiting for a link carry `fitxer` in `manifest.json`; `node valida-dades.js` counts them.
+Never ask the owner to copy links one by one:
+
+1. He uploads the folder to Drive, opens it in Chrome, presses Ctrl+A, Ctrl+C, and pastes into a new
+   Google Doc: Drive pastes one line per file, with its link. Then *File → Download → .docx*.
+   Google Docs loads long lists lazily, so check that the last file is there.
+2. `python3 posa_enllacos.py enllacos.docx`. It matches names ignoring accents, punctuation and
+   extension, can be run again, and prints what is missing or unknown.
+3. `node valida-dades.js` and deliver `manifest.json`.
+
 ## Add a topic
 
 Editor → *Vocabulari* → *Temes* → «+ nou», then assign it to a block in *Blocs de temes*. A topic

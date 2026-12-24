@@ -68,6 +68,8 @@
     border-color: var(--accent);
   }
   .row textarea { min-height: 60px; resize: vertical; font-family: inherit; }
+  .recurs { display: grid; grid-template-columns: 150px minmax(0, 1fr) minmax(0, 1.4fr) 40px; gap: 6px; margin-bottom: 6px; }
+  .recurs .btn { padding: 0; }
   .row .hint { font-size: 13px; color: var(--text-3); margin-top: 3px; }
 
   /* ── Vocabulary chips ───────────────────────────────────────────── */
@@ -450,6 +452,9 @@
     .file-table .ft-title { max-width: none; white-space: normal; }
     .file-table .ft-id { max-width: 100%; }
     .row, .vocab-row { grid-template-columns: minmax(0, 1fr); gap: 4px; }
+    .recurs { grid-template-columns: minmax(0, 1fr) 40px; padding-bottom: 8px; border-bottom: 1px solid var(--border); }
+    .recurs input { grid-column: 1; }
+    .recurs .btn { grid-row: 1; grid-column: 2; }
     .modal-bg { padding: 0; }
     .modal { max-width: none; max-height: 100dvh; height: 100dvh; border-radius: 0; }
     .modal-foot { flex-wrap: wrap; border-radius: 0; }
@@ -657,7 +662,9 @@ function validateManifest() {
     if (!f.id)                       push(f, 'error', 'id',       'Sense ID intern');
     else if (idCount.get(f.id) > 1)  push(f, 'error', 'id',       `ID duplicat: "${f.id}"`);
     if (!f.title)                    push(f, 'error', 'title',    'Sense títol');
-    if (!f.drive_id && !f.url)       push(f, 'error', 'drive_id', 'Sense Drive ID ni URL (no es podrà obrir)');
+    const pendents = [f, ...(f.recursos || [])].filter(x => x.fitxer).length;
+    if (pendents)                    push(f, 'warn', 'fitxer', `${pendents === 1 ? 'Un document espera' : `${pendents} documents esperen`} l'enllaç del Drive`);
+    else if (!f.drive_id && !f.url)  push(f, 'error', 'drive_id', 'Sense Drive ID ni URL (no es podrà obrir)');
 
     // Every tagged value must exist in the vocabulary, or its filter misses it.
     for (const F of VALIDATION_FIELDS) {
@@ -1209,6 +1216,27 @@ function closeModal() {
   }
 }
 
+/* Un document més de la mateixa fitxa. El que el formulari no ensenya (id antic, format,
+   nom del fitxer que espera l'enllaç) viatja a data-r perquè no es perdi. */
+const enllacRecurs = r => r.url || (r.drive_id ? driveUrlFor(r) : '');
+function filaRecurs(r) {
+  return `<div class="recurs" data-r="${attr(JSON.stringify(r))}">
+    <select aria-label="Tipus de document">${Object.entries(TIPUS_DOC).map(([k, nom]) => `<option value="${k}"${k === r.tipus ? ' selected' : ''}>${escHtml(nom)}</option>`).join('')}</select>
+    <input type="text" aria-label="Nom, si no és el del tipus" value="${attr(r.nom || '')}" placeholder="Nom (opcional)">
+    <input type="text" aria-label="Enllaç" value="${attr(enllacRecurs(r))}" placeholder="${attr(r.fitxer ? 'Espera: ' + r.fitxer : 'Enllaç del Drive o d\'un web')}">
+    <button type="button" class="btn perill" data-treu-recurs aria-label="Treu aquest document">✕</button></div>`;
+}
+const idDrive = t => (/(?:drive|docs)\.google\.com/.test(t) && (/\/d\/([\w-]+)/.exec(t) || /[?&]id=([\w-]+)/.exec(t)) || [])[1];
+function llegeixRecurs(fila) {
+  const vell = JSON.parse(fila.dataset.r), [nom, enllac] = [...fila.querySelectorAll('input')].map(x => x.value.trim());
+  const { tipus, nom: _n, ...resta } = vell, r = { tipus: fila.querySelector('select').value, ...(nom ? { nom } : {}), ...resta };
+  if (enllac === enllacRecurs(vell)) return r;
+  for (const k of ['drive_id', 'url', 'format', 'fitxer']) delete r[k];
+  if (idDrive(enllac)) { r.drive_id = idDrive(enllac); if (/\/document\//.test(enllac) && !/rtpof=true/.test(enllac)) r.format = 'doc'; }
+  else if (enllac) r.url = enllac;
+  return r;
+}
+
 function renderModal() {
   const f = state.editing;
   const m = state.manifest;
@@ -1245,6 +1273,14 @@ function renderModal() {
         <div class="field">
           <input id="f-url" type="text" value="${attr(f.url || '')}" placeholder="ex: https://cb.step-quiz.net/test.html?p=1&amp;nivell=4eso&amp;any=2025">
           <div class="hint">Per a webs (proves CB, GeoGebra…). Si l'omples, s'obre aquest enllaç i no el del Drive.</div>
+        </div>
+      </div>
+      <div class="row">
+        <label id="lab-recursos">Altres documents</label>
+        <div class="field" role="group" aria-labelledby="lab-recursos">
+          <div id="f-recursos">${(f.recursos || []).map(filaRecurs).join('')}</div>
+          <button type="button" class="btn" id="mes-recurs">+ document</button>
+          <div class="hint">Presentació, guia, versió adaptada… de la mateixa activitat. No en facis fitxes a part.</div>
         </div>
       </div>
       <div class="row">
@@ -1365,6 +1401,14 @@ function renderModal() {
   $('m-save').onclick = saveModal;
   if ($('m-delete')) $('m-delete').onclick = deleteEditing;
 
+  $('mes-recurs').onclick = () => {
+    $('f-recursos').insertAdjacentHTML('beforeend', filaRecurs({ tipus: 'presentacio' }));
+    $('f-recursos').lastElementChild.querySelector('select').focus();
+  };
+  $('f-recursos').addEventListener('click', e => {
+    if (e.target.closest('[data-treu-recurs]')) { e.target.closest('.recurs').remove(); $('mes-recurs').focus(); }
+  });
+
   // Auto-slug from title if id is empty
   $('f-title').addEventListener('input', () => {
     if (state.editingNew && !$('f-id').value) {
@@ -1405,12 +1449,15 @@ function readModal() {
   f.origin   = document.querySelector('input[name=f-origin]:checked')?.value || '';
   f.courses  = [...document.querySelectorAll('input[name=f-courses]:checked')].map(x => x.value);
   f.math_sense = document.querySelector('input[name=f-math]:checked')?.value || '';
-  f.activities = [...document.querySelectorAll('input[name=f-acts]:checked')].map(x => x.value);
+  // El primer tema és el principal: es conserva l'ordre que hi havia i els nous van al final
+  const temes = [...document.querySelectorAll('input[name=f-acts]:checked')].map(x => x.value), abans = state.editing.activities || [];
+  f.activities = [...abans.filter(v => temes.includes(v)), ...temes.filter(v => !abans.includes(v))];
   f.type     = document.querySelector('input[name=f-type]:checked')?.value || '';
   f.lang     = document.querySelector('input[name=f-lang]:checked')?.value || '';
   const y = $('f-year').value.trim();
   f.year     = y ? parseInt(y, 10) : null;
   f.notes    = $('f-notes').value.trim();
+  f.recursos = [...document.querySelectorAll('#f-recursos .recurs')].map(llegeixRecurs);
   return f;
 }
 
@@ -1430,7 +1477,10 @@ function saveModal() {
   if (!f.title) return (err.textContent = 'El títol és obligatori');
   if (!f.id)    return (err.textContent = 'L\'ID intern és obligatori');
   if (!/^[a-z0-9-]+$/.test(f.id)) return (err.textContent = 'L\'ID només pot tenir lletres minúscules, números i guions');
-  if (!f.drive_id && !f.url) return (err.textContent = 'Cal un Drive ID o una URL');
+  const espera = !state.editingNew && state.editing.fitxer && f.drive_id === (state.editing.drive_id || '');   // encara no té enllaç nou
+  if (!f.drive_id && !f.url && !espera) return (err.textContent = 'Cal un Drive ID o una URL');
+  const recursDolent = f.recursos.find(r => !r.drive_id && !r.fitxer && !/^https:\/\//.test(r.url || ''));
+  if (recursDolent) return (err.textContent = `Falta l'enllaç de «${recursDolent.nom || TIPUS_DOC[recursDolent.tipus]}», a «Altres documents»`);
   if (!f.format)   return (err.textContent = 'Tria un format');
 
   const origId = state.editingNew ? null : state.editing.id;
@@ -1445,7 +1495,7 @@ function saveModal() {
   } else {
     const idx = state.manifest.files.findIndex(x => x.id === origId);
     // Fields the form doesn't know about are kept
-    if (idx >= 0) state.manifest.files[idx] = tidyFile({ ...state.manifest.files[idx], ...readModal(), id: f.id });
+    if (idx >= 0) state.manifest.files[idx] = tidyFile({ ...state.manifest.files[idx], ...readModal(), id: f.id, ...(espera ? {} : { fitxer: '' }) });
     toast(`«${f.title}» desat`);
   }
   // If this was an entry edited from the review queue, drop it from the queue.

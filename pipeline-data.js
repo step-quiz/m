@@ -30,7 +30,7 @@
 const GRUPS_FILS = {
   'lectura-enunciats': 'Llegir i resoldre',
   'patrons': 'Àlgebra i funcions',
-  'divisibilitat': 'Nombres',
+  'operacions': 'Nombres',
   'figures-planes': 'Geometria i mesura',
   'estadistica-taules': 'Estadística i probabilitat',
 };
@@ -77,36 +77,47 @@ const PIPELINES = {
 
   'llenguatge-algebraic': {
     label: 'Traduir un enunciat a llenguatge algebraic',
-    florence: [['F_2ESO_S11', 3], ['F_3ESO_S09', 2]],
+    florence: [['F_2ESO_I2', 3], ['F_2ESO_S11', 3], ['F_1ESO_I2', 2], ['F_3ESO_S09', 2]],
     cb: [190, 21, 25, 150, 100, 122, 37, 178],
     activitats: ['llenguatge-algebraic'],
   },
 
   'equacions': {
     label: 'Plantejar i resoldre equacions',
-    florence: [['F_2ESO_S11', 2], ['F_3ESO_S09', 2]],
-    cb: [190, 21, 178, 87, 151, 175, 6, 57],
+    florence: [['F_2ESO_I2', 3], ['F_1ESO_I2', 2], ['F_4ESO_I2', 2], ['F_2ESO_S11', 1]],
+    cb: [190, 21, 177, 178, 183, 87, 151, 175, 6, 57],
+    focus: ['FO_2ESO_04', 'FO_2ESO_05'],
     activitats: ['equacions'],
   },
 
   'sistemes': {
     label: 'Sistemes d\'equacions',
-    florence: [['F_3ESO_S09', 3]],
+    florence: [['F_4ESO_I2', 1]],
     cb: [175, 87, 151, 21],
+    focus: ['FO_3ESO_03'],
     activitats: ['sistemes-equacions'],
   },
 
   'identitats-notables': {
     label: 'Identitats notables',
     nota:  '(a+b)² vist com l\'àrea d\'un quadrat descompost: la demostració gràfica evita l\'error de repartir el quadrat.',
-    florence: [['F_3ESO_S09', 3]],
+    florence: [['F_3ESO_S09', 3], ['F_2ESO_I2', 1]],
     cb: [50, 65, 64, 132],
     activitats: ['identitats-notables'],
   },
 
+  'inequacions': {
+    label: 'Inequacions i desigualtats',
+    nota:  'Multiplicar per un nombre negatiu gira l\'ordre a la recta: per això gira el signe.',
+    florence: [],
+    cb: [57, 30],
+    focus: ['FO_4ESO_02'],
+    activitats: ['inequacions'],
+  },
+
   'equacio-2n-grau': {
     label: 'Equació de segon grau',
-    florence: [['F_3ESO_S09', 2], ['F_3ESO_S10', 2]],
+    florence: [['F_3ESO_S09', 2], ['F_3ESO_S10', 2], ['F_2ESO_I2', 2], ['F_4ESO_I2', 2]],
     cb: [50, 75, 74, 65],
     activitats: ['equacions-segon-grau'],
   },
@@ -114,7 +125,7 @@ const PIPELINES = {
   'funcions': {
     label: 'Funcions: taula, gràfic i fórmula',
     nota:  'Les quatre representacions d\'una funció i el pas d\'una a l\'altra.',
-    florence: [['F_3ESO_S10', 3], ['F_2ESO_S11', 3], ['F_3ESO_S01', 2]],
+    florence: [['F_3ESO_S10', 3], ['F_2ESO_S11', 3], ['F_4ESO_I2', 3], ['F_3ESO_S01', 2]],
     cb: [24, 54, 170, 178, 176, 177, 56, 157, 125, 196, 123, 7],
     activitats: ['concepte-funcio'],
   },
@@ -153,6 +164,15 @@ const PIPELINES = {
     nota:  'Florence fa servir GeoGebra per moure una funció i veure què li passa a la gràfica.',
     florence: [['F_3ESO_S10', 3], ['F_3ESO_S02', 1]],
     cb: [75, 170, 24],
+  },
+
+  'operacions': {
+    label: 'Operacions combinades i signe igual',
+    nota:  '3 + 2 + 1 = 6 × 4 = 24 està ben calculat i mal escrit: a banda i banda d\'un igual hi ha d\'haver el mateix valor.',
+    florence: [['F_1ESO_I2', 2]],
+    cb: [115, 55, 22, 84, 36, 107, 116, 106],
+    focus: ['FO_1ESO_07'],
+    activitats: ['nombres-naturals'],
   },
 
   'divisibilitat': {
@@ -414,6 +434,8 @@ const CONTINGUT_PIPELINE = {
 
   '1ESO|numeric/nombres-naturals': {   // Nombres naturals
     4: ['potencies'],  // Potències de base i exponents naturals
+    5: ['operacions'],  // Jerarquia de les operacions
+    6: ['operacions'],  // Operacions combinades
   },
 
   '1ESO|numeric/divisibilitat': {   // Divisibilitat
@@ -671,7 +693,7 @@ const CONTINGUT_PIPELINE = {
   },
 
   '3ESO|numeric/nombres-enters': {   // Nombres enters
-    1: ['enters'],     // Operacions combinades amb nombres enters
+    1: ['enters', 'operacions'],     // Operacions combinades amb nombres enters
     2: ['potencies'],  // Potència de base entera i exponent natural
     3: ['potencies'],  // Potència amb exponent negatiu, amb exponent zero
   },

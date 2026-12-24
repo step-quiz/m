@@ -29,6 +29,13 @@ const enumera = l => l.length < 2 ? (l[0] || '') : l.slice(0, -1).join(', ') + '
 const CURSOS = { '1ESO': '1r', '2ESO': '2n', '3ESO': '3r', '4ESO': '4t' };
 const nomCurs = c => CURSOS[c] + " d'ESO";
 
+/* ─── DOCUMENTS ───────────────────────────────────────────────────── */
+/* El que pot portar una fitxa del catàleg a més del document principal («recursos») */
+const TIPUS_DOC = {
+  presentacio: 'Presentació', diapositives: 'Diapositives', resum: 'Guia en 2 pàgines', guia: 'Guia completa',
+  adaptada: 'Versió adaptada', editable: 'Versió editable', imprimir: 'Per imprimir', eina: 'Eina digital',
+};
+
 /* ─── MEMÒRIA DEL NAVEGADOR ───────────────────────────────────────── */
 /* Claus: m:curs, m:preferits i m:classe. Si el navegador no deixa desar res
    (mode privat, galetes bloquejades), tot funciona igual fins que tanques. */

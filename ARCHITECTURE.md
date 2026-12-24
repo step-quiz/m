@@ -33,7 +33,7 @@ inline page script
 
 ```jsonc
 {
-  "version": 5,
+  "version": 6,
   "generated": "YYYY-MM-DD",               // stamped by the editor
   "vocabulary": { "origin": [], "format": [], "course": [], "math_sense": [], "activity": [], "type": [] },
   "vocabulary_labels": { "<slug>": "Visible name" },
@@ -48,11 +48,28 @@ inline page script
     "type": "dossier" | "exercici" | "focus" | "prova-cb" | …,
     "notes": "One sentence shown on the card",
     "lang": "es",                          // only when the document is in Spanish
-    "year": 2024                           // optional, not displayed
+    "year": 2024,                          // optional, not displayed
+    "fitxer": "B2 4t Connexions algebraiques - Fitxa individual.pdf",  // only while the document waits for its Drive link
+    "recursos": [ {                        // optional: the other documents of the SAME activity
+      "tipus": "presentacio" | "diapositives" | "resum" | "guia" | "adaptada" | "editable" | "imprimir" | "eina",
+      "nom": "Peces per tallar amb làser", // optional, replaces the label of `tipus`
+      "drive_id": "…",                     // or "url", or "fitxer" while pending
+      "format": "doc",                     // optional: Google Docs/Slides preview instead of a Drive file
+      "abans": "old-card-id"               // optional: id of a card that was merged into this one
+    } ]
   } ]
 }
 ```
 
+- **One card per activity.** Presentation, guides, adapted versions… go in `recursos`, never in a
+  card of their own. They are shown in array order; labels of `tipus`: `TIPUS_DOC` in `common.js`.
+- **Pending documents.** `fitxer` holds the exact Drive file name and stands in for `drive_id` until
+  the link is known. With both, the current link keeps working until the new version replaces it.
+  The UI hides a document without link; a card whose main document is pending is hidden
+  from every list, and `florence-cb.html` says that it is not in Drive yet. The validator counts
+  them as a notice, not as an error. `posa_enllacos.py` swaps `fitxer` for `drive_id`.
+- **`abans`** keeps old shared links, favourites and class lists alive: `materials.js` resolves the
+  id to the parent card and opens that document (`cataleg.antics`, `idActual`, `docAntic`).
 - Course `"ESO"` means «every ESO course». `SIEI`, `aula-acollida` and `primaria` have no button.
 - What the UI calls *tema* is `vocabulary.activity`. The home page shows a topic only if it is in
   an `activity_blocks` entry **and** has material for the chosen course.
@@ -76,7 +93,13 @@ Hours are what the department really expects to teach: blocks adding up to less 
 
 ### `florence-data.js`
 
-- `SESSIONS[] = { id: "F_<n>ESO_S<nn>", curs, titol, cataleg, nucli, cb: { 3: [], 2: [], 1: [] } }`.
+- `BLOCS[] = { id: "I2", num: 2, titol, sentit, any, idea, fils: [threadId], temes: [topicSlug], oficial: url }`,
+  newest first: the first one is what the page opens. `fils` decides where the block fits in each
+  syllabus and which CB questions it offers; `temes`, which catalogue material completes it.
+- `SESSIONS[] = { id: "F_<n>ESO_S<nn>", curs, titol, cataleg, nucli, cb: { 3: [], 2: [], 1: [] }, bloc?, consell? }`.
+  `bloc` is a `BLOCS` id (at most one session per block and course); sessions of 2025-26 without a
+  block have none. A session new in 2026-27 has the id `F_<n>ESO_<block>`, because Florence does
+  not number it. `consell` is one classroom tip from the department, always anonymous.
   `cataleg` is a `manifest.json` id, the only place with the Drive link. `titol` must match its title.
 - `RELACIONS[] = [sessionA, sessionB, reason]`, bidirectional.
 - `FOCUS[] = { id: "FO_<n>ESO_<nn>", curs, bloc, titol, cataleg, conflicte }`: short activities that
@@ -98,7 +121,7 @@ Hours are what the department really expects to teach: blocks adding up to less 
 | Page | Parameters |
 |---|---|
 | `index.html` | `q`, `course`, `activity`, `type`, `origin`, `format`, `math_sense` (comma lists), `preferits=1`, `tot=1`, `open=<file id>`. Without `course`, the remembered course applies. The old `mode` is ignored. |
-| `florence-cb.html` | `c=<COURSE>` or `c=<COURSE>\|<sentit>/<topic>\|<position>`; or `s=<session>&a=<course digit>`. The old `S010` is read as `S10`. |
+| `florence-cb.html` | `b=<block>&a=<course digit>`; or `c=<COURSE>` or `c=<COURSE>\|<sentit>/<topic>\|<position>`; or `s=<session>&a=<course digit>`. The old `S010` is read as `S10`. |
 | `banc-cb.html` | `prova=2eso\|4eso`, `tema=<thread>`, `any`, `sentit`, `dif`, `sel=<id.id.id>`, `revisa=1` (show only the selected questions). |
 | `classe.html` | `m=<id,id>`, `t=<title>`: a shared list. It never overwrites the visitor's own list unless they ask. |
 | `afegir-material.html` | `#queue=<JSON array>` or `#new=<JSON object>`: hand-off from `extreu-json.html`. |
@@ -110,7 +133,7 @@ Hours are what the department really expects to teach: blocks adding up to less 
 | `m:curs` | Course of the teacher's students, shared by all pages. `""` = all. |
 | `m:preferits` | Array of file ids. |
 | `m:classe` | `{ titol, ids }`. |
-| `m:florence` | `contingut` or `sessions`, last mode used in `florence-cb.html`. |
+| `m:florence` | `contingut` or `sessions` (the «Per bloc» tab), last mode used in `florence-cb.html`. |
 | `m:recompte` (sessionStorage) | `{ questionId: [A, B, C, D] }`, anonymous tallies. |
 
 Legacy keys read once as fallback: `florence-cb.pref` and `material:ratings`. Go through
@@ -131,6 +154,9 @@ Legacy keys read once as fallback: `florence-cb.pref` and `material:ratings`. Go
 - **PDF** (`cb.js`): each statement once, then its selected questions; new page only when needed
   (images may shrink to 88 %). 2022 and 2023 exams use a smaller typeface, hence `escala()`.
   Helvetica/WinAnsi covers Catalan; a character outside WinAnsi in `pistes` would throw.
+- **Documents in the viewer** (`materials.js`): `documents(card)` returns the main document plus the
+  `recursos` that have a link; web ones open in a new tab. A tab change must not re-render the
+  dialog header, or the keyboard focus is lost.
 - **Dialogs** are native `<dialog>`; toasts must be appended inside the open dialog.
 - `eliminar-curs.html` preselects only consecutive years, so that «2000-150» is not erased.
 

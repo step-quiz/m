@@ -17,7 +17,7 @@ in English.
 | File | Role |
 |---|---|
 | `index.html` | **Materials** (home). Course → topic → list, or free search. |
-| `florence-cb.html` | **Florence i CB**. Pick a syllabus item (or a Florence session) → task, focus activity, CB questions, catalogue material. |
+| `florence-cb.html` | **Florence i CB**. Pick a syllabus item, or a Florence block (one session per course) → task, focus activity, CB questions, catalogue material. |
 | `banc-cb.html` | **Banc CB**. Filter the CB questions by topic; select, project, export to PDF. |
 | `classe.html` | **La meva classe**. The teacher's ordered list of materials; printable and shareable by URL. |
 | `404.html` | Served by Cloudflare for unknown paths. Without it, Pages answers `index.html` with status 200. |
@@ -36,13 +36,14 @@ in English.
 | `manifest.json` | **Source of truth** of the catalogue: vocabulary, labels, topic blocks, entries. |
 | `repartiment-data.js` | Syllabus: course → sense → topic → items. |
 | `pipeline-data.js` | Didactic threads linking syllabus items, sessions, CB questions and catalogue topics. |
-| `florence-data.js` | Florence sessions, relations between them, focus activities. |
+| `florence-data.js` | Florence blocks, sessions, relations between them, focus activities. |
 | `cb-items.json` | CB questions. **Generated** by `genera_cb_items.py`; never edit by hand. |
 | `cb-textos.js` | Hand-written CB texts: activity titles and one description per question. |
 | `cb/data/` | Statement and question images. |
 | `lib/` | Vendored libraries: pdf-lib, pdf.js, jszip, mammoth. No CDN is used. |
 | `arxiu/` | Retired data. No page reads it. |
 | `valida-dades.js` | Consistency checks. Run it after any change. |
+| `posa_enllacos.py` | Fills in the Drive links of the documents that wait for one. |
 | `genera_cb_items.py`, `divideix_focus.py` | Offline scripts for the yearly update. The one that cuts the test PDFs, `retalla_cb.py`, lives in the `cb` repo. |
 
 ## Run and check
@@ -56,7 +57,7 @@ python3 -m http.server 8000   # pages use fetch(): file:// does not work
 
 - [`ARCHITECTURE.md`](ARCHITECTURE.md): data contracts, URL contracts, invariants, traps.
 - [`MAINTENANCE.md`](MAINTENANCE.md): recipes for everyday changes and for delivering a ZIP.
-- [`ANNUAL-UPDATE.md`](ANNUAL-UPDATE.md): new CB tests and new Florence sessions.
+- [`ANNUAL-UPDATE.md`](ANNUAL-UPDATE.md): new CB tests and new Florence blocks.
 - [`BACKLOG.md`](BACKLOG.md): pending ideas and decisions that must not be reopened.
 
 <!-- atribucio-centre:inici -->

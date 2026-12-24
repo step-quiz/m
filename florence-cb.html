@@ -26,6 +26,25 @@ body{overflow:hidden}
 .srow{display:flex;align-items:flex-start;gap:10px;width:100%;padding:9px 10px;border:1px solid transparent;border-radius:9px;background:none;text-align:left;line-height:1.35}
 .srow:hover{background:var(--hover)}
 .srow.sel{border-color:var(--blue);background:var(--blue-bg)}
+.fil{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:18px;list-style:none}
+.fil button{display:flex;flex-direction:column;justify-content:flex-start;width:100%;height:100%;padding:10px 12px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card);text-align:left;line-height:1.3}
+.fil button:hover{border-color:var(--blue);background:var(--hover)}
+.fil .meu button{border-color:var(--blue);background:var(--blue-bg)}
+.fil small{display:block;margin-bottom:3px;font-size:13px;font-weight:700;color:var(--muted)}
+.fil .meu small{color:var(--navy)}
+.fil b{font-size:14.5px;font-weight:600}
+.crumb button{padding:0;border:0;background:none;font-weight:600;color:var(--blue)}
+.crumb button:hover{text-decoration:underline}
+.tambe{display:flex;flex-wrap:wrap;gap:4px 14px;margin-top:10px;font-size:14px;color:var(--muted)}
+.tambe button{padding:0;border:0;background:none;color:var(--blue);text-align:left}
+.tambe :is(a,button):hover{text-decoration:underline}
+.pendent{align-self:center;font-size:14px;color:var(--muted)}
+.consell{margin-top:12px;padding:10px 14px;border-left:3px solid var(--blue);border-radius:0 8px 8px 0;background:var(--blue-bg);font-size:14.5px}
+.onva{display:flex;flex-wrap:wrap;gap:8px;list-style:none}
+.onva button{padding:8px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card);font-size:14.5px;text-align:left}
+.onva button:hover{border-color:var(--blue);background:var(--hover)}
+.onva small{color:var(--hint);font-size:13px}
+@media(max-width:820px){.fil{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .sid{flex:none;padding:1px 7px;border-radius:6px;background:var(--bg);font-size:13px;font-weight:700;color:var(--navy);white-space:nowrap}
 .srow b{display:block;font-size:14.5px;font-weight:600}
 .srow small{font-size:13px;color:var(--hint)}
@@ -70,6 +89,7 @@ body{overflow:hidden}
 button.ftit:hover,a.ftit:hover{color:var(--blue);text-decoration:underline}
 .ftop .relac{margin-left:auto}
 .fcard p{margin:5px 0 12px;font-size:14px;color:var(--muted)}
+.fcard .tambe{margin:10px 0 0}
 .fact{display:flex;flex-wrap:wrap;gap:8px}
 .relac{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;color:var(--muted);white-space:nowrap}
 .dots{display:inline-flex;gap:3px}
@@ -117,11 +137,11 @@ button.ftit:hover,a.ftit:hover{color:var(--blue);text-decoration:underline}
  <header id="cap" data-pagina="florence"></header>
  <script src="common.js"></script>
  <div class="main">
-  <aside class="sidebar" id="sidebar" aria-label="Tria un contingut o una sessió">
+  <aside class="sidebar" id="sidebar" aria-label="Tria un contingut o un bloc">
    <div class="nav">
     <div class="seg" id="modes" role="group" aria-label="Com vols buscar">
      <button type="button" data-mode="contingut">Per contingut</button>
-     <button type="button" data-mode="sessions">Per sessió</button>
+     <button type="button" data-mode="sessions">Per bloc</button>
     </div>
     <div><p class="navlab" id="cursLab">Els meus alumnes fan</p>
      <div class="seg" id="cursos" role="group" aria-labelledby="cursLab"></div></div>
@@ -154,19 +174,21 @@ const RELACIO_PL = { 3: 'Molt relacionades', 2: 'Relacionades', 1: 'Relació par
 const dots = p => `<span class="dots" aria-hidden="true">${[1, 2, 3].map(i => `<i${i > p ? ' class="o"' : ''}></i>`).join('')}</span>`;
 /* 1r i 2n preparen la prova de 2n; 3r i 4t, la de 4t */
 const provaDe = curs => curs === '1ESO' || curs === '2ESO' ? '2eso' : '4eso';
-const curt = id => id.replace(/^F_\dESO_S0?/, 'S');
+const curt = id => id.replace(/^F_\dESO_S0?/, 'S').replace(/^F_\dESO_I/, 'Bloc ');
+const lloc = s => s.bloc ? `Bloc ${BLO[s.bloc].num}` : curt(s.id);
 const pensada = curs => curs === alumnes ? '' : `<span class="et ambre">Pensada per a ${nomCurs(curs)}</span>`;
 
-const SES = Object.fromEntries(SESSIONS.map(s => [s.id, s])), FOC = Object.fromEntries(FOCUS.map(f => [f.id, f]));
+const SES = Object.fromEntries(SESSIONS.map(s => [s.id, s])), FOC = Object.fromEntries(FOCUS.map(f => [f.id, f])), BLO = Object.fromEntries(BLOCS.map(b => [b.id, b]));
 const idsCb = s => [3, 2, 1].flatMap(p => s.cb[p]);
 const relacions = id => RELACIONS.filter(r => r[0] === id || r[1] === id).map(r => [r[0] === id ? r[1] : r[0], r[2]]);
 const distancia = curs => Math.abs(curs[0] - alumnes[0]);
 
 /* ═══ ESTAT ═══════════════════════════════════════════════════════════ */
-let mode = 'contingut';               // o 'sessions'
+let mode = 'contingut';               // o 'sessions': els blocs i les seves sessions
 let alumnes = '1ESO';                 // el curs dels teus alumnes
 let sel = { key: null, pos: 0 };      // contingut triat
 let sessio = null;                    // sessió triada
+let bloc = null;                      // bloc triat; si n'hi ha, mana sobre la sessió
 let origen = null;                    // {key, pos, sid}: d'on venim en saltar d'un contingut a una sessió
 let query = '';
 const obertes = new Set();            // temes desplegats
@@ -204,10 +226,15 @@ function pintaLlista() {
   if (s) s.scrollIntoView({ block: 'nearest' });
 }
 function llistaSessions() {
-  const cursos = [...new Set(SESSIONS.map(s => s.curs))].sort((a, b) => distancia(a) - distancia(b) || a.localeCompare(b));
-  return cursos.map(c => `<p class="grp">Pensades per a ${nomCurs(c)}</p>` + SESSIONS.filter(s => s.curs === c).map(s =>
-    `<button type="button" class="srow${s.id === sessio ? ' sel' : ''}" data-sessio="${s.id}"><span class="sid">${curt(s.id)}</span>
-      <span><b>${escHtml(s.titol)}</b><small>${idsCb(s).length} preguntes CB</small></span></button>`).join('')).join('');
+  const soltes = SESSIONS.filter(s => !s.bloc), cursos = [...new Set(soltes.map(s => s.curs))].sort((a, b) => distancia(a) - distancia(b) || a.localeCompare(b));
+  const fila = (s, peu) => `<button type="button" class="srow${!bloc && s.id === sessio ? ' sel' : ''}" data-sessio="${s.id}"><span class="sid">${s.bloc ? CURSOS[s.curs] : curt(s.id)}</span>
+      <span><b>${escHtml(s.titol)}</b><small>${peu}</small></span></button>`;
+  return `<p class="grp">Blocs del curs ${BLOCS[0].any}</p>` + BLOCS.map(b => {
+    const obert = bloc === b.id || (!bloc && sessio && SES[sessio].bloc === b.id), nS = SESSIONS.filter(s => s.bloc === b.id).length, nF = FOCUS.filter(f => f.bloc === b.id).length;
+    return `<button type="button" class="srow${bloc === b.id ? ' sel' : ''}" data-bloc="${b.id}"><span class="sid">Bloc ${b.num}</span>
+      <span><b>${escHtml(b.titol)}</b><small>${nS} sessions i ${nF} activitats focus</small></span></button>`
+      + (obert ? `<div class="tema" style="--c:var(--s-${b.sentit});margin-left:18px">${SESSIONS.filter(s => s.bloc === b.id).sort((x, y) => x.curs.localeCompare(y.curs)).map(s => fila(s, `${idsCb(s).length} preguntes CB`)).join('')}</div>` : '');
+  }).join('') + `<p class="grp">Altres sessions</p>` + cursos.map(c => soltes.filter(s => s.curs === c).map(s => fila(s, `Pensada per a ${nomCurs(c)}`)).join('')).join('');
 }
 function filaContingut(key, pos, text, extra = '') {
   const te = filsDe(key, pos).length;
@@ -251,14 +278,27 @@ function filesCb(ids) {
 }
 const accionsCb = ids => `<button type="button" class="btn sm" data-projecta="${ids.join('.')}">Projecta-les</button>
   <button type="button" class="btn sm" data-pdf="${ids.join('.')}">Baixa-les en PDF</button>`;
-const peuCb = ids => `<p class="peu">Només en vols algunes? <a href="banc-cb.html?sel=${[...ids].sort((a, b) => a - b).join('.')}&amp;revisa=1">Tria-les al banc CB</a>.</p>`;
-const botoFitxa = (id, text) => cataleg.perId[id] ? `<button type="button" class="btn pri" data-mat="${escHtml(id)}">${text}</button>` : '';
+const peuCb = (ids, talla) => {   // talla: la llista només n'ensenya unes quantes
+  const cap = `<a href="banc-cb.html?sel=${[...ids].sort((a, b) => a - b).join('.')}&amp;revisa=1">`;
+  return `<p class="peu">${talla ? `${cap}Mira les ${ids.length} preguntes al banc CB</a>` : `Només en vols algunes? ${cap}Tria-les al banc CB</a>`}.</p>`;
+};
+/* Els documents d'una sessió o d'una activitat focus. Els que es fan servir a classe surten com
+   a botons; la resta, en una línia a sota. Els que encara no són al Drive no hi surten. */
+const A_MA = { focus: ['diapositives', 'principal'], exercici: ['principal', 'presentacio', 'resum'] };
+function accions(id, { nomesFitxa = false, mes = '' } = {}) {
+  const f = cataleg.perId[id], docs = documents(f).map((d, i) => ({ ...d, i }));
+  const boto = (d, css) => `<button type="button" class="${css}" data-mat="${escHtml(id)}" data-doc="${d.i}">${escHtml(d.nom)}</button>`;
+  const botons = (nomesFitxa ? ['principal'] : A_MA[f.type] || A_MA.exercici).map(t => docs.find(d => d.tipus === t)).filter(Boolean), resta = nomesFitxa ? [] : docs.filter(d => !botons.includes(d));
+  return `<div class="fact">${botons.map((d, k) => boto(d, k ? 'btn' : 'btn pri')).join('')}${docs.some(d => d.tipus === 'principal') ? '' : `<span class="pendent">${nomPrincipal(f)}: encara no és al Drive.</span>`}${mes}</div>`
+    + (resta.length ? `<p class="tambe"><span>També hi ha:</span>${resta.map(d => d.url ? `<a href="${escHtml(d.url)}" target="_blank" rel="noopener">${escHtml(d.nom)} ↗</a>` : boto(d, '')).join('')}</p>` : '');
+}
 
 function mostraDetall(h, { push = false, llista = false } = {}) {
-  $('detail').innerHTML = `<button type="button" class="btn obrellista" id="obrellista">☰ ${mode === 'sessions' ? 'Totes les sessions' : 'Tots els continguts'}</button>` + h;
+  $('detail').innerHTML = `<button type="button" class="btn obrellista" id="obrellista">☰ ${mode === 'sessions' ? 'Tots els blocs' : 'Tots els continguts'}</button>` + h;
   $('detailwrap').scrollTop = 0;
   const p = new URLSearchParams();
   if (mode === 'contingut') p.set('c', sel.key ? `${sel.key}|${sel.pos}` : alumnes);
+  else if (bloc) { p.set('b', bloc); p.set('a', alumnes[0]); }
   else { p.set('s', sessio); if (SES[sessio].curs !== alumnes) p.set('a', alumnes[0]); }
   try { history[push ? 'pushState' : 'replaceState'](push ? { salt: true } : history.state, '', location.pathname + '?' + p); } catch (e) { /* obert com a fitxer */ }
   pintaLlista();
@@ -272,18 +312,55 @@ function mostraDetall(h, { push = false, llista = false } = {}) {
 
 function mostraSessio(id, opcions) {
   const s = SES[id], ids = idsCb(s), prova = provaDe(alumnes), meves = ids.filter(x => cb.preg[x].bloc.nivell === prova).length;
-  sessio = id;
+  sessio = id; bloc = null;
   let h = '';
   if (origen && origen.sid === id) h += `<p><button type="button" class="btn net sm" data-torna>← Torna a «${escHtml(temaDe(origen.key).tema.continguts[origen.pos - 1])}»</button></p>`;
-  h += `<p class="crumb">Sessió de Florence <span class="sid">${CURSOS[s.curs]} · ${curt(id)}</span> ${pensada(s.curs)}</p>
+  h += `<p class="crumb">${s.bloc ? `<button type="button" data-bloc="${s.bloc}">Bloc ${BLO[s.bloc].num}. ${escHtml(BLO[s.bloc].titol)}</button> ${s.curs === alumnes ? '› ' + nomCurs(s.curs) : ''}` : `Sessió de Florence <span class="sid">${CURSOS[s.curs]} · ${lloc(s)}</span>`} ${pensada(s.curs)}</p>
     <h2>${escHtml(s.titol)}</h2><p class="nucli">${escHtml(majuscula(s.nucli))}.</p>`;
-  h += pas(1, 'Fes la tasca a classe', "La fitxa de l'alumnat és el que reparteixes per fer la sessió.", botoFitxa(s.cataleg, "Obre la fitxa de l'alumnat"));
+  h += pas(1, 'Fes la tasca a classe', "La fitxa de l'alumnat és el que reparteixes per fer la sessió.", accions(s.cataleg) + consellAula(s));
   h += pas(2, 'Practica-ho amb preguntes CB', `Per a la classe següent, de més a menys relacionades. Els teus alumnes de ${CURSOS[alumnes]} faran la ${PROVES[prova].toLowerCase()}: `
     + (meves === 1 ? "la que en surt duu l'etiqueta en blau." : meves ? `les ${meves} que en surten duen l'etiqueta en blau.` : "cap no en surt, però totes serveixen per practicar."),
     [3, 2, 1].filter(p => s.cb[p].length).map(p => `<p class="cbgrp">${dots(p)} ${RELACIO_PL[p]}</p>${filesCb(s.cb[p])}`).join('') + peuCb(ids), accionsCb(ids));
   const rels = relacions(id);
   if (rels.length) h += pas(3, 'Continua amb una altra sessió', '', `<ul class="rellist">${rels.map(([r, text]) =>
-    `<li><button type="button" data-sessio="${r}"><span class="sid">${curt(r)}</span><span><b>${escHtml(SES[r].titol)}</b><small>${escHtml(majuscula(text))}</small></span></button></li>`).join('')}</ul>`);
+    `<li><button type="button" data-sessio="${r}"><span class="sid">${CURSOS[SES[r].curs]} · ${lloc(SES[r])}</span><span><b>${escHtml(SES[r].titol)}</b><small>${escHtml(majuscula(text))}</small></span></button></li>`).join('')}</ul>`);
+  mostraDetall(h, opcions);
+}
+
+/* El bloc a cada curs: la sessió i les activitats focus de Florence, on encaixa al
+   repartiment i què hi afegim nosaltres (preguntes CB i material del catàleg). */
+function propostaBloc(b, curs) {
+  const on = REPARTIMENT[curs].blocs.flatMap(x => x.temes.map(t => {
+    const key = `${curs}|${x.sentit}/${t.id}`, pos = t.continguts.map((c, i) => i + 1).filter(p => ((CONTINGUT_PIPELINE[key] || {})[p] || []).some(f => b.fils.includes(f)));
+    return { key, tema: t, pos };
+  })).filter(x => x.pos.length);
+  const fils = b.fils.filter(f => on.some(x => x.pos.some(p => CONTINGUT_PIPELINE[x.key][p].includes(f)))).map(f => PIPELINES[f]);
+  const s = SESSIONS.find(x => x.bloc === b.id && x.curs === curs), focus = FOCUS.filter(f => f.bloc === b.id);
+  const cbs = [...new Set([...(s ? idsCb(s) : []), ...fils.flatMap(f => f.cb)])].filter(id => cb.preg[id].bloc.nivell === provaDe(curs));
+  const temes = b.temes, hiSon = new Set([...SESSIONS, ...FOCUS].map(x => x.cataleg)); 
+  const mats = ordenaMaterials(cataleg.files.filter(f => esDelCurs(f, curs) && !hiSon.has(f.id) && (f.activities || []).some(a => temes.includes(a))), temes);
+  return { on, s, focus, cbs, temes, mats };
+}
+const consellAula = s => s.consell ? `<p class="consell"><b>Consell d'aula.</b> ${escHtml(s.consell)}</p>` : '';
+function targetaFocus(f) {
+  return `<article class="fcard"><div class="ftop"><span class="et verd">Focus</span><b class="ftit">${escHtml(f.titol)}</b>${pensada(f.curs)}</div>
+      <p>Error típic que treballa: ${escHtml(f.conflicte.charAt(0).toLowerCase() + f.conflicte.slice(1))}</p>${accions(f.cataleg)}</article>`;
+}
+function mostraBloc(id, opcions) {
+  const b = BLO[id], { on, s, focus, cbs, temes, mats } = propostaBloc(b, alumnes), prova = provaDe(alumnes), meus = focus.filter(f => f.curs === alumnes), altres = focus.filter(f => f.curs !== alumnes);
+  bloc = id; sessio = null;
+  let n = 1, h = `<p class="crumb">Florence, curs ${b.any} <span class="sid">Bloc ${b.num}</span></p><h2>${escHtml(b.titol)}</h2><p class="nucli">${escHtml(b.idea)}</p>
+    <ol class="fil" aria-label="La sessió de cada curs">${SESSIONS.filter(x => x.bloc === id).sort((x, y) => x.curs.localeCompare(y.curs)).map(x => `<li${x.curs === alumnes ? ' class="meu"' : ''}><button type="button" data-sessio="${x.id}"><small>${nomCurs(x.curs)}</small><b>${escHtml(x.titol)}</b></button></li>`).join('')}</ol>`;
+  if (s) h += pas(n++, `La sessió de ${CURSOS[alumnes]}`, '', `<article class="fcard"><div class="ftop"><button type="button" class="ftit" data-sessio="${s.id}">${escHtml(s.titol)}</button></div>
+      <p>${escHtml(majuscula(s.nucli))}.</p>${accions(s.cataleg)}</article>`);
+  if (meus.length || altres.length) h += pas(n++, "L'error típic, amb una activitat focus", 'Entre 10 i 20 minuts per fer sortir un error freqüent i parlar-ne a classe.',
+    meus.map(targetaFocus).join('') + (altres.length ? `<p class="tambe"><span>Dels altres cursos:</span>${altres.map(f => enllacMaterial(cataleg.perId[f.cataleg]) ? `<button type="button" data-mat="${f.cataleg}">${escHtml(f.titol)} (${CURSOS[f.curs]})</button>` : `<span>${escHtml(f.titol)} (${CURSOS[f.curs]})</span>`).join('')}</p>` : ''));
+  if (on.length) h += pas(n++, 'On encaixa al teu curs', '', `<ul class="onva">${on.map(x => `<li><button type="button" data-key="${escHtml(x.key)}" data-pos="${x.pos[0]}">${escHtml(x.tema.label)} <small>${x.tema.hores} h</small></button></li>`).join('')}</ul>`);
+  if (cbs.length) h += pas(n++, 'Practica-ho amb preguntes CB', `${quants(cbs.length, 'pregunta', 'preguntes')} de la ${PROVES[prova].toLowerCase()}, la que faran els teus alumnes.`, filesCb(cbs.length > 8 ? cbs.slice(0, 6) : cbs) + peuCb(cbs, cbs.length > 8), accionsCb(cbs));
+  if (mats.length) h += pas(n++, 'Completa el bloc amb el nostre catàleg', 'Florence dona una sessió per curs i deixa la resta per omplir.', `<ul class="files">${mats.slice(0, 5).map(f =>
+    `<li><button type="button" data-mat="${escHtml(f.id)}"><span>${escHtml(f.title)}</span><small>${escHtml(queEs(f))}</small></button></li>`).join('')}</ul>
+    ${mats.length > 5 ? `<p class="peu"><a href="index.html?course=${alumnes}&amp;activity=${temes.join(',')}">Mira-ho tot al catàleg</a></p>` : ''}`);
+  h += `<p class="peu"><a href="${b.oficial}" target="_blank" rel="noopener">Orientacions oficials d'aquest bloc</a></p>`;
   mostraDetall(h, opcions);
 }
 
@@ -308,13 +385,11 @@ function mostraContingut(key, pos, opcions) {
 
   if (!fils.length) h += `<p class="avis" style="margin-top:22px">Aquest contingut encara no té cap tasca de Florence ni cap pregunta CB. És normal: la prova no cobreix tot el currículum.</p>`;
   if (sess.length) h += pas(n++, 'Presenta-ho amb una tasca de Florence', 'Fes-la abans de practicar: planteja el contingut com un problema obert.',
-    sess.map(({ s, p }) => `<article class="fcard"><div class="ftop"><span class="sid">${CURSOS[s.curs]} · ${curt(s.id)}</span>
+    sess.map(({ s, p }) => `<article class="fcard"><div class="ftop"><span class="sid">${CURSOS[s.curs]} · ${lloc(s)}</span>
       <button type="button" class="ftit" data-obre-sessio="${s.id}">${escHtml(s.titol)}</button>${pensada(s.curs)}<span class="relac">${dots(p)} ${RELACIO[p]}</span></div>
-      <p>${escHtml(majuscula(s.nucli))}.</p><div class="fact">${botoFitxa(s.cataleg, "Fitxa de l'alumnat")}
-      <button type="button" class="btn" data-obre-sessio="${s.id}">La sessió i les seves ${idsCb(s).length} preguntes CB</button></div></article>`).join(''));
+      <p>${escHtml(majuscula(s.nucli))}.</p>${accions(s.cataleg, { nomesFitxa: true, mes: `<button type="button" class="btn" data-obre-sessio="${s.id}">La sessió i les seves ${idsCb(s).length} preguntes CB</button>` })}</article>`).join(''));
   if (focus.length) h += pas(n++, "Treballa l'error típic amb una activitat focus", 'Entre 10 i 20 minuts per fer sortir un error freqüent i parlar-ne a classe.',
-    focus.map(f => `<article class="fcard"><div class="ftop"><span class="et verd">Focus</span><b class="ftit">${escHtml(f.titol)}</b>${pensada(f.curs)}</div>
-      <p>Error típic que treballa: ${escHtml(f.conflicte.charAt(0).toLowerCase() + f.conflicte.slice(1))}</p><div class="fact">${botoFitxa(f.cataleg, 'Fitxa docent')}</div></article>`).join(''));
+    focus.map(targetaFocus).join(''));
   if (cbs.length) {
     const meves = cbs.filter(id => cb.preg[id].bloc.nivell === prova), altres = cbs.filter(id => cb.preg[id].bloc.nivell !== prova), altra = PROVES[prova === '2eso' ? '4eso' : '2eso'].toLowerCase();
     h += pas(n++, 'Practica-ho amb preguntes CB', 'De més a menys properes al contingut.' + (meves.length ? '' : ` Cap no surt de la ${PROVES[prova].toLowerCase()}, la que faran els teus alumnes, però serveixen igual.`),
@@ -328,18 +403,18 @@ function mostraContingut(key, pos, opcions) {
 }
 
 /* ═══ NAVEGACIÓ ═══════════════════════════════════════════════════════ */
-const primeraSessio = () => [...SESSIONS].sort((a, b) => distancia(a.curs) - distancia(b.curs))[0].id;
 function mostra(opcions) {
   pintaNav();
-  if (mode === 'sessions') mostraSessio(SES[sessio] ? sessio : primeraSessio(), opcions);
+  if (mode === 'sessions') bloc || !SES[sessio] ? mostraBloc(bloc || BLOCS[0].id, opcions) : mostraSessio(sessio, opcions);
   else if (sel.key && temaDe(sel.key).curs === alumnes) mostraContingut(sel.key, sel.pos, opcions);
   else mostraIntro(opcions);
 }
-/* Enllaços: ?c=<CURS>|<sentit>/<tema>|<posició>, o ?s=<sessió>&a=<xifra del curs> */
+/* Enllaços: ?c=<CURS>|<sentit>/<tema>|<posició>, ?b=<bloc>&a=<xifra del curs> o ?s=<sessió>&a=<xifra del curs> */
 function llegeixAdreca() {
   const p = new URLSearchParams(location.search), [curs, tema, pos] = (p.get('c') || '').split('|'), s = (p.get('s') || '').replace('S010', 'S10');
-  sel = { key: null, pos: 0 };
-  if (CURSOS[curs]) {
+  sel = { key: null, pos: 0 }; bloc = null;
+  if (BLO[p.get('b')]) { mode = 'sessions'; bloc = p.get('b'); alumnes = CURSOS[p.get('a') + 'ESO'] ? p.get('a') + 'ESO' : cursRecordat() || '1ESO'; }
+  else if (CURSOS[curs]) {
     mode = 'contingut'; alumnes = curs;
     const t = temaDe(`${curs}|${tema}`);
     if (t) sel = { key: `${curs}|${tema}`, pos: Math.min(Math.max(Number(pos) || 1, 1), t.tema.continguts.length) };
@@ -360,7 +435,7 @@ $('modes').addEventListener('click', e => {
 $('cursos').addEventListener('click', e => {
   const c = e.target.dataset.curs;
   if (!c || c === alumnes) return;
-  alumnes = c; recordaCurs(c); origen = null; sel = { key: null, pos: 0 }; sessio = null; $('list').scrollTop = 0;
+  alumnes = c; recordaCurs(c); origen = null; sel = { key: null, pos: 0 }; if (sessio) { bloc = SES[sessio].bloc || null; sessio = null; } $('list').scrollTop = 0;
   mostra({ llista: true });
   $('curs-' + c).focus();
 });
@@ -374,9 +449,10 @@ $('app').addEventListener('click', e => {
     const obert = b.getAttribute('aria-expanded') === 'true';
     obert ? obertes.delete(d.tema) : obertes.add(d.tema);
     b.setAttribute('aria-expanded', !obert); b.nextElementSibling.hidden = obert;
-  } else if (d.key) mostraContingut(d.key, Number(d.pos));
+  } else if (d.key) { if (mode === 'sessions') { mode = 'contingut'; pintaNav(); } mostraContingut(d.key, Number(d.pos)); }
+  else if (d.bloc) { origen = null; mostraBloc(d.bloc); }
   else if (d.sessio) { origen = null; mostraSessio(d.sessio); }
-  else if (d.obreSessio) { origen = { ...sel, sid: d.obreSessio }; mode = 'sessions'; pintaNav(); mostraSessio(d.obreSessio, { push: true }); }
+  else if (d.obreSessio) { origen = { ...sel, sid: d.obreSessio }; mode = 'sessions'; bloc = null; pintaNav(); mostraSessio(d.obreSessio, { push: true }); }
   else if (d.torna !== undefined) {
     if (history.state && history.state.salt) return history.back();
     mode = 'contingut'; pintaNav(); mostraContingut(origen.key, origen.pos);
@@ -384,7 +460,7 @@ $('app').addEventListener('click', e => {
   else if (d.cb) obreCb([...b.closest('.step').querySelectorAll('[data-cb]')].map(x => Number(x.dataset.cb)), Number(d.cb));
   else if (d.projecta) obreCb(ids(d.projecta), ids(d.projecta)[0]);
   else if (d.pdf) pdfCb(ids(d.pdf), { titol: $('detail').querySelector('h2').textContent, nom: `CB-${slugify($('detail').querySelector('h2').textContent)}.pdf`, solucions: true }, b);
-  else if (d.mat) obreMaterial([d.mat], 0);
+  else if (d.mat) obreMaterial([d.mat], 0, {}, Number(d.doc) || 0);
   else if (b.id === 'obrellista') { $('app').classList.add('obert'); ($('list').querySelector('.sel') || $('modes').querySelector('button')).focus(); }
   else if (b.id === 'comFunciona') obreAjuda();
 });
@@ -397,7 +473,7 @@ function obreAjuda() {
     <p>En primer lloc es fa una tasca de Florence, que planteja el contingut com un problema obert; després, es fan preguntes de competències bàsiques (CB) per practicar-lo.</p>
     <h3>Dues maneres de començar</h3>
     <ul><li><b>Per contingut:</b> tries el curs i el contingut que toca, i la pàgina et diu amb què el pots treballar.</li>
-      <li><b>Per sessió:</b> si ja saps quina sessió de Florence faràs, la tries i en treus les preguntes.</li></ul>
+      <li><b>Per bloc:</b> cada bloc de Florence segueix una idea de 1r a 4t. Tries el teu curs i hi trobes la sessió, les activitats focus i les preguntes.</li></ul>
     <h3>Què vol dir cada etiqueta</h3>
     <ul><li><b>Prova de 2n i prova de 4t:</b> d'on surt la pregunta, amb l'any i el número oficial. En blau, la prova que faran els teus alumnes.</li>
       <li><b>Pensada per a 3r d'ESO:</b> la sessió es va dissenyar per a un altre curs. Serveix igual.</li>

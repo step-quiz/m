@@ -112,7 +112,8 @@ const formes = w => w.length < 4 ? [w]
 
 function indexa() {
   for (const f of cataleg.files) {
-    const parts = [f.title, [...(f.activities || []), f.type, f.origin, f.format, ...f.courses].map(etiqueta).join(' '), f.notes];
+    const parts = [f.title, [...(f.activities || []), f.type, f.origin, f.format, ...f.courses].map(etiqueta).join(' '),
+      [f.notes, ...(f.recursos ? documents(f).map(d => d.nom) : [])].filter(Boolean).join(' ')];
     f._index = parts.map(t => {
       const w = normalize(t).split(' ').filter(Boolean);
       return { w, formes: new Set(w.flatMap(formes)) };
@@ -248,14 +249,19 @@ function obre(id) {
   history.pushState({ visor: true }, '', adreca(est, id));
   obreVisor(ids.includes(id) ? ids : [id], id);
 }
-function obreVisor(ids, id) {
+/* &open= d'un enllaç: pot portar l'id vell d'una versió que ara és dins d'una altra fitxa */
+function obreAdreca(vell) {
+  const id = idActual(vell);
+  if (cataleg.perId[id]) obreVisor([id], id, id === vell ? 0 : docAntic(vell));
+}
+function obreVisor(ids, id, doc) {
   obreMaterial(ids, ids.indexOf(id), {
     canvi: x => history.replaceState(history.state, '', adreca(est, x)),
     tanca: () => {
       if (!new URLSearchParams(location.search).has('open')) return;   // ja l'ha tancat «enrere»
       if (history.state && history.state.visor) history.back(); else history.replaceState(null, '', adreca(est));
     },
-  });
+  }, doc);
 }
 
 /* ═══ ESDEVENIMENTS ═══════════════════════════════════════════════════ */
@@ -297,7 +303,7 @@ window.addEventListener('popstate', () => {
   if (!id && visorMat && visorMat.dlg.open) visorMat.dlg.close();
   const nou = estatDe(location.search);
   if (adreca(nou) !== adreca(est)) { est = nou; pinta(); }
-  if (cataleg.perId[id]) obreVisor([id], id);
+  obreAdreca(id);
 });
 
 /* ═══ ARRENCADA ═══════════════════════════════════════════════════════ */
@@ -305,8 +311,7 @@ est = estatDe(location.search);
 carregaCataleg().then(() => {
   indexa();
   pinta();
-  const id = new URLSearchParams(location.search).get('open');
-  if (cataleg.perId[id]) obreVisor([id], id);
+  obreAdreca(new URLSearchParams(location.search).get('open'));
 }).catch(err => {
   console.error(err);
   $('vista').innerHTML = `<p class="avis error">No s'ha pogut carregar el catàleg. Torna-ho a provar d'aquí a una estona.</p>`;

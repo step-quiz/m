@@ -104,7 +104,10 @@ $('vista').addEventListener('click', e => {
   }
 });
 
-carregaCataleg().then(pinta).catch(err => {
+carregaCataleg().then(() => {
+  if (compartida) compartida.ids = idsActuals(compartida.ids);
+  pinta();
+}).catch(err => {
   console.error(err);
   $('vista').innerHTML = `<p class="avis error">No s'ha pogut carregar el catàleg. Torna-ho a provar d'aquí a una estona.</p>`;
 });
